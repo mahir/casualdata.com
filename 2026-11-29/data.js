@@ -1,0 +1,72 @@
+// casualdata daily, 29 November 2026: measles cases in the United States each year, 1974 to 2026.
+// Source: CDC, Measles Cases and Outbreaks (page updated 25 November 2026), https://www.cdc.gov/measles/data-research/index.html
+//   1974–2026: the data file behind the page's "History of measles cases" chart,
+//     https://www.cdc.gov/wcms/vizdata/measles/MeaslesCasesHistory.json ("lastUpdated": "November 24, 2026"),
+//     fetched 2026-11-29T03:12Z (TinyFish; curl is refused). Its 2018–2026 values equal the counts in the page text.
+//   2026 is confirmed cases reported as of 24 November 2026; 2024–2026 are preliminary.
+//   CDC: "Measles was declared eliminated in the United States in 2000" and sustained spread "led to losing
+//   elimination status in 2026".
+//   Review replaced the builder's WHO GHO (WHS3_62) values for 1974–2017 with CDC's own series on 28 Nov,
+//   so the whole line has one source; the two differ by under 7% in 15 years and agree on the claim.
+// years: [year, cases, source]
+window.MEASLES = {
+ "asOf": "2026-11-24",
+ "cdcUpdated": "2026-11-25",
+ "lastHigher": 1991,
+ "eliminated": 2000,
+ "years": [
+  [1974, 22094, "CDC"],
+  [1975, 24374, "CDC"],
+  [1976, 41126, "CDC"],
+  [1977, 57345, "CDC"],
+  [1978, 26871, "CDC"],
+  [1979, 13597, "CDC"],
+  [1980, 13506, "CDC"],
+  [1981, 3124, "CDC"],
+  [1982, 1714, "CDC"],
+  [1983, 1497, "CDC"],
+  [1984, 2587, "CDC"],
+  [1985, 2822, "CDC"],
+  [1986, 6255, "CDC"],
+  [1987, 3652, "CDC"],
+  [1988, 3410, "CDC"],
+  [1989, 17914, "CDC"],
+  [1990, 27808, "CDC"],
+  [1991, 9643, "CDC"],
+  [1992, 2126, "CDC"],
+  [1993, 312, "CDC"],
+  [1994, 899, "CDC"],
+  [1995, 308, "CDC"],
+  [1996, 492, "CDC"],
+  [1997, 141, "CDC"],
+  [1998, 100, "CDC"],
+  [1999, 99, "CDC"],
+  [2000, 85, "CDC"],
+  [2001, 116, "CDC"],
+  [2002, 44, "CDC"],
+  [2003, 56, "CDC"],
+  [2004, 37, "CDC"],
+  [2005, 66, "CDC"],
+  [2006, 55, "CDC"],
+  [2007, 43, "CDC"],
+  [2008, 140, "CDC"],
+  [2009, 72, "CDC"],
+  [2010, 63, "CDC"],
+  [2011, 220, "CDC"],
+  [2012, 55, "CDC"],
+  [2013, 187, "CDC"],
+  [2014, 667, "CDC"],
+  [2015, 191, "CDC"],
+  [2016, 86, "CDC"],
+  [2017, 120, "CDC"],
+  [2018, 381, "CDC"],
+  [2019, 1274, "CDC"],
+  [2020, 13, "CDC"],
+  [2021, 49, "CDC"],
+  [2022, 121, "CDC"],
+  [2023, 59, "CDC"],
+  [2024, 285, "CDC"],
+  [2025, 2289, "CDC"],
+  [2026, 6039, "CDC"]
+ ]
+};

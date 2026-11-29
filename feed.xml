@@ -6,8 +6,16 @@
   <atom:link href="https://casualdata.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>casualdata publishes one new interactive data visualization every day: a chart, map or picture of the day's news and data, each on its own dated page with its sources. It also keeps casualdata's data visualization art projects from 2007 to 2011.</description>
   <language>en</language>
-  <lastBuildDate>Sat, 28 Nov 2026 07:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Sun, 29 Nov 2026 07:00:00 +0000</lastBuildDate>
   <image><url>https://casualdata.com/img/og/logo.png</url><title>casualdata daily</title><link>https://casualdata.com/</link></image>
+  <item>
+    <title>The US has had 6,039 measles cases in 2026, the most in any year since 1991. Measles is no longer eliminated in the US</title>
+    <link>https://casualdata.com/2026-11-29/</link>
+    <guid isPermaLink="true">https://casualdata.com/2026-11-29/</guid>
+    <pubDate>Sun, 29 Nov 2026 07:00:00 +0000</pubDate>
+    <description>Measles cases reported in the United States each year from 1974 to 2026. 6,039 cases were reported in 2026 as of 24 November, more than in any year since 1991 (9,643). Cases fell to 85 in 2000, when measles was declared eliminated in the US; CDC says sustained spread led to losing that status in 2026. 2,289 cases were reported in 2025.</description>
+    <enclosure url="https://casualdata.com/2026-11-29/card.png" type="image/png" length="0"/>
+  </item>
   <item>
     <title>Only Valentino Rossi has won more races in motorcycling’s top class than Marc Márquez. Márquez said on 27 November 2026 that he is retiring</title>
     <link>https://casualdata.com/2026-11-28/</link>

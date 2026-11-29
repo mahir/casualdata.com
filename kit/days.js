@@ -184,5 +184,12 @@ window.CD_DAYS = [
 		title: "Only Valentino Rossi has won more races in motorcycling’s top class than Marc Márquez. Márquez said on 27 November 2026 that he is retiring",
 		dek: "Each bar is a rider who has won a race in the top class, 500cc and then MotoGP, since 1949, by number of wins: 126 riders.",
 		tags: ["marcmarquez", "motogp", "valentinorossi", "motorcycling"]
+	},
+	{
+		date: "2026-11-29",
+		path: "/2026-11-29/",
+		title: "The US has had 6,039 measles cases in 2026, the most in any year since 1991. Measles is no longer eliminated in the US",
+		dek: "Measles cases reported in the United States each year since 1974; 2026 runs to 24 November.",
+		tags: ["measles", "publichealth", "unitedstates", "cdc"]
 	}
 ];
