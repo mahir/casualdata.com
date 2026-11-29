@@ -5,6 +5,11 @@
 //   node tools/instagram.js [YYYY-MM-DD] [--dry-run | --check]
 //   node tools/instagram.js --refresh
 //
+// A day with `reel` in kit/days.js is posted as a reel instead: the video named there, an asset of the
+// repository's `media` release (Pages stays free of video), uploaded to Instagram from this process
+// (resumable upload, so Instagram never has to fetch it). `reelDek` replaces the dek in its caption and
+// `reelCover` is the second of the video shown as its cover.
+//
 // With no date it posts the newest published (not draft) day dated today or earlier in New York.
 // A day whose casualdata.com/YYYY-MM-DD link is already in a recent caption is skipped, so running
 // it twice never posts twice.
@@ -32,6 +37,7 @@ const path = require("path");
 const vm = require("vm");
 
 const SITE = "https://casualdata.com";
+const MEDIA = "https://github.com/mahir/casualdata.com/releases/download/media/";
 const TAG = "dataviz";   // on every post
 const MAX_TAGS = 5;      // Instagram allows five hashtags in a caption (since December 2025)
 
@@ -111,7 +117,26 @@ function hashtags(day) {
 
 function caption(day) {
 	const tags = hashtags(day);
-	return `${day.title}\n\n${day.dek}\n\nExplore it, change the view and see the sources: casualdata.com/${day.date}\n(link in bio)\n\n${tags}`;
+	return `${day.title}\n\n${(day.reel && day.reelDek) || day.dek}\n\nExplore it, change the view and see the sources: casualdata.com/${day.date}\n(link in bio)\n\n${tags}`;
+}
+
+// A reel: create a resumable container, then send the video's bytes to Meta's upload host.
+async function reel(me, day, url, text) {
+	const res = await fetch(url);
+	if (!res.ok) fail(`${url}: ${res.status}`);
+	const video = Buffer.from(await res.arrayBuffer());
+	const params = { media_type: "REELS", upload_type: "resumable", caption: text, share_to_feed: "true" };
+	if (day.reelCover != null) params.thumb_offset = String(Math.round(day.reelCover * 1000));
+	const c = await api("POST", `/${me.id}/media`, params);
+	const up = await fetch(c.uri || `https://rupload.facebook.com/ig-api-upload/v27.0/${c.id}`, {
+		method: "POST",
+		headers: { Authorization: `OAuth ${token}`, offset: "0", file_size: String(video.length) },
+		body: video
+	});
+	const j = await up.json().catch(() => ({}));
+	if (!up.ok || j.success === false) fail(`upload of ${day.reel}: ${(j.debug_info && j.debug_info.message) || (j.error && j.error.message) || up.status}`);
+	console.log(`uploaded ${day.reel}, ${Math.round(video.length / 1e6)} MB`);
+	return c.id;
 }
 
 async function post() {
@@ -122,15 +147,16 @@ async function post() {
 		? all.find(d => d.date === asked)
 		: all.filter(d => !d.draft && d.date <= today).pop();
 	if (!day) fail(asked ? `${asked} is not in kit/days.js` : "no published day to post");
-	if (day.draft) fail(`${day.date} is a draft`);
+	if (day.draft && !flag("--dry-run") && !flag("--check")) fail(`${day.date} is a draft`);
 
-	const image = `${SITE}/${day.date}/ig.jpg`;
+	const image = day.reel ? MEDIA + day.reel : `${SITE}/${day.date}/ig.jpg`;
 	const head = await fetch(image, { method: "HEAD" });
-	if (!head.ok || !/jpeg/.test(head.headers.get("content-type") || ""))
+	if (day.reel) { if (!head.ok || !/video|octet-stream/.test(head.headers.get("content-type") || "")) fail(`${image} is not in the media release (${head.status}); upload it with gh release upload media`); }
+	else if (!head.ok || !/jpeg/.test(head.headers.get("content-type") || ""))
 		fail(`${image} is not live yet (${head.status}); render it with tools/cards.js and push`);
 
 	const text = caption(day);
-	console.log(`${day.date}\n${image}\n---\n${text}\n---`);
+	console.log(`${day.date}\n${image}${day.reel ? " (reel)" : ""}\n---\n${text}\n---`);
 	if (flag("--dry-run")) return;
 	if (!token) fail("IG_ACCESS_TOKEN is not set");
 
@@ -141,19 +167,20 @@ async function post() {
 		return;
 	}
 
-	const { id: container } = await api("POST", `/${me.id}/media`, {
+	const container = day.reel ? await reel(me, day, image, text) : (await api("POST", `/${me.id}/media`, {
 		image_url: image,
 		caption: text,
 		alt_text: `${day.title}. ${day.dek}`.slice(0, 1000)
-	});
-	// image containers are usually ready at once; Meta asks for no more than one check a minute for 5 minutes
+	})).id;
+	// image containers are usually ready at once, a video takes a few minutes; Meta asks for no more than
+	// one check a minute
 	for (let i = 0; ; i++) {
-		const { status_code } = await api("GET", `/${container}`, { fields: "status_code" });
+		const { status_code, status } = await api("GET", `/${container}`, { fields: "status_code,status" });
 		if (status_code === "FINISHED") break;
-		if (status_code === "ERROR" || status_code === "EXPIRED" || i >= 5) fail(`container ${container}: ${status_code}`);
+		if (status_code === "ERROR" || status_code === "EXPIRED" || i >= (day.reel ? 15 : 5)) fail(`container ${container}: ${status_code}${status ? " (" + status + ")" : ""}`);
 		await new Promise(r => setTimeout(r, 60000));
 	}
-	if (flag("--check")) { console.log(`Instagram accepted the image (container ${container}); not published`); return; }
+	if (flag("--check")) { console.log(`Instagram accepted the ${day.reel ? "video" : "image"} (container ${container}); not published`); return; }
 
 	const { id: media } = await api("POST", `/${me.id}/media_publish`, { creation_id: container });
 	const { permalink } = await api("GET", `/${media}`, { fields: "permalink" });
