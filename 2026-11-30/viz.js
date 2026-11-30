@@ -260,7 +260,8 @@
 		const step = t => { grow = sel >= 0 ? 1 : Math.min(1, Math.max(0, (t - t0) / 2000)); paint(); if (grow < 1) requestAnimationFrame(step); };
 		requestAnimationFrame(step);
 	}
-	CD.exporter = { readout, draw: (c, x, y, w, h, u) => { const g = grow; grow = 1; draw(c, x, y, w, h, u * 1.6, true, null); grow = g; } };
+	const loaded = img => img.complete && img.naturalWidth ? Promise.resolve() : new Promise(r => { img.addEventListener("load", r, { once: true }); img.addEventListener("error", r, { once: true }); });
+	CD.exporter = { readout, ready: () => Promise.all([loaded(relief.day), loaded(relief.night)]), draw: (c, x, y, w, h, u) => { const g = grow; grow = 1; draw(c, x, y, w, h, u * 1.6, true, null); grow = g; } };
 
 	// ---------- the film ----------
 	// The 48-second film of the same story (the Instagram reel), a second view of the stage. The map stays

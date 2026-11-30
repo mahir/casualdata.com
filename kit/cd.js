@@ -319,6 +319,9 @@
 	}
 	async function render(W, H, opts = {}) {
 		await document.fonts.ready;
+		// a day whose drawing needs images (a relief map, a photo) says when they are in, so an image shared
+		// in the first instant is the finished one
+		if (CD.exporter && CD.exporter.ready) await CD.exporter.ready();
 		const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
 		const ctx = cv.getContext("2d");
 		const u = Math.min(W, H) / 1080;          // unit scale
