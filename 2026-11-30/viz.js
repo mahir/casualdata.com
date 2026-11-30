@@ -264,9 +264,9 @@
 
 	// ---------- the film ----------
 	// The 48-second film of the same story (the Instagram reel), a second view of the stage. The map stays
-	// the default; the Film button swaps them. A wide stage gets the 16:9 cut beside the title, a tall one
+	// the default; the Map · Film switch under the dek swaps them. A wide stage gets the 16:9 cut beside the title, a tall one
 	// the 9:16 cut. Nothing is fetched until the reader asks for it.
-	const film = document.getElementById("film"), fbtn = document.querySelector(".cd-film-btn");
+	const film = document.getElementById("film"), views = document.querySelectorAll(".cd-view button");
 	const still = matchMedia("(prefers-reduced-motion: reduce)");
 	function placeFilm() {
 		// the element takes the film's own shape, so the player's controls sit on the picture
@@ -285,12 +285,12 @@
 	}
 	function showFilm(on) {
 		document.body.classList.toggle("film", on);
-		fbtn.setAttribute("aria-pressed", on ? "true" : "false");
+		views.forEach(b => b.setAttribute("aria-pressed", (b.dataset.view === "film") === on ? "true" : "false"));
 		film.hidden = !on;
 		if (on) { placeFilm(); if (!still.matches) film.play().catch(() => {}); film.focus(); }
 		else { film.pause(); cv.focus(); schedule(); }
 	}
-	fbtn.addEventListener("click", () => showFilm(film.hidden));
+	views.forEach(b => b.addEventListener("click", () => { const on = b.dataset.view === "film"; if (on === film.hidden) showFilm(on); }));
 	film.addEventListener("keydown", e => { if (e.key === "Escape") { e.preventDefault(); showFilm(false); } });
 	new ResizeObserver(() => { if (!film.hidden) placeFilm(); }).observe(stage);
 })();
