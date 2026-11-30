@@ -264,8 +264,8 @@
 	CD.exporter = { readout, ready: () => Promise.all([loaded(relief.day), loaded(relief.night)]), draw: (c, x, y, w, h, u) => { const g = grow; grow = 1; draw(c, x, y, w, h, u * 1.6, true, null); grow = g; } };
 
 	// ---------- the film ----------
-	// The 48-second film of the same story, a second view of the stage: the page's own cut, only the map and the
-	// seismograph (the Instagram reel carries the logo, headline and narration; the page already has those). The map stays
+	// The 48-second film of the same story, a second view of the stage: the page's own cut: the map and the story text,
+	// without the logo bar or source (the Instagram reel keeps those). The map stays
 	// the default; the Map · Film switch under the dek swaps them. A wide stage gets the 16:9 cut beside the title, a tall one
 	// the 9:16 cut. Nothing is fetched until the reader asks for it.
 	const film = document.getElementById("film"), views = document.querySelectorAll(".cd-view button");
