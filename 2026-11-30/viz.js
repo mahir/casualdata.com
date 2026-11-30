@@ -263,36 +263,6 @@
 	const loaded = img => img.complete && img.naturalWidth ? Promise.resolve() : new Promise(r => { img.addEventListener("load", r, { once: true }); img.addEventListener("error", r, { once: true }); });
 	CD.exporter = { readout, ready: () => Promise.all([loaded(relief.day), loaded(relief.night)]), draw: (c, x, y, w, h, u) => { const g = grow; grow = 1; draw(c, x, y, w, h, u * 1.6, true, null); grow = g; } };
 
-	// ---------- the film ----------
-	// The 48-second film of the same story, a second view of the stage: the page's own cut: the map and the story text,
-	// without the logo bar or source (the Instagram reel keeps those). The map stays
-	// the default; the Map · Film switch under the dek swaps them. A wide stage gets the 16:9 cut beside the title, a tall one
-	// the 9:16 cut. Nothing is fetched until the reader asks for it.
-	const film = document.getElementById("film"), views = document.querySelectorAll(".cd-view button");
-	const still = matchMedia("(prefers-reduced-motion: reduce)");
-	function placeFilm() {
-		// the element takes the film's own shape, so the player's controls sit on the picture
-		const h = CD.headBox(stage), left = h ? Math.round(h.x + h.w + 24) : 0;
-		const gut = h ? Math.max(0, Math.round(h.x)) : 0;   // the title sits at the page gutter
-		const r = stage.getBoundingClientRect(), aw = r.width - left - gut, ah = r.height;
-		const cut = aw / ah >= 1 ? "wide" : "tall", a = cut === "wide" ? 16 / 9 : 9 / 16;
-		const w = Math.min(aw, ah * a), fh = w / a;
-		Object.assign(film.style, { left: Math.round(left + (aw - w) / 2) + "px", top: Math.round((ah - fh) / 2) + "px", width: Math.round(w) + "px", height: Math.round(fh) + "px" });
-		if (film.dataset.cut !== cut) {
-			const t = film.currentTime || 0, playing = !film.paused;
-			film.dataset.cut = cut; film.poster = `film-${cut}.webp`; film.src = `film-${cut}.mp4`;
-			if (t) film.currentTime = t;
-			if (playing) film.play().catch(() => {});
-		}
-	}
-	function showFilm(on) {
-		document.body.classList.toggle("film", on);
-		views.forEach(b => b.setAttribute("aria-pressed", (b.dataset.view === "film") === on ? "true" : "false"));
-		film.hidden = !on;
-		if (on) { placeFilm(); if (!still.matches) film.play().catch(() => {}); film.focus(); }
-		else { film.pause(); cv.focus(); schedule(); }
-	}
-	views.forEach(b => b.addEventListener("click", () => { const on = b.dataset.view === "film"; if (on === film.hidden) showFilm(on); }));
-	film.addEventListener("keydown", e => { if (e.key === "Escape") { e.preventDefault(); showFilm(false); } });
-	new ResizeObserver(() => { if (!film.hidden) placeFilm(); }).observe(stage);
+	// the film: kit/cd.js (body[data-film]); repaint when the reader comes back to the map
+	stage.addEventListener("cd:chart", schedule);
 })();

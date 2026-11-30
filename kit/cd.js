@@ -358,4 +358,50 @@
 		return new Promise(r => cv.toBlob(r, "image/png"));
 	}
 	CD.render = render;
+
+	// ---------- the film (since 30 Nov 2026) ----------
+	// A day with <body data-film="0:48"> also has a motion film of the same story: /<date>/film-wide.mp4 and
+	// film-tall.mp4 (silent web encodes, with film-wide.webp and film-tall.webp as posters). The chart stays the
+	// default; a Map · Film switch under the dek swaps the stage to the film. A wide stage gets the 16:9 cut beside
+	// the title, a tall one the 9:16 cut, the element sized to the film so the player's controls sit on the picture.
+	// Nothing is fetched until the reader asks. data-film-label, if set, is the video's aria-label. Going back to the
+	// chart fires "cd:chart" on the stage, for a day that needs to repaint.
+	const filmLen = document.body.dataset.film, filmStage = document.querySelector(".cd-stage"), dek = document.querySelector(".cd-head .cd-dek");
+	if (filmLen && filmStage && dek) {
+		const chartName = document.body.dataset.filmChart || "Chart";
+		const sw = document.createElement("p");
+		sw.className = "cd-view"; sw.setAttribute("role", "group"); sw.setAttribute("aria-label", "View");
+		sw.innerHTML = `<button type="button" data-view="chart" aria-pressed="true"></button><span aria-hidden="true">·</span><button type="button" data-view="film" aria-pressed="false" aria-controls="cd-film">Film <span class="dur"></span></button>`;
+		sw.firstChild.textContent = chartName; sw.querySelector(".dur").textContent = filmLen;
+		dek.after(sw);
+		const film = document.createElement("video");
+		film.id = "cd-film"; film.hidden = true; film.muted = true; film.controls = true; film.preload = "none";
+		film.setAttribute("playsinline", ""); film.setAttribute("muted", "");
+		film.setAttribute("aria-label", document.body.dataset.filmLabel || `A film of the same story, ${filmLen} long. No sound.`);
+		filmStage.appendChild(film);
+		const views = sw.querySelectorAll("button"), still = matchMedia("(prefers-reduced-motion: reduce)");
+		const place = () => {
+			const h = CD.headBox(filmStage), left = h ? Math.round(h.x + h.w + 24) : 0, gut = h ? Math.max(0, Math.round(h.x)) : 0;
+			const r = filmStage.getBoundingClientRect(), aw = r.width - left - gut, ah = r.height;
+			const cut = aw / ah >= 1 ? "wide" : "tall", a = cut === "wide" ? 16 / 9 : 9 / 16;
+			const w = Math.min(aw, ah * a), fh = w / a;
+			Object.assign(film.style, { left: Math.round(left + (aw - w) / 2) + "px", top: Math.round((ah - fh) / 2) + "px", width: Math.round(w) + "px", height: Math.round(fh) + "px" });
+			if (film.dataset.cut !== cut) {
+				const t = film.currentTime || 0, playing = !film.paused;
+				film.dataset.cut = cut; film.poster = `film-${cut}.webp`; film.src = `film-${cut}.mp4`;
+				if (t) film.currentTime = t;
+				if (playing) film.play().catch(() => {});
+			}
+		};
+		const show = on => {
+			document.body.classList.toggle("film", on);
+			views.forEach(b => b.setAttribute("aria-pressed", (b.dataset.view === "film") === on ? "true" : "false"));
+			film.hidden = !on;
+			if (on) { place(); if (!still.matches) film.play().catch(() => {}); film.focus(); }
+			else { film.pause(); const c = filmStage.querySelector("canvas"); if (c) c.focus(); filmStage.dispatchEvent(new Event("cd:chart")); }
+		};
+		views.forEach(b => b.addEventListener("click", () => { const on = b.dataset.view === "film"; if (on === film.hidden) show(on); }));
+		film.addEventListener("keydown", e => { if (e.key === "Escape") { e.preventDefault(); show(false); } });
+		new ResizeObserver(() => { if (!film.hidden) place(); }).observe(filmStage);
+	}
 })();
