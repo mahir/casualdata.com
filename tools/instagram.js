@@ -6,7 +6,7 @@
 //   node tools/instagram.js --refresh
 //
 // A day with `reel` in kit/days.js is posted as a reel instead: the video named there, an asset of the
-// repository's `media` release (Pages stays free of video), uploaded to Instagram from this process
+// repository's `media` release (the full-quality cut; the page plays its own small web encode), uploaded to Instagram from this process
 // (resumable upload, so Instagram never has to fetch it). `reelDek` replaces the dek in its caption and
 // `reelCover` is the second of the video shown as its cover.
 //
