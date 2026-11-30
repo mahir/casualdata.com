@@ -6,8 +6,16 @@
   <atom:link href="https://casualdata.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>casualdata publishes one new interactive data visualization every day: a chart, map or picture of the day's news and data, each on its own dated page with its sources. It also keeps casualdata's data visualization art projects from 2007 to 2011.</description>
   <language>en</language>
-  <lastBuildDate>Sun, 29 Nov 2026 07:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Mon, 30 Nov 2026 07:00:00 +0000</lastBuildDate>
   <image><url>https://casualdata.com/img/og/logo.png</url><title>casualdata daily</title><link>https://casualdata.com/</link></image>
+  <item>
+    <title>The earthquake off Manhattan Beach on 28 November 2026 was the strongest within 35 km of the spot since 1979</title>
+    <link>https://casualdata.com/2026-11-30/</link>
+    <guid isPermaLink="true">https://casualdata.com/2026-11-30/</guid>
+    <pubDate>Mon, 30 Nov 2026 07:00:00 +0000</pubDate>
+    <description>A magnitude 5.0 earthquake struck 5 km off Manhattan Beach, Los Angeles, on 28 November 2026. A map of all 2,518 earthquakes of magnitude 3 or more within 100 km since 1932: within 35 km only two were stronger, a 5.1 in 1941 (20 km away) and a 5.2 offshore from Malibu in 1979 (22 km). The next stronger one is Northridge, 1994, 40 km away.</description>
+    <enclosure url="https://casualdata.com/2026-11-30/card.png" type="image/png" length="0"/>
+  </item>
   <item>
     <title>The US has had 6,039 measles cases in 2026, the most in any year since 1991. Measles is no longer eliminated in the US</title>
     <link>https://casualdata.com/2026-11-29/</link>

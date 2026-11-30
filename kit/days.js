@@ -191,5 +191,15 @@ window.CD_DAYS = [
 		title: "The US has had 6,039 measles cases in 2026, the most in any year since 1991. Measles is no longer eliminated in the US",
 		dek: "Measles cases reported in the United States each year since 1974; 2026 runs to 24 November.",
 		tags: ["measles", "publichealth", "unitedstates", "cdc"]
+	},
+	{
+		date: "2026-11-30",
+		path: "/2026-11-30/",
+		title: "The earthquake off Manhattan Beach on 28 November 2026 was the strongest within 35 km of the spot since 1979",
+		dek: "Every earthquake of magnitude 3 or more within 100 km since 1932, sized by magnitude. The circle is 35 km (22 miles) from the new one.",
+		tags: ["earthquake", "losangeles", "manhattanbeach", "usgs"],
+		reel: "2026-11-30-quake-reel.mp4",
+		reelDek: "A 48-second film: every earthquake of magnitude 3 or more around Los Angeles since 1932, and how far from the new one you have to go to find a stronger quake.",
+		reelCover: 44.7
 	}
 ];
