@@ -6,8 +6,16 @@
   <atom:link href="https://casualdata.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>casualdata publishes one new interactive data visualization every day: a chart, map or picture of the day's news and data, each on its own dated page with its sources. It also keeps casualdata's data visualization art projects from 2007 to 2011.</description>
   <language>en</language>
-  <lastBuildDate>Mon, 30 Nov 2026 07:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 01 Dec 2026 07:00:00 +0000</lastBuildDate>
   <image><url>https://casualdata.com/img/og/logo.png</url><title>casualdata daily</title><link>https://casualdata.com/</link></image>
+  <item>
+    <title>The Atlantic hurricane season ended on 30 November 2026 with one hurricane. The last season with so few was 1925</title>
+    <link>https://casualdata.com/2026-12-01/</link>
+    <guid isPermaLink="true">https://casualdata.com/2026-12-01/</guid>
+    <pubDate>Tue, 01 Dec 2026 07:00:00 +0000</pubDate>
+    <description>The 2026 Atlantic hurricane season ended on 30 November with ten named storms and one hurricane, Isaias, which reached 105 knots on 9 October. The last season with so few hurricanes was 1925, which also had one. In the same months the eastern and central Pacific had 13 hurricanes. Every storm of both seas is drawn as a spiral sized by its wind and played day by day; any season since 1851 can be played.</description>
+    <enclosure url="https://casualdata.com/2026-12-01/card.png" type="image/png" length="0"/>
+  </item>
   <item>
     <title>The earthquake off Manhattan Beach on 28 November 2026 was the strongest within 35 km of the spot since 1979</title>
     <link>https://casualdata.com/2026-11-30/</link>

@@ -201,5 +201,15 @@ window.CD_DAYS = [
 		reel: "2026-11-30-quake-reel.mp4",
 		reelDek: "A 48-second film: every earthquake of magnitude 3 or more around Los Angeles since 1932, and how far from the new one you have to go to find a stronger quake.",
 		reelCover: 44.7
+	},
+	{
+		date: "2026-12-01",
+		path: "/2026-12-01/",
+		title: "The Atlantic hurricane season ended on 30 November 2026 with one hurricane. The last season with so few was 1925",
+		dek: "Every tropical storm of the 2026 season in the Atlantic and in the eastern and central Pacific, sized by its wind, played day by day.",
+		tags: ["hurricaneseason", "hurricanes", "atlantic", "weather"],
+		reel: "2026-12-01-reel.mp4",
+		reelDek: "A 40-second film: the 2026 Atlantic hurricane season plays from May to November with one hurricane, Isaias, then the eastern and central Pacific's same months with 13, then every Atlantic season back to 1925, the last with so few.",
+		reelCover: 38.0
 	}
 ];
