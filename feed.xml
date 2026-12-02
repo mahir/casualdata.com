@@ -6,8 +6,16 @@
   <atom:link href="https://casualdata.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>casualdata publishes one new interactive data visualization every day: a chart, map or picture of the day's news and data, each on its own dated page with its sources. It also keeps casualdata's data visualization art projects from 2007 to 2011.</description>
   <language>en</language>
-  <lastBuildDate>Tue, 01 Dec 2026 07:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Wed, 02 Dec 2026 07:00:00 +0000</lastBuildDate>
   <image><url>https://casualdata.com/img/og/logo.png</url><title>casualdata daily</title><link>https://casualdata.com/</link></image>
+  <item>
+    <title>Copper lost 15% of its price in November 2026. It had not fallen so far in one month since September 2011</title>
+    <link>https://casualdata.com/2026-12-02/</link>
+    <guid isPermaLink="true">https://casualdata.com/2026-12-02/</guid>
+    <pubDate>Wed, 02 Dec 2026 07:00:00 +0000</pubDate>
+    <description>Every month’s change in the COMEX copper price from September 2000 to November 2026. Copper fell 15.4% in November 2026, from $6.46 to $5.46 a pound, its 4th-biggest monthly fall since 2000. Only October 2008 (−36.1%), September 2011 (−24.9%) and September 2008 (−15.8%) fell further.</description>
+    <enclosure url="https://casualdata.com/2026-12-02/card.png" type="image/png" length="0"/>
+  </item>
   <item>
     <title>The Atlantic hurricane season ended on 30 November 2026 with one hurricane. The last season with so few was 1925</title>
     <link>https://casualdata.com/2026-12-01/</link>

@@ -211,5 +211,15 @@ window.CD_DAYS = [
 		reel: "2026-12-01-reel.mp4",
 		reelDek: "A 40-second film: the 2026 Atlantic hurricane season plays from May to November with one hurricane, Isaias, then the eastern and central Pacific's same months with 13, then every Atlantic season back to 1925, the last with so few.",
 		reelCover: 38.0
+	},
+	{
+		date: "2026-12-02",
+		path: "/2026-12-02/",
+		title: "Copper lost 15% of its price in November 2026. It had not fallen so far in one month since September 2011",
+		dek: "Every month’s change in the price of copper in New York, September 2000 to November 2026, one dot per month.",
+		tags: ["copper", "commodities", "comex", "metals"],
+		reel: "2026-12-02-reel.mp4",
+		reelDek: "A 42-second film: November 2026's drop in the price of copper, then every month since September 2000 along a timeline, with only three months falling further, and none since September 2011.",
+		reelCover: 40.0
 	}
 ];
