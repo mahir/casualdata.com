@@ -221,5 +221,15 @@ window.CD_DAYS = [
 		reel: "2026-12-02-reel.mp4",
 		reelDek: "A 42-second film: November 2026's drop in the price of copper, then every month since September 2000 along a timeline, with only three months falling further, and none since September 2011.",
 		reelCover: 40.0
+	},
+	{
+		date: "2026-12-03",
+		path: "/2026-12-03/",
+		title: "All I Want for Christmas Is You has been the most played song on Spotify in the world every day since 28 November 2026. It was No. 1 for at least a week in six of the last eight Decembers",
+		dek: "Where the song ranked on Spotify’s weekly world chart each week from November to early January, 2013 to 2026; the bolder the cell, the more plays.",
+		tags: ["alliwantforchristmasisyou", "mariahcarey", "spotify", "christmasmusic"],
+		reel: "2026-12-03-reel.mp4",
+		reelDek: "A 42-second film: November 2026 day by day as the song climbs Spotify's world chart to No. 1 on 28 November, then every Christmas season since 2013, the six of the last eight Decembers it was No. 1, and its biggest week, Christmas 2024.",
+		reelCover: 40.0
 	}
 ];
