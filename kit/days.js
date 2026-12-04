@@ -231,5 +231,15 @@ window.CD_DAYS = [
 		reel: "2026-12-03-reel.mp4",
 		reelDek: "A 42-second film: November 2026 day by day as the song climbs Spotify's world chart to No. 1 on 28 November, then every Christmas season since 2013, the six of the last eight Decembers it was No. 1, and its biggest week, Christmas 2024.",
 		reelCover: 40.0
+	},
+	{
+		date: "2026-12-04",
+		path: "/2026-12-04/",
+		title: "Two of every three working satellites in orbit belong to Starlink. Russia launched more satellites for a rival network on 3 December 2026",
+		dek: "Every one of the 16,924 working satellites in orbit, one dot each, at its place at this moment; SpaceX’s Starlink in red.",
+		tags: ["starlink", "satellites", "spacex", "space"],
+		reel: "2026-12-04-reel.mp4",
+		reelDek: "A 37-second film: one satellite circling the Earth, then all 16,924 working satellites rising to their places in orbit, SpaceX's 11,179 Starlink satellites turning red, and the next five networks one by one, down to Russia's Rassvet, 30 tracked before its launch on 3 December.",
+		reelCover: 34.0
 	}
 ];

@@ -6,8 +6,16 @@
   <atom:link href="https://casualdata.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>casualdata publishes one new interactive data visualization every day: a chart, map or picture of the day's news and data, each on its own dated page with its sources. It also keeps casualdata's data visualization art projects from 2007 to 2011.</description>
   <language>en</language>
-  <lastBuildDate>Thu, 03 Dec 2026 07:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 04 Dec 2026 07:00:00 +0000</lastBuildDate>
   <image><url>https://casualdata.com/img/og/logo.png</url><title>casualdata daily</title><link>https://casualdata.com/</link></image>
+  <item>
+    <title>Two of every three working satellites in orbit belong to Starlink. Russia launched more satellites for a rival network on 3 December 2026</title>
+    <link>https://casualdata.com/2026-12-04/</link>
+    <guid isPermaLink="true">https://casualdata.com/2026-12-04/</guid>
+    <pubDate>Fri, 04 Dec 2026 07:00:00 +0000</pubDate>
+    <description>On 4 December 2026, 11,179 of the 16,924 working satellites tracked by CelesTrak belonged to SpaceX’s Starlink. The next networks are far smaller: OneWeb has 651, Amazon Leo (Kuiper) 427, China’s Qianfan 275 and Guowang 249, and Russia’s Rassvet 30, before its third batch launched on 3 December. Every satellite is drawn at its place in orbit on a globe the reader turns.</description>
+    <enclosure url="https://casualdata.com/2026-12-04/card.png" type="image/png" length="0"/>
+  </item>
   <item>
     <title>All I Want for Christmas Is You has been the most played song on Spotify in the world every day since 28 November 2026. It was No. 1 for at least a week in six of the last eight Decembers</title>
     <link>https://casualdata.com/2026-12-03/</link>
