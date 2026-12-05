@@ -23,6 +23,10 @@ on:
       date:
         description: "Day to post (YYYY-MM-DD). Empty: today's"
         required: false
+      extra:
+        description: "Post the day's extra (the Instagram-only reel extra-<date>.mp4 in the media release) instead of the day"
+        type: boolean
+        default: false
       mode:
         description: "post, check (Instagram checks the image, nothing is published) or dry-run"
         type: choice
@@ -45,10 +49,11 @@ jobs:
           IG_USER_ID: ${{ vars.IG_USER_ID }}
           DAY: ${{ inputs.date }}
           MODE: ${{ inputs.mode || 'post' }}
+          EXTRA: ${{ inputs.extra && '--extra' || '' }}
         run: |
           flag=""
           [ "$MODE" != post ] && flag="--$MODE"
-          node tools/instagram.js ${DAY:+"$DAY"} $flag
+          node tools/instagram.js $EXTRA ${DAY:+"$DAY"} $flag
       - name: Refresh token
         if: always() && (inputs.mode || 'post') != 'dry-run'
         env:
