@@ -241,5 +241,15 @@ window.CD_DAYS = [
 		reel: "2026-12-04-reel.mp4",
 		reelDek: "A 37-second film: one satellite circling the Earth, then all 16,924 working satellites rising to their places in orbit, SpaceX's 11,179 Starlink satellites turning red, and the next five networks one by one, down to Russia's Rassvet, 30 tracked before its launch on 3 December.",
 		reelCover: 34.0
+	},
+	{
+		date: "2026-12-05",
+		path: "/2026-12-05/",
+		title: "Wholesale electricity in Germany cost more on 3 December 2026 than on any day since September 2022",
+		dek: "The average day-ahead price of electricity in Germany for each day since 2015, in euros per megawatt-hour, one row per year.",
+		tags: ["electricity", "germany", "energyprices", "energiewende"],
+		reel: "2026-12-05-reel.mp4",
+		reelDek: "A 40-second film: every day of 2026 drawn in until 3 December rises red, then every year since 2015 under its price, where only 11 days, all in August and early September 2022, were higher.",
+		reelCover: 37.0
 	}
 ];

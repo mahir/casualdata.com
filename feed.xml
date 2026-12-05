@@ -6,8 +6,16 @@
   <atom:link href="https://casualdata.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>casualdata publishes one new interactive data visualization every day: a chart, map or picture of the day's news and data, each on its own dated page with its sources. It also keeps casualdata's data visualization art projects from 2007 to 2011.</description>
   <language>en</language>
-  <lastBuildDate>Fri, 04 Dec 2026 07:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Sat, 05 Dec 2026 07:00:00 +0000</lastBuildDate>
   <image><url>https://casualdata.com/img/og/logo.png</url><title>casualdata daily</title><link>https://casualdata.com/</link></image>
+  <item>
+    <title>Wholesale electricity in Germany cost more on 3 December 2026 than on any day since September 2022</title>
+    <link>https://casualdata.com/2026-12-05/</link>
+    <guid isPermaLink="true">https://casualdata.com/2026-12-05/</guid>
+    <pubDate>Sat, 05 Dec 2026 07:00:00 +0000</pubDate>
+    <description>The average wholesale (day-ahead) price of electricity in Germany for every day since 2015, one row per year. On 3 December 2026 it averaged €558 per megawatt-hour, the most for any day since 1 September 2022; the only higher days were 11 in August and September 2022.</description>
+    <enclosure url="https://casualdata.com/2026-12-05/card.png" type="image/png" length="0"/>
+  </item>
   <item>
     <title>Two of every three working satellites in orbit belong to Starlink. Russia launched more satellites for a rival network on 3 December 2026</title>
     <link>https://casualdata.com/2026-12-04/</link>
