@@ -366,6 +366,10 @@
 	// the title, a tall one the 9:16 cut, the element sized to the film so the player's controls sit on the picture.
 	// Nothing is fetched until the reader asks. data-film-label, if set, is the video's aria-label. Going back to the
 	// chart fires "cd:chart" on the stage, for a day that needs to repaint.
+	// Since 5 Dec 2026 the two .mp4 cuts live in Cloudflare R2 at media.casualdata.com/<date>/ (git-ignored here,
+	// so the site stays under GitHub Pages' 1 GB); the posters stay in the day's folder. Anywhere but casualdata.com
+	// (a local preview) the page plays the copies in the day's own folder.
+	const filmAt = location.hostname === "casualdata.com" && id ? `https://media.casualdata.com/${id}/` : "";
 	const filmLen = document.body.dataset.film, filmStage = document.querySelector(".cd-stage"), dek = document.querySelector(".cd-head .cd-dek");
 	if (filmLen && filmStage && dek) {
 		const chartName = document.body.dataset.filmChart || "Chart";
@@ -388,7 +392,7 @@
 			Object.assign(film.style, { left: Math.round(left + (aw - w) / 2) + "px", top: Math.round((ah - fh) / 2) + "px", width: Math.round(w) + "px", height: Math.round(fh) + "px" });
 			if (film.dataset.cut !== cut) {
 				const t = film.currentTime || 0, playing = !film.paused;
-				film.dataset.cut = cut; film.poster = `film-${cut}.webp`; film.src = `film-${cut}.mp4`;
+				film.dataset.cut = cut; film.poster = `film-${cut}.webp`; film.src = `${filmAt}film-${cut}.mp4`;
 				if (t) film.currentTime = t;
 				if (playing) film.play().catch(() => {});
 			}

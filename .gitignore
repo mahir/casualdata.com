@@ -13,9 +13,8 @@
 # (GitHub Pages limits a site to 1 GB; some files also exceed the 100 MB per-file limit)
 *.mov
 *.mp4
-# except a day's small web film, played on its page (a few MB; the release serves video as a download,
-# which Safari will not play in a <video>)
-!/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]/film-*.mp4
+# A day's two page films (/<date>/film-wide.mp4, film-tall.mp4) are ignored too: since 5 Dec 2026 they live in
+# Cloudflare R2 at media.casualdata.com/<date>/ (tools/film-upload.sh); the local copies serve previews.
 *.tif
 /newsknitter/video/nkdvd.zip
 /senseofpatterns/_data/sop-publication.zip
