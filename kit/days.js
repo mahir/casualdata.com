@@ -259,7 +259,7 @@ window.CD_DAYS = [
 		dek: "Boat arrivals in the Canary Islands in each month from January 2017 to November 2026.",
 		tags: ["canaryislands", "migration", "spain", "atlanticroute"],
 		reel: "2026-12-06-reel.mp4",
-		reelDek: "A 96-second film: every month since January 2017 drawn in as a bar, the most in one month climbing from 711 to 7,992 and 15,581 until November 2026 passes it with 15,754, then all 119 months re-sorted largest first.",
-		reelCover: 92.5
+		reelDek: "An 86-second film: more than 14,000 people reached El Hierro in November, an island of 11,993, on boats from Senegal and The Gambia that patrols pushed further south; then every month since 2017, November on top.",
+		reelCover: 80
 	}
 ];
