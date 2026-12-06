@@ -259,7 +259,7 @@ window.CD_DAYS = [
 		dek: "Boat arrivals in the Canary Islands in each month from January 2017 to November 2026.",
 		tags: ["canaryislands", "migration", "spain", "atlanticroute"],
 		reel: "2026-12-06-reel.mp4",
-		reelDek: "A 70-second film: more than 14,000 people reached El Hierro in November, an island of 11,993, on boats from Senegal and The Gambia that patrols pushed further south; then every month since 2017, November on top.",
+		reelDek: "More than 14,000 people landed on El Hierro in November. About 12,000 people live there.\n\nMost of them came from Senegal, The Gambia and Guinea. Boats that reached the island's small port, La Restinga, on 15 November had been at sea for five to eight days. More patrols off Senegal, Mauritania and Morocco are pushing departures further south, which makes the crossings longer.\n\nThe record before was October 2023, with 15,581. Earlier this year, no month passed 1,970.",
 		reelCover: 66
 	}
 ];
