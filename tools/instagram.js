@@ -129,7 +129,16 @@ function caption(day) {
 }
 
 // A reel: create a resumable container, then send the video's bytes to Meta's upload host.
+// With `day.videoUrl` Meta fetches the video from that address itself and processes it in the
+// background instead (resumable uploads of reels over about 45 s fail with "Request processing failed").
 async function reel(me, day, url, text) {
+	if (day.videoUrl) {
+		const params = { media_type: "REELS", video_url: day.videoUrl, caption: text, share_to_feed: "true" };
+		if (day.reelCover != null) params.thumb_offset = String(Math.round(day.reelCover * 1000));
+		const c = await api("POST", `/${me.id}/media`, params);
+		console.log(`container ${c.id} created from ${day.videoUrl}`);
+		return c.id;
+	}
 	const res = await fetch(url);
 	if (!res.ok) fail(`${url}: ${res.status}`);
 	const video = Buffer.from(await res.arrayBuffer());
@@ -200,6 +209,9 @@ async function extra() {
 	const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
 	const date = args.find(a => /^\d{4}-\d{2}-\d{2}$/.test(a)) || today;
 	const name = `extra-${date}.mp4`, video = MEDIA + name;
+	// A copy in R2 (media.casualdata.com/extra/<date>.mp4, served as video/mp4) is posted by video_url.
+	const r2 = `https://media.casualdata.com/extra/${date}.mp4`;
+	const r2ok = await fetch(r2, { method: "HEAD" }).then(r => r.ok && /video\/mp4/.test(r.headers.get("content-type") || "")).catch(() => false);
 	const res = await fetch(MEDIA + `extra-${date}.json`);
 	if (!res.ok) fail(`${MEDIA}extra-${date}.json: ${res.status}; upload it with gh release upload media`);
 	const meta = JSON.parse(await res.text());
@@ -208,24 +220,24 @@ async function extra() {
 	if (/casualdata\.com\/\d{4}-\d{2}-\d{2}/.test(text)) fail("an extra's caption must not link to a day's page");
 	if (text.length > 2200) fail(`the caption is ${text.length} characters; Instagram allows 2,200`);
 	if (((text.match(/(^|\s)#[\p{L}\p{N}_]+/gu)) || []).length > MAX_TAGS) fail(`the caption has more than ${MAX_TAGS} hashtags`);
-	const head = await fetch(video, { method: "HEAD" });
+	const head = r2ok ? { ok: true } : await fetch(video, { method: "HEAD" });
 	if (!head.ok) fail(`${video} is not in the media release (${head.status}); upload it with gh release upload media`);
-	console.log(`extra ${date}\n${video} (reel, cover at ${meta.cover ?? "default"} s)\n---\n${text}\n---`);
+	console.log(`extra ${date}\n${r2ok ? r2 + " (by video_url)" : video} (reel, cover at ${meta.cover ?? "default"} s)\n---\n${text}\n---`);
 	if (flag("--dry-run")) return;
 	if (!token) fail("IG_ACCESS_TOKEN is not set");
 	const me = await account();
 	const first = text.split("\n")[0].trim();
 	const recent = await api("GET", `/${me.id}/media`, { fields: "caption", limit: 25 });
-	if ((recent.data || []).some(m => (m.caption || "").split("\n")[0].trim() === first)) {
+	if (!flag("--check") && (recent.data || []).some(m => (m.caption || "").split("\n")[0].trim() === first)) {
 		console.log(`already posted on @${me.username}; skipping`);
 		return;
 	}
-	const container = await reel(me, { reel: name, reelCover: meta.cover }, video, text);
+	const container = await reel(me, { reel: name, reelCover: meta.cover, videoUrl: r2ok ? r2 : null }, video, text);
 	for (let i = 0; ; i++) {
 		const { status_code, status } = await api("GET", `/${container}`, { fields: "status_code,status" });
 		if (status_code === "FINISHED") break;
-		if (status_code === "ERROR" || status_code === "EXPIRED" || i >= 15) fail(`container ${container}: ${status_code}${status ? " (" + status + ")" : ""}`);
-		await new Promise(r => setTimeout(r, 60000));
+		if (status_code === "ERROR" || status_code === "EXPIRED" || i >= (r2ok ? 45 : 15)) fail(`container ${container}: ${status_code}${status ? " (" + status + ")" : ""}`);
+		await new Promise(r => setTimeout(r, r2ok ? 20000 : 60000));
 	}
 	if (flag("--check")) { console.log(`Instagram accepted the video (container ${container}); not published`); return; }
 	const { id: media } = await api("POST", `/${me.id}/media_publish`, { creation_id: container });
