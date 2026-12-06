@@ -9,8 +9,8 @@
 // --extra posts the day's extra instead: an Instagram-only reel that has no page on the site (the owner's
 // decision, 5 Dec 2026; .daily/loops/7-extra.md makes it). Both its files are assets of the `media`
 // release: `extra-YYYY-MM-DD.mp4` and `extra-YYYY-MM-DD.json`, `{ "caption": "...", "cover": <second>, "video": "<url>" }`.
-// With `video` (the film's R2 copy, https://media.casualdata.com/extra/YYYY-MM-DD.mp4) Meta fetches the film
-// itself (video_url): direct uploads of reels longer than about 45 s fail with "Request processing failed".
+// Meta fetches the film from the release itself (video_url, as for every reel). An optional `video` address in
+// the JSON replaces the release copy as the address Meta fetches.
 // The caption is posted as written. An extra whose caption's first line is already in a recent caption
 // is skipped. Its caption must not contain a casualdata.com/YYYY-MM-DD link, which would make the day's
 // own post look already posted.
@@ -131,8 +131,8 @@ function caption(day) {
 }
 
 // A reel: Meta fetches the video from its address (video_url) and processes it in the background.
-// Not a resumable upload: those fail with "Request processing failed" for reels over about 45 s
-// (5 Dec 2026), while video_url took a 69 s film from the media release (6 Dec).
+// Not a resumable upload (sending the bytes to rupload.facebook.com): Meta refused those with "Request
+// processing failed" for reels over about 45 s (5 Dec 2026). video_url took 69 s and 96 s reels (6 Dec).
 async function reel(me, day, url, text) {
 	const params = { media_type: "REELS", video_url: day.videoUrl || url, caption: text, share_to_feed: "true" };
 	if (day.reelCover != null) params.thumb_offset = String(Math.round(day.reelCover * 1000));
@@ -197,17 +197,17 @@ async function extra() {
 	const res = await fetch(MEDIA + `extra-${date}.json`);
 	if (!res.ok) fail(`${MEDIA}extra-${date}.json: ${res.status}; upload it with gh release upload media`);
 	const meta = JSON.parse(await res.text());
-	// `video` in the JSON: an address Meta fetches the film from itself (video_url), e.g. the R2 copy
-	// https://media.casualdata.com/extra/<date>.mp4. Not checked here: Cloudflare refuses GitHub's runners.
-	const r2 = /^https:\/\//.test(meta.video || "") ? meta.video : null, r2ok = !!r2;   // optional; the release copy is the default
+	// `video` in the JSON: another address for Meta to fetch the film from. Not checked here: it may refuse
+	// GitHub's runners (media.casualdata.com answers them 403) and still serve Meta.
+	const alt = /^https:\/\//.test(meta.video || "") ? meta.video : null;
 	const text = String(meta.caption || "").trim();
 	if (!text) fail(`extra-${date}.json has no caption`);
 	if (/casualdata\.com\/\d{4}-\d{2}-\d{2}/.test(text)) fail("an extra's caption must not link to a day's page");
 	if (text.length > 2200) fail(`the caption is ${text.length} characters; Instagram allows 2,200`);
 	if (((text.match(/(^|\s)#[\p{L}\p{N}_]+/gu)) || []).length > MAX_TAGS) fail(`the caption has more than ${MAX_TAGS} hashtags`);
-	const head = r2ok ? { ok: true } : await fetch(video, { method: "HEAD" });
+	const head = alt ? { ok: true } : await fetch(video, { method: "HEAD" });
 	if (!head.ok) fail(`${video} is not in the media release (${head.status}); upload it with gh release upload media`);
-	console.log(`extra ${date}\n${r2ok ? r2 + " (by video_url)" : video} (reel, cover at ${meta.cover ?? "default"} s)\n---\n${text}\n---`);
+	console.log(`extra ${date}\n${alt || video} (reel by video_url, cover at ${meta.cover ?? "default"} s)\n---\n${text}\n---`);
 	if (flag("--dry-run")) return;
 	if (!token) fail("IG_ACCESS_TOKEN is not set");
 	const me = await account();
@@ -217,12 +217,12 @@ async function extra() {
 		console.log(`already posted on @${me.username}; skipping`);
 		return;
 	}
-	const container = await reel(me, { reel: name, reelCover: meta.cover, videoUrl: r2ok ? r2 : null }, video, text);
+	const container = await reel(me, { reel: name, reelCover: meta.cover, videoUrl: alt }, video, text);
 	for (let i = 0; ; i++) {
 		const { status_code, status } = await api("GET", `/${container}`, { fields: "status_code,status" });
 		if (status_code === "FINISHED") break;
-		if (status_code === "ERROR" || status_code === "EXPIRED" || i >= (r2ok ? 45 : 15)) fail(`container ${container}: ${status_code}${status ? " (" + status + ")" : ""}`);
-		await new Promise(r => setTimeout(r, r2ok ? 20000 : 60000));
+		if (status_code === "ERROR" || status_code === "EXPIRED" || i >= 15) fail(`container ${container}: ${status_code}${status ? " (" + status + ")" : ""}`);
+		await new Promise(r => setTimeout(r, 60000));
 	}
 	if (flag("--check")) { console.log(`Instagram accepted the video (container ${container}); not published`); return; }
 	const { id: media } = await api("POST", `/${me.id}/media_publish`, { creation_id: container });
