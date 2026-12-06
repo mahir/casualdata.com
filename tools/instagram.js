@@ -16,8 +16,8 @@
 // own post look already posted.
 //
 // A day with `reel` in kit/days.js is posted as a reel instead: the video named there, an asset of the
-// repository's `media` release (the full-quality cut; the page plays its own small web encode), uploaded to Instagram from this process
-// (resumable upload, so Instagram never has to fetch it). `reelDek` replaces the dek in its caption and
+// repository's `media` release (the full-quality cut; the page plays its own small web encode)
+// (Instagram fetches it from the release by video_url). `reelDek` replaces the dek in its caption and
 // `reelCover` is the second of the video shown as its cover.
 //
 // With no date it posts the newest published (not draft) day dated today or earlier in New York.
@@ -130,31 +130,14 @@ function caption(day) {
 	return `${day.title}\n\n${(day.reel && day.reelDek) || day.dek}\n\nExplore it, change the view and see the sources: casualdata.com/${day.date}\n(link in bio)\n\n${tags}`;
 }
 
-// A reel: create a resumable container, then send the video's bytes to Meta's upload host.
-// With `day.videoUrl` Meta fetches the video from that address itself and processes it in the
-// background instead (resumable uploads of reels over about 45 s fail with "Request processing failed").
+// A reel: Meta fetches the video from its address (video_url) and processes it in the background.
+// Not a resumable upload: those fail with "Request processing failed" for reels over about 45 s
+// (5 Dec 2026), while video_url took a 69 s film from the media release (6 Dec).
 async function reel(me, day, url, text) {
-	if (day.videoUrl) {
-		const params = { media_type: "REELS", video_url: day.videoUrl, caption: text, share_to_feed: "true" };
-		if (day.reelCover != null) params.thumb_offset = String(Math.round(day.reelCover * 1000));
-		const c = await api("POST", `/${me.id}/media`, params);
-		console.log(`container ${c.id} created from ${day.videoUrl}`);
-		return c.id;
-	}
-	const res = await fetch(url);
-	if (!res.ok) fail(`${url}: ${res.status}`);
-	const video = Buffer.from(await res.arrayBuffer());
-	const params = { media_type: "REELS", upload_type: "resumable", caption: text, share_to_feed: "true" };
+	const params = { media_type: "REELS", video_url: day.videoUrl || url, caption: text, share_to_feed: "true" };
 	if (day.reelCover != null) params.thumb_offset = String(Math.round(day.reelCover * 1000));
 	const c = await api("POST", `/${me.id}/media`, params);
-	const up = await fetch(c.uri || `https://rupload.facebook.com/ig-api-upload/v27.0/${c.id}`, {
-		method: "POST",
-		headers: { Authorization: `OAuth ${token}`, offset: "0", file_size: String(video.length) },
-		body: video
-	});
-	const j = await up.json().catch(() => ({}));
-	if (!up.ok || j.success === false) fail(`upload of ${day.reel}: ${(j.debug_info && j.debug_info.message) || (j.error && j.error.message) || up.status}`);
-	console.log(`uploaded ${day.reel}, ${Math.round(video.length / 1e6)} MB`);
+	console.log(`container ${c.id} created from ${params.video_url}`);
 	return c.id;
 }
 
@@ -216,7 +199,7 @@ async function extra() {
 	const meta = JSON.parse(await res.text());
 	// `video` in the JSON: an address Meta fetches the film from itself (video_url), e.g. the R2 copy
 	// https://media.casualdata.com/extra/<date>.mp4. Not checked here: Cloudflare refuses GitHub's runners.
-	const r2 = /^https:\/\//.test(meta.video || "") ? meta.video : null, r2ok = !!r2;
+	const r2 = /^https:\/\//.test(meta.video || "") ? meta.video : null, r2ok = !!r2;   // optional; the release copy is the default
 	const text = String(meta.caption || "").trim();
 	if (!text) fail(`extra-${date}.json has no caption`);
 	if (/casualdata\.com\/\d{4}-\d{2}-\d{2}/.test(text)) fail("an extra's caption must not link to a day's page");
