@@ -6,8 +6,16 @@
   <atom:link href="https://casualdata.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>casualdata publishes one new interactive data visualization every day: a chart, map or picture of the day's news and data, each on its own dated page with its sources. It also keeps casualdata's data visualization art projects from 2007 to 2011.</description>
   <language>en</language>
-  <lastBuildDate>Sat, 05 Dec 2026 07:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Sun, 06 Dec 2026 07:00:00 +0000</lastBuildDate>
   <image><url>https://casualdata.com/img/og/logo.png</url><title>casualdata daily</title><link>https://casualdata.com/</link></image>
+  <item>
+    <title>15,754 people reached the Canary Islands by boat in November 2026, more than in any month on record</title>
+    <link>https://casualdata.com/2026-12-06/</link>
+    <guid isPermaLink="true">https://casualdata.com/2026-12-06/</guid>
+    <pubDate>Sun, 06 Dec 2026 07:00:00 +0000</pubDate>
+    <description>People who reached Spain’s Canary Islands by sea in each of the 119 months from January 2017 to November 2026, ranked. November 2026 had 15,754, the most of any month, 173 more than October 2023’s 15,581.</description>
+    <enclosure url="https://casualdata.com/2026-12-06/card.png" type="image/png" length="0"/>
+  </item>
   <item>
     <title>Wholesale electricity in Germany cost more on 3 December 2026 than on any day since September 2022</title>
     <link>https://casualdata.com/2026-12-05/</link>

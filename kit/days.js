@@ -251,5 +251,15 @@ window.CD_DAYS = [
 		reel: "2026-12-05-reel.mp4",
 		reelDek: "A 40-second film: every day of 2026 drawn in until 3 December rises red, then every year since 2015 under its price, where only 11 days, all in August and early September 2022, were higher.",
 		reelCover: 37.0
+	},
+	{
+		date: "2026-12-06",
+		path: "/2026-12-06/",
+		title: "15,754 people reached the Canary Islands by boat in November 2026, more than in any month on record",
+		dek: "Boat arrivals in the Canary Islands in each month from January 2017 to November 2026.",
+		tags: ["canaryislands", "migration", "spain", "atlanticroute"],
+		reel: "2026-12-06-reel.mp4",
+		reelDek: "A 96-second film: every month since January 2017 drawn in as a bar, the most in one month climbing from 711 to 7,992 and 15,581 until November 2026 passes it with 15,754, then all 119 months re-sorted largest first.",
+		reelCover: 92.5
 	}
 ];
