@@ -209,16 +209,12 @@ async function extra() {
 	const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
 	const date = args.find(a => /^\d{4}-\d{2}-\d{2}$/.test(a)) || today;
 	const name = `extra-${date}.mp4`, video = MEDIA + name;
-	// A copy in R2 (media.casualdata.com/extra/<date>.mp4, served as video/mp4) is posted by video_url.
-	const r2 = `https://media.casualdata.com/extra/${date}.mp4`;
-	const r2ok = await fetch(r2, { method: "HEAD" }).then(r => {
-		const ok = r.ok && /video\/mp4/.test(r.headers.get("content-type") || "");
-		if (!ok && r.status !== 404) console.log(`${r2}: ${r.status} ${r.headers.get("content-type")}; using the media release`);
-		return ok;
-	}).catch(e => { console.log(`${r2}: ${e.message}; using the media release`); return false; });
 	const res = await fetch(MEDIA + `extra-${date}.json`);
 	if (!res.ok) fail(`${MEDIA}extra-${date}.json: ${res.status}; upload it with gh release upload media`);
 	const meta = JSON.parse(await res.text());
+	// `video` in the JSON: an address Meta fetches the film from itself (video_url), e.g. the R2 copy
+	// https://media.casualdata.com/extra/<date>.mp4. Not checked here: Cloudflare refuses GitHub's runners.
+	const r2 = /^https:\/\//.test(meta.video || "") ? meta.video : null, r2ok = !!r2;
 	const text = String(meta.caption || "").trim();
 	if (!text) fail(`extra-${date}.json has no caption`);
 	if (/casualdata\.com\/\d{4}-\d{2}-\d{2}/.test(text)) fail("an extra's caption must not link to a day's page");
