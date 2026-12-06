@@ -8,7 +8,9 @@
 //
 // --extra posts the day's extra instead: an Instagram-only reel that has no page on the site (the owner's
 // decision, 5 Dec 2026; .daily/loops/7-extra.md makes it). Both its files are assets of the `media`
-// release: `extra-YYYY-MM-DD.mp4` and `extra-YYYY-MM-DD.json`, `{ "caption": "...", "cover": <second> }`.
+// release: `extra-YYYY-MM-DD.mp4` and `extra-YYYY-MM-DD.json`, `{ "caption": "...", "cover": <second>, "video": "<url>" }`.
+// With `video` (the film's R2 copy, https://media.casualdata.com/extra/YYYY-MM-DD.mp4) Meta fetches the film
+// itself (video_url): direct uploads of reels longer than about 45 s fail with "Request processing failed".
 // The caption is posted as written. An extra whose caption's first line is already in a recent caption
 // is skipped. Its caption must not contain a casualdata.com/YYYY-MM-DD link, which would make the day's
 // own post look already posted.
