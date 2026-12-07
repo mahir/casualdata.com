@@ -21,13 +21,15 @@
   <script src="/kit/theme.js?v=116912da"></script>
   <link rel="stylesheet" href="/kit/cd.css?v=6efa6006">
   <style>body.cd-day { --stage-min: 380px } @media (min-width: 1024px) { body.cd-day { --stage-min: 420px }
-    /* the title lies over the dark water on wide screens, so it takes the scene's pale ink by day and by night */
-    body[data-experiment] .cd-text { --ink: #E9E2CF; --ink-2: #A8A293; color: #E9E2CF; width: min(30vw, 420px); }
+    /* the title lies over the water on wide screens: the page's ink by day, the dark water's pale ink by night */
+    body[data-experiment] .cd-text { width: min(30vw, 420px); }
+    :root[data-theme="dark"] body[data-experiment] .cd-text { --ink: #E9E2CF; --ink-2: #A8A293; color: #E9E2CF; }
     body[data-experiment] .cd-head, body[data-experiment] .cd-text { pointer-events: none; }
     body[data-experiment] .cd-head a, body[data-experiment] .cd-head button { pointer-events: auto; } }
   /* the stage is the scroller: the canvas stays put (sticky) and draws from the scroll position */
-  .cd-stage { background: #0B0F14; contain: size; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-width: none; }
+  .cd-stage { background: #FFFFFF; contain: size; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-width: none; }
   @media (max-width: 720px) { body[data-experiment] .cd-title { font-size: 21px; } body[data-experiment] .cd-head { padding-block: 14px 12px; } }
+  :root[data-theme="dark"] .cd-stage { background: #0B0F14; }
   .cd-stage::-webkit-scrollbar { display: none; }
   .cd-stage canvas { position: sticky; inset: auto; top: 0; height: 100%; touch-action: pan-y !important; cursor: default; }
   .cd-stage .ph-spacer { width: 1px; pointer-events: none; }
@@ -81,6 +83,6 @@
 <script src="/kit/days.js"></script>
 <script src="/kit/cd.js?v=cab9fa0d"></script>
 <script src="data.js?v=1f13ceb3"></script>
-<script src="viz.js?v=442364dc"></script>
+<script src="viz.js?v=67a1626d"></script>
 </body>
 </html>

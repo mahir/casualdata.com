@@ -7,9 +7,23 @@
 	const D = window.CD_DATA, C = CD.colors;
 	const stage = document.getElementById("stage"), cv = document.getElementById("cv"), ctx = cv.getContext("2d");
 	const headEl = document.querySelector(".cd-head");
-	// the day's own palette, the same by day and by night: space, a dark sea, lighter land, one red
-	const SPACE = "#05090F", SEA = "#12283C", LAND = "#3A5368", LIMB = "#2B4A66", PALE = "#E9EFF4", DIM = "#93A4B4", FAINT = "#5B6B7A", RED = "#FF5A3D";
-	const GREYS = ["#FF5A3D", "#B4C2CE", "#B4C2CE", "#B4C2CE", "#B4C2CE", "#B4C2CE", "#73828F"];
+	// the day's own palette, in the reader's theme (the owner, 7 Dec: experiments follow day and night too):
+	// by night dark space, a dark sea, lighter land and light dots; by day white space, a pale globe and dark dots; one red in each
+	let SPACE, SEA, LAND, LIMB, PALE, DIM, FAINT, RED, GREYS, GLOW, BLEND, KEYOFF, KEYLINE, SEA_C, LAND_C;
+	const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+	function palette() {
+		if (C.dark) {
+			SPACE = "#05090F"; SEA = "#12283C"; LAND = "#3A5368"; LIMB = "#2B4A66"; PALE = "#E9EFF4"; DIM = "#93A4B4"; FAINT = "#5B6B7A"; RED = "#FF5A3D";
+			GREYS = ["#FF5A3D", "#B4C2CE", "#B4C2CE", "#B4C2CE", "#B4C2CE", "#B4C2CE", "#73828F"];
+			GLOW = "70,120,170,0.35"; BLEND = "lighter"; KEYOFF = "rgba(255,255,255,0.06)"; KEYLINE = "rgba(233,239,244,0.35)";
+		} else {
+			SPACE = "#FFFFFF"; SEA = "#D2DDE6"; LAND = "#F1F4F6"; LIMB = "#A9BACA"; PALE = "#14222E"; DIM = "#566878"; FAINT = "#9AA7B2"; RED = "#E8341C";
+			GREYS = ["#E8341C", "#53626F", "#53626F", "#53626F", "#53626F", "#53626F", "#98A5B0"];
+			GLOW = "90,130,170,0.16"; BLEND = "source-over"; KEYOFF = "rgba(20,34,46,0.04)"; KEYLINE = "rgba(20,34,46,0.3)";
+		}
+		SEA_C = hex(SEA); LAND_C = hex(LAND);
+	}
+	palette();
 	const SENTENCE = "11,179 of the 16,924 working satellites in orbit belong to Starlink.";
 	const RE = 6378.135, MU = 398600.8, J2 = 0.001082616, DEG = Math.PI / 180;
 	const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -87,8 +101,6 @@
 		const px = mc.getImageData(0, 0, MW, MH).data;
 		for (let k = 0; k < MW * MH; k++) mask[k] = px[4 * k] > 127 ? 1 : 0;
 	}
-	const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
-	const SEA_C = hex(SEA), LAND_C = hex(LAND);
 	const gcv = document.createElement("canvas"), gcx = gcv.getContext("2d");
 	function globe(c, cx, cy, Rp, v, maxPx) {
 		const n = Math.max(32, Math.min(maxPx, Math.round(2 * Rp)));
@@ -130,6 +142,7 @@
 		const v = o.view, L = layout(w, h, o.head, s, o.hide || 0), cx = x0 + L.cx, cy = y0 + L.cy;
 		// the low-orbit shell (1.09 Earth radii) fills the view at zoom 1; "far" shows the geostationary ring
 		const Rp = L.fit / 1.18 * v.zoom;
+		palette();
 		c.save();
 		c.beginPath(); c.rect(x0, y0, w, h); c.clip();
 		c.fillStyle = SPACE; c.fillRect(x0, y0, w, h);
@@ -139,7 +152,7 @@
 		// the Earth
 		c.globalAlpha = Math.min(ga * 3, 1);
 		const glow = c.createRadialGradient(cx, cy, Rp * 0.98, cx, cy, Rp * 1.12);
-		glow.addColorStop(0, "rgba(70,120,170,0.35)"); glow.addColorStop(1, "rgba(70,120,170,0)");
+		glow.addColorStop(0, `rgba(${GLOW})`); glow.addColorStop(1, `rgba(${GLOW.replace(/[\d.]+$/, "0")})`);
 		c.fillStyle = glow; c.beginPath(); c.arc(cx, cy, Rp * 1.12, 0, 7); c.fill();
 		globe(c, cx, cy, Rp, v, o.exporting ? 900 : 380);
 		c.strokeStyle = LIMB; c.lineWidth = 1 * s; c.beginPath(); c.arc(cx, cy, Rp, 0, 7); c.stroke();
@@ -147,7 +160,7 @@
 
 		// the satellites: rising from the ground to their orbits as the page opens, Starlink last
 		const iso = o.iso, dot = Math.max(1.5, 1.9 * s * Math.min(1.25, Math.max(0.8, v.zoom))), hd = dot / 2;
-		c.globalCompositeOperation = "lighter";
+		c.globalCompositeOperation = BLEND;
 		for (let pass = 0; pass < 2; pass++) {
 			for (let k = 0; k < N; k++) {
 				const g = el.g[k];
@@ -228,8 +241,8 @@
 			let xx = xr - tw;
 			labels.forEach((l, j) => {
 				const on = j === active;
-				c.fillStyle = on ? PALE : "rgba(255,255,255,0.06)"; c.fillRect(xx, yb - hh, ws[j], hh);
-				c.strokeStyle = "rgba(233,239,244,0.35)"; c.lineWidth = 1; c.strokeRect(xx + 0.5, yb - hh + 0.5, ws[j] - 1, hh - 1);
+				c.fillStyle = on ? PALE : KEYOFF; c.fillRect(xx, yb - hh, ws[j], hh);
+				c.strokeStyle = KEYLINE; c.lineWidth = 1; c.strokeRect(xx + 0.5, yb - hh + 0.5, ws[j] - 1, hh - 1);
 				c.fillStyle = on ? SPACE : PALE; c.fillText(l, xx + pads, yb - hh / 2 + 4.5);
 				hits.push({ kind, i: j, x: xx, y: yb - hh, w: ws[j], h: hh });
 				xx += ws[j];
@@ -391,6 +404,7 @@
 	// always the whole sky at the time of the download, from above the North Atlantic, with the sentence
 	function exportDraw(c, x, y, w, h, u) {
 		propagate(D.ref); lastProp = -1;
+		palette();
 		c.save();
 		c.fillStyle = SPACE; c.fillRect(x, y, w, h);
 		const wide = w / h > 1.3;

@@ -7,8 +7,13 @@
 	const D = window.CD_DATA, C = CD.colors;
 	const stage = document.getElementById("stage"), cv = document.getElementById("cv"), ctx = cv.getContext("2d");
 	const headEl = document.querySelector(".cd-head");
-	// the day's own palette, the same by day and by night: a dark sea, pale storms, one red
-	const BG = "#08121C", SEA = "#0E1F30", PALE = "#DDE7EF", DIM = "#8FA3B5", RED = "#FF5A3D", LINE = "#2A4057";
+	// the day's own palette, in the reader's theme: by night a dark sea and pale storms, by day a pale sea and ink
+	// storms (the owner, 7 Dec: experiments follow day and night too), one red in each
+	let BG, SEA, PALE, DIM, RED, LINE;
+	const palette = () => C.dark
+		? (BG = "#08121C", SEA = "#0E1F30", PALE = "#DDE7EF", DIM = "#8FA3B5", RED = "#FF5A3D", LINE = "#2A4057")
+		: (BG = "#FFFFFF", SEA = "#E8EEF3", PALE = "#14222E", DIM = "#566878", RED = "#E8341C", LINE = "#BCC9D5");
+	palette();
 	const SENTENCE = "One hurricane in the Atlantic in the 2026 season. The last season with so few was 1925.";
 	const DAYS = 200, HOURS = DAYS * 24;                 // 15 May 00:00 to 1 December 00:00 UTC
 	const PLAY = 18000, HOLD = 700;                      // the season in 18 seconds, after a short rest
@@ -195,6 +200,7 @@
 		const g = layout(c, x, y, w, h, s, exporting, hb);
 		const tt = exporting ? null : t, m = exporting ? 1 : mix, pick = exporting ? -1 : sel >= 0 ? sel : hover;
 		const mono = px => `400 ${px * s}px ${C.mono}`;
+		palette();
 		c.save();
 		c.fillStyle = BG; c.fillRect(x, y, w, h);
 		c.textBaseline = "alphabetic"; c.textAlign = "left";

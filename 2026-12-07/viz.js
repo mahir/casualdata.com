@@ -11,8 +11,15 @@
 	const ctx = cv.getContext("2d");
 	const P = D.people, G = D.groups, X = D.context;
 	const LEN = X.length.metres;                               // 185.3 m
-	const WATER = "#0B0F14", HULL = "#9A9384", INSIDE = "#121820", PALE = "#E9E2CF", DIM = "#8F8A7E";
-	let RED = C.red;                                           // the day's red, which reads on the dark water in both themes
+	// the scene's own palette, in the reader's theme (the owner, 7 Dec: experiments follow day and night too):
+	// by night dark water and pale type, by day white water, a warm pale hull and ink; the kit's red in each
+	let WATER, HULL, INSIDE, PALE, DIM, GRAVE, BOX, BOXLINE, RED;
+	function palette() {
+		RED = C.red;
+		if (C.dark) { WATER = "#0B0F14"; HULL = "#9A9384"; INSIDE = "#121820"; PALE = "#E9E2CF"; DIM = "#8F8A7E"; GRAVE = "#3A1812"; BOX = "rgba(11,15,20,0.9)"; BOXLINE = "154,147,132"; }
+		else { WATER = "#FFFFFF"; HULL = "#8A8273"; INSIDE = "#F1EEE7"; PALE = "#1D1B17"; DIM = "#6B665B"; GRAVE = "#E7C9BE"; BOX = "rgba(255,255,255,0.92)"; BOXLINE = "138,130,115"; }
+	}
+	palette();
 	const SENTENCE = "1,177 men died on the USS Arizona on 7 December 1941. More than 900 are still inside it.";
 	const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -143,7 +150,7 @@
 
 	// ---------- the drawing, for the stage and the share images ----------
 	function draw(c, w, h, s, o) {
-		RED = C.red;
+		palette();
 		const l = layout(w, h, s, o.head, o.exporting);
 		const S = o.exporting ? 0 : Math.max(0, Math.min(o.S, l.total));
 		const cam = camera(l, S), grow = o.grow;
@@ -152,7 +159,7 @@
 		const grave = o.exporting ? 0 : CARDS.filter(k => k.grave).map(k => { const y = cam.by + k.u / LEN * cam.len; return cam.over >= 1 && cam.end === 0 ? Math.max(0, 1 - Math.abs(y - h * 0.42) / (h * 0.55)) : 0; })[0];
 		// the hull
 		c.save(); hullPath(c, cam); c.fillStyle = INSIDE; c.globalAlpha = Math.min(1, grow * 2); c.fill();
-		if (grave > 0) { c.globalAlpha = grave * 0.8; c.fillStyle = "#3A1812"; c.fill(); }
+		if (grave > 0) { c.globalAlpha = grave * 0.8; c.fillStyle = GRAVE; c.fill(); }
 		c.globalAlpha = Math.min(1, grow * 2) * 0.85; c.strokeStyle = HULL; c.lineWidth = Math.max(1, 1.2 * s); c.stroke(); c.restore();
 		// the ruler down the left of the hull, every 10 m, while travelling along it
 		if (cam.over > 0.02) {
@@ -212,8 +219,8 @@
 				const lines = wrap(c, k.text, cw - (l.small ? 28 : 0) * s), lh = 20 * s;
 				const dotsH = k.dots ? Math.ceil(k.dots.n / 20) * 11 * s + 12 * s : 0;
 				const bh = lines.length * lh + dotsH + (l.small ? 22 : 4) * s;
-				if (l.small) { c.globalAlpha *= 1; c.fillStyle = "rgba(11,15,20,0.9)"; c.fillRect(cx, y, cw, bh); c.strokeStyle = "rgba(154,147,132,0.5)"; c.strokeRect(cx + 0.5, y + 0.5, cw - 1, bh - 1); }
-				else { c.strokeStyle = "rgba(154,147,132,0.6)"; c.beginPath(); c.moveTo(cam.cx + cam.wid / 2 + 6 * s, y + 6 * s); c.lineTo(cx - 8 * s, y + 6 * s); c.stroke(); }
+				if (l.small) { c.globalAlpha *= 1; c.fillStyle = BOX; c.fillRect(cx, y, cw, bh); c.strokeStyle = `rgba(${BOXLINE},0.5)`; c.strokeRect(cx + 0.5, y + 0.5, cw - 1, bh - 1); }
+				else { c.strokeStyle = `rgba(${BOXLINE},0.6)`; c.beginPath(); c.moveTo(cam.cx + cam.wid / 2 + 6 * s, y + 6 * s); c.lineTo(cx - 8 * s, y + 6 * s); c.stroke(); }
 				let ty = y + (l.small ? 26 : 12) * s; const tx = cx + (l.small ? 14 : 0) * s;
 				lines.forEach((ln, j) => { if (ln === null) { ty += 6 * s; return; } c.fillStyle = j === 0 || lines.indexOf(null) > j ? PALE : PALE; c.font = `${lines.indexOf(null) < 0 || j < lines.indexOf(null) ? 600 : 400} ${15 * s}px ${C.sans}`; c.fillText(ln, tx, ty); ty += lh; });
 				if (k.dots) { // the count drawn as marks: brothers who died / the eight unknowns dug up
@@ -294,9 +301,10 @@
 	// ---------- the share images: the overview, with the sentence written in ----------
 	function exportDraw(c, x, y, w, h, u) {
 		c.save(); c.translate(x, y);
-		c.fillStyle = WATER; c.fillRect(0, 0, w, h);             // the scene is a dark picture inside the image's own margin, as on 4 Dec
+		palette();
+		c.fillStyle = WATER; c.fillRect(0, 0, w, h);             // the scene inside the image's own margin, as on 4 Dec
 		const wide = w / h > 1.3, pad = 40 * u, tw = wide ? w * 0.42 : w - 2 * pad;
-		const fs = (wide ? 50 : 58) * u; RED = C.red; c.font = `600 ${fs}px ${C.sans}`; c.textBaseline = "alphabetic";
+		const fs = (wide ? 50 : 58) * u; c.font = `600 ${fs}px ${C.sans}`; c.textBaseline = "alphabetic";
 		const lines = wrap(c, SENTENCE, tw).filter(l => l !== null);
 		let ty = pad + fs * 0.9;
 		for (const ln of lines) { let xx = pad; for (const part of ln.split(/(1,177|USS Arizona)/)) { if (!part) continue; c.fillStyle = /1,177|USS Arizona/.test(part) ? RED : PALE; c.fillText(part, xx, ty); xx += c.measureText(part).width; } ty += fs * 1.12; }
