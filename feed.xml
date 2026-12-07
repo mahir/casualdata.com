@@ -6,8 +6,16 @@
   <atom:link href="https://casualdata.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>casualdata publishes one new interactive data visualization every day: a chart, map or picture of the day's news and data, each on its own dated page with its sources. It also keeps casualdata's data visualization art projects from 2007 to 2011.</description>
   <language>en</language>
-  <lastBuildDate>Sun, 06 Dec 2026 07:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Mon, 07 Dec 2026 07:00:00 +0000</lastBuildDate>
   <image><url>https://casualdata.com/img/og/logo.png</url><title>casualdata daily</title><link>https://casualdata.com/</link></image>
+  <item>
+    <title>1,177 men died on the USS Arizona at Pearl Harbor on 7 December 1941, nearly half of everyone killed that day. More than 900 are still inside the ship</title>
+    <link>https://casualdata.com/2026-12-07/</link>
+    <guid isPermaLink="true">https://casualdata.com/2026-12-07/</guid>
+    <pubDate>Mon, 07 Dec 2026 07:00:00 +0000</pubDate>
+    <description>On 7 December 1941, 2,390 Americans were killed at Pearl Harbor, the National Park Service counts; 1,177 of them were crew of the battleship USS Arizona, and more than 900 of those were never brought out of the sunken ship. One light for each name on a list of the dead, with the Arizona drawn at its real length of 185 metres, to scroll from bow to stern.</description>
+    <enclosure url="https://casualdata.com/2026-12-07/card.png" type="image/png" length="0"/>
+  </item>
   <item>
     <title>15,754 people reached the Canary Islands by boat in November 2026, more than in any month on record</title>
     <link>https://casualdata.com/2026-12-06/</link>

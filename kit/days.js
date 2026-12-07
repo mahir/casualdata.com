@@ -261,5 +261,15 @@ window.CD_DAYS = [
 		reel: "2026-12-06-reel.mp4",
 		reelDek: "More than 14,000 people landed on El Hierro in November. About 12,000 people live there.\n\nMost of them came from Senegal, The Gambia and Guinea. Boats that reached the island's small port, La Restinga, on 15 November had been at sea for five to eight days. More patrols off Senegal, Mauritania and Morocco are pushing departures further south, which makes the crossings longer.\n\nThe record before was October 2023, with 15,581. Earlier this year, no month passed 1,970.",
 		reelCover: 66
+	},
+	{
+		date: "2026-12-07",
+		path: "/2026-12-07/",
+		title: "1,177 men died on the USS Arizona at Pearl Harbor on 7 December 1941, nearly half of everyone killed that day. More than 900 are still inside the ship",
+		dek: "One light for each name on a list of those killed in the attack, with the USS Arizona drawn at its real length, 185 metres.",
+		tags: ["pearlharbor", "ussarizona", "pearlharbor85", "ww2"],
+		reel: "2026-12-07-reel.mp4",
+		reelDek: "2,390 Americans, service members and civilians, were killed at Pearl Harbor on 7 December 1941. On the Arizona alone, 1,104 sailors and 73 Marines died. 38 sets of brothers served aboard, and 63 of the 79 brothers were killed.\n\n86 of the ship's dead were recovered but never named, and were buried as unknowns in Honolulu. On 2 November the Defense POW/MIA Accounting Agency dug up the first eight for DNA tests. Families have now given DNA samples for 753 of the crew, past the 643 the agency said it needed before it would begin.\n\nThe agency did the same for the USS Oklahoma from 2015. Only 35 of its 429 dead had been named at the time; over 300 more have been named since.",
+		reelCover: 111
 	}
 ];
