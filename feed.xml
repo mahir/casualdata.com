@@ -6,8 +6,16 @@
   <atom:link href="https://casualdata.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>casualdata publishes one new interactive data visualization every day: a chart, map or picture of the day's news and data, each on its own dated page with its sources. It also keeps casualdata's data visualization art projects from 2007 to 2011.</description>
   <language>en</language>
-  <lastBuildDate>Mon, 07 Dec 2026 07:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 08 Dec 2026 07:00:00 +0000</lastBuildDate>
   <image><url>https://casualdata.com/img/og/logo.png</url><title>casualdata daily</title><link>https://casualdata.com/</link></image>
+  <item>
+    <title>Hong Kong reached 28.9 °C on 3 December 2026, its hottest December day since records began in 1884</title>
+    <link>https://casualdata.com/2026-12-08/</link>
+    <guid isPermaLink="true">https://casualdata.com/2026-12-08/</guid>
+    <pubDate>Tue, 08 Dec 2026 07:00:00 +0000</pubDate>
+    <description>The highest temperature of every December day at the Hong Kong Observatory since 1884, 4,192 days in all. On 3 December 2026 it reached 28.9 °C, above the old record of 28.7 °C set in 1953 and equalled in 2023.</description>
+    <enclosure url="https://casualdata.com/2026-12-08/card.png" type="image/png" length="0"/>
+  </item>
   <item>
     <title>1,177 men died on the USS Arizona at Pearl Harbor on 7 December 1941, nearly half of everyone killed that day. More than 900 are still inside the ship</title>
     <link>https://casualdata.com/2026-12-07/</link>

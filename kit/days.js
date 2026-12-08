@@ -271,5 +271,15 @@ window.CD_DAYS = [
 		reel: "2026-12-07-reel.mp4",
 		reelDek: "2,390 Americans, service members and civilians, were killed at Pearl Harbor on 7 December 1941. On the Arizona alone, 1,104 sailors and 73 Marines died. 38 sets of brothers served aboard, and 63 of the 79 brothers were killed.\n\n86 of the ship's dead were recovered but never named, and were buried as unknowns in Honolulu. On 2 November the Defense POW/MIA Accounting Agency dug up the first eight for DNA tests. Families have now given DNA samples for 753 of the crew, past the 643 the agency said it needed before it would begin.\n\nThe agency did the same for the USS Oklahoma from 2015. Only 35 of its 429 dead had been named at the time; over 300 more have been named since.",
 		reelCover: 111
+	},
+	{
+		date: "2026-12-08",
+		path: "/2026-12-08/",
+		title: "Hong Kong reached 28.9 °C on 3 December 2026, its hottest December day since records began in 1884",
+		dek: "The highest temperature of every December day at the Hong Kong Observatory since 1884, one dot per day.",
+		tags: ["hongkong", "climate", "weather", "heat"],
+		reel: "2026-12-08-reel.mp4",
+		reelDek: "The Hong Kong Observatory measured 28.9 °C at 2:30 pm on 3 December, the hottest December day at its headquarters since records began in 1884. The old record, 28.7 °C, was set in 1953 and equalled in 2023. A normal December afternoon there peaks at about 20.4 °C.\n\nThe whole month has started warm. The first six days averaged 26.7 °C, and six of the first seven reached 25 °C or more, already as many as in all of December 2023. Only December 1968, with 13 such days, had more.\n\nIt follows Hong Kong's hottest autumn and hottest October on record, which the Observatory put down to climate warming and a very strong El Niño. Shanghai broke its own December record the same week: 26.6 °C on 6 December, against 24.1 °C set in 1921.",
+		reelCover: 67
 	}
 ];
