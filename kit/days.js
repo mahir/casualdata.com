@@ -281,5 +281,15 @@ window.CD_DAYS = [
 		reel: "2026-12-08-reel.mp4",
 		reelDek: "The Hong Kong Observatory measured 28.9 °C at 2:30 pm on 3 December, the hottest December day at its headquarters since records began in 1884. The old record, 28.7 °C, was set in 1953 and equalled in 2023. A normal December afternoon there peaks at about 20.4 °C.\n\nThe whole month has started warm. The first six days averaged 26.7 °C, and six of the first seven reached 25 °C or more, already as many as in all of December 2023. Only December 1968, with 13 such days, had more.\n\nIt follows Hong Kong's hottest autumn and hottest October on record, which the Observatory put down to climate warming and a very strong El Niño. Shanghai broke its own December record the same week: 26.6 °C on 6 December, against 24.1 °C set in 1921.",
 		reelCover: 67
+	},
+	{
+		date: "2026-12-09",
+		path: "/2026-12-09/",
+		title: "Nigeria has three of every ten malaria deaths in the world: an estimated 185,000 in 2024",
+		dek: "Each African country is redrawn at the size of its estimated malaria deaths in 2024. Nigeria has 3% of the world’s people and 30% of the deaths.",
+		tags: ["malaria", "nigeria", "africa", "globalhealth"],
+		reel: "2026-12-09-reel.mp4",
+		reelDek: "Nigeria has about 3% of the world's people. By WHO's estimate of deaths and the World Bank's count of people, malaria killed about 79 of every 100,000 Nigerians in 2024; for the world as a whole it was about 7.5. The estimate for Nigeria is uncertain: WHO's range runs from 135,000 to 264,000 deaths.\n\nNearly all of it happens in Africa: 594,119 of an estimated 609,930 deaths worldwide. DR Congo, Niger and Tanzania come next, and together with Nigeria the four countries have just over half. In WHO's African region, about 75% of those who die are children under five.\n\nThe world's toll fell from 863,523 in 2000 to 567,186 in 2019, and has been higher every year since. India went from 32,354 deaths to 3,431. Ethiopia went from 5,708 in 2019 to 22,360. These are WHO's estimates from December 2025; its next report is due on 9 December 2026.",
+		reelCover: 89
 	}
 ];
