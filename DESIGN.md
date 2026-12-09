@@ -140,14 +140,14 @@ This file documents the daily frame (`kit/`). The 2007–2011 archive pages (`/w
 
 **Key Characteristics:**
 - Two grounds, chosen by the reader's local hour; every token has a day and a night value and every drawing works on both.
-- One accent, red, tuned per ground; everything else is ink and greys between page and ink.
+- Red, tuned per ground, marks the one point that matters. Since 2026-12-08 the data may also bring its own colours, 3D, illustration or any other method when the picture needs them ("The Colour and Medium Rule").
 - Host Grotesk for names and sentences, Ioskeley Mono uppercase for short labels.
 - Flat: 1px rules, square chart surfaces, pill buttons, no shadows.
 - One screen per day when it fits; the chart has a floor height and the page scrolls rather than squeeze it.
 
 ## Colors
 
-A white or black page, ink, three warm greys, and one red per ground, with a green that stands in for it on charts about political parties. The two theme sets swap in full on `:root[data-theme="dark"]`; canvas drawings read the same tokens through `CD.colors` and redraw when the theme turns.
+A white or black page, ink, three warm greys, and one red per ground, with a green that stands in for it on charts about political parties. The frame (top bar, type, buttons, foot) uses only these. Inside the drawing a day may add colours of its own ("The Colour and Medium Rule"). The two theme sets swap in full on `:root[data-theme="dark"]`; canvas drawings read the same tokens through `CD.colors` and redraw when the theme turns.
 
 ### Primary
 - **Signal Red** (red, day): the one point that matters in each chart (the red line, the red dot, the red arrow, the red people), and large labels. At 4.3:1 on white it is below body-text contrast, so it is never used for running text.
@@ -163,7 +163,9 @@ A white or black page, ink, three warm greys, and one red per ground, with a gre
 - **Logo Ink / Night Logo Ink** (logo, logo-night): the logo only, 90% black on the white page and 90% white on the black one (the user's choice on 2026-11-19). Nothing else in the frame uses them.
 
 ### Named Rules
-**The One Red Rule.** Each chart has exactly one red idea: one line, one arrow, one row, one group of people, one "you". Everything else in the drawing is ink, Graphite, Stone or Hairline. If a second thing wants to be red, it is not the point.
+**The One Red Rule.** Each chart has exactly one red idea: one line, one arrow, one row, one group of people, one "you". If a second thing wants to be red, it is not the point.
+
+**The Colour and Medium Rule** (the user's decision on 2026-12-08: "it's also ok to use more colors than red if we need and use 3d, illustrations or any other methods"). Every day, not only on experiment nights, the drawing may use more colours than red where the data needs them (categories that must be told apart, a heat or depth scale, land and sea, the colours of real things), and may be 3D, illustrated, textured or made with any other method, when that makes a better picture of the data (`.daily/inspiration/forms.md`). Ink and greys remain the default for everything that does not need a colour. Colour carries meaning, never decoration; a day's own colours work on both grounds (a day and a night value each), marks keep 3:1 and text 4.5:1, and a key or direct labels name every colour. Red still marks only the point that matters, and the No Party Colors Rule still holds on pages.
 
 **The No Party Colors Rule.** On a chart about political parties the accent is Party-Day Green, never red, and blue is never used: readers take red for Republican and blue for Democratic, so a red highlight tells the wrong story at first glance. The parties themselves stay in ink and greys, named in the key. The user's decision on 2026-11-09; 5, 7 and 9 Nov 2026 follow it.
 
@@ -264,7 +266,7 @@ An ink pill with paper mono label text, centred 24px from the bottom, rising 20p
 
 ### Do:
 - **Do** read every color from the tokens (`var(--…)` in CSS, `CD.colors` in canvas) and redraw on the `cd-theme` event.
-- **Do** give each chart exactly one red idea (green on a chart about political parties) and draw everything else in ink, Graphite, Stone and Hairline.
+- **Do** give each chart exactly one red idea (green on a chart about political parties); draw the rest in ink and greys unless the data needs its own colours, 3D or illustration (The Colour and Medium Rule).
 - **Do** put the chart's point in words inside the drawing, with `CD.label` beside the point.
 - **Do** keep short labels in uppercase Ioskeley Mono at 11.5–12px and sentences in Host Grotesk in their own case.
 - **Do** give phone controls 44px minimum targets and keep previous day, All days, Share and next day in the bottom bar.
