@@ -361,7 +361,9 @@
 
 	// ---------- the film (since 30 Nov 2026) ----------
 	// A day with <body data-film="0:48"> also has a motion film of the same story: /<date>/film-wide.mp4 and
-	// film-tall.mp4 (silent web encodes, with film-wide.webp and film-tall.webp as posters). The chart stays the
+	// film-tall.mp4 (web encodes, with film-wide.webp and film-tall.webp as posters; since 9 Dec 2026 they carry a
+	// spoken voice, so the film plays with its sound: the reader's press on Film is what starts it, and a reader who
+	// mutes it stays muted on every day; a browser that refuses sound gets the film muted, with the controls there). The chart stays the
 	// default; a Map · Film switch under the dek swaps the stage to the film. A wide stage gets the 16:9 cut beside
 	// the title, a tall one the 9:16 cut, the element sized to the film so the player's controls sit on the picture.
 	// Nothing is fetched until the reader asks. data-film-label, if set, is the video's aria-label. Going back to the
@@ -379,9 +381,19 @@
 		sw.firstChild.textContent = chartName; sw.querySelector(".dur").textContent = filmLen;
 		dek.after(sw);
 		const film = document.createElement("video");
-		film.id = "cd-film"; film.hidden = true; film.muted = true; film.controls = true; film.preload = "none";
-		film.setAttribute("playsinline", ""); film.setAttribute("muted", "");
-		film.setAttribute("aria-label", document.body.dataset.filmLabel || `A film of the same story, ${filmLen} long. No sound.`);
+		film.id = "cd-film"; film.hidden = true; film.controls = true; film.preload = "none";
+		film.setAttribute("playsinline", "");
+		film.setAttribute("aria-label", document.body.dataset.filmLabel || `A film of the same story, ${filmLen} long.`);
+		// quiet: what the reader last chose (the mute button in the player's own controls), kept across days
+		let quiet = false; try { quiet = localStorage.getItem("cd-film-muted") === "1"; } catch (e) {}
+		film.muted = quiet;
+		let forced = false;   // the next mute is the browser's doing, not the reader's choice
+		film.addEventListener("volumechange", () => {
+			if (forced) { forced = false; return; }
+			if (film.muted !== quiet) { quiet = film.muted; try { localStorage.setItem("cd-film-muted", quiet ? "1" : "0"); } catch (e) {} }
+		});
+		// play with the sound the reader wants; if the browser will not start sound, play muted rather than not at all
+		const play = () => film.play().catch(() => { if (!film.muted) { forced = true; film.muted = true; film.play().catch(() => {}); } });
 		filmStage.appendChild(film);
 		const views = sw.querySelectorAll("button"), still = matchMedia("(prefers-reduced-motion: reduce)");
 		const place = () => {
@@ -394,14 +406,14 @@
 				const t = film.currentTime || 0, playing = !film.paused;
 				film.dataset.cut = cut; film.poster = `film-${cut}.webp`; film.src = `${filmAt}film-${cut}.mp4`;
 				if (t) film.currentTime = t;
-				if (playing) film.play().catch(() => {});
+				if (playing) play();
 			}
 		};
 		const show = on => {
 			document.body.classList.toggle("film", on);
 			views.forEach(b => b.setAttribute("aria-pressed", (b.dataset.view === "film") === on ? "true" : "false"));
 			film.hidden = !on;
-			if (on) { place(); if (!still.matches) film.play().catch(() => {}); film.focus(); }
+			if (on) { place(); if (!still.matches) play(); film.focus(); }
 			else { film.pause(); const c = filmStage.querySelector("canvas"); if (c) c.focus(); filmStage.dispatchEvent(new Event("cd:chart")); }
 		};
 		views.forEach(b => b.addEventListener("click", () => { const on = b.dataset.view === "film"; if (on === film.hidden) show(on); }));
