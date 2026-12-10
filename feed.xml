@@ -6,8 +6,16 @@
   <atom:link href="https://casualdata.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>casualdata publishes one new interactive data visualization every day: a chart, map or picture of the day's news and data, each on its own dated page with its sources. It also keeps casualdata's data visualization art projects from 2007 to 2011.</description>
   <language>en</language>
-  <lastBuildDate>Wed, 09 Dec 2026 07:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Thu, 10 Dec 2026 07:00:00 +0000</lastBuildDate>
   <image><url>https://casualdata.com/img/og/logo.png</url><title>casualdata daily</title><link>https://casualdata.com/</link></image>
+  <item>
+    <title>At the South Pole, 274 of IceCube’s 348 neutrino alerts came up through the Earth. Francis Halzen receives the Nobel Prize for the detector on 10 December 2026</title>
+    <link>https://casualdata.com/2026-12-10/</link>
+    <guid isPermaLink="true">https://casualdata.com/2026-12-10/</guid>
+    <pubDate>Thu, 10 Dec 2026 07:00:00 +0000</pubDate>
+    <description>IceCube, the neutrino detector in the ice under the South Pole, flagged 348 high-energy neutrino alerts from May 2011 to October 2023. By their best-fit direction, 274 came from under the horizon, on straight paths through the Earth, and 74 from the sky above. Each is drawn on its path through a cut-through planet. Francis Halzen receives the 2026 Nobel Prize in Physics on 10 December 2026.</description>
+    <enclosure url="https://casualdata.com/2026-12-10/card.png" type="image/png" length="0"/>
+  </item>
   <item>
     <title>Nigeria has three of every ten malaria deaths in the world: an estimated 185,000 in 2024</title>
     <link>https://casualdata.com/2026-12-09/</link>

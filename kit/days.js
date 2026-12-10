@@ -291,5 +291,15 @@ window.CD_DAYS = [
 		reel: "2026-12-09-reel.mp4",
 		reelDek: "Nigeria has about 3% of the world's people. By WHO's estimate of deaths and the World Bank's count of people, malaria killed about 79 of every 100,000 Nigerians in 2024; for the world as a whole it was about 7.5. The estimate for Nigeria is uncertain: WHO's range runs from 135,000 to 264,000 deaths.\n\nNearly all of it happens in Africa: 594,119 of an estimated 609,930 deaths worldwide. DR Congo, Niger and Tanzania come next, and together with Nigeria the four countries have just over half. In WHO's African region, about 75% of those who die are children under five.\n\nThe world's toll fell from 863,523 in 2000 to 567,186 in 2019, and has been higher every year since. India went from 32,354 deaths to 3,431. Ethiopia went from 5,708 in 2019 to 22,360. These are WHO's estimates from December 2025; its next report is due on 9 December 2026.",
 		reelCover: 89
+	},
+	{
+		date: "2026-12-10",
+		path: "/2026-12-10/",
+		title: "At the South Pole, 274 of IceCube’s 348 neutrino alerts came up through the Earth. Francis Halzen receives the Nobel Prize for the detector on 10 December 2026",
+		dek: "Each line is one high-energy neutrino alert from 2011 to 2023, drawn on the path it took to the detector under the South Pole.",
+		tags: ["icecube", "neutrinos", "nobelprize", "physics"],
+		reel: "2026-12-10-reel.mp4",
+		reelDek: "IceCube is a cubic kilometre of ice under the South Pole with 5,160 light sensors in it, the highest of them 1,450 metres down. A neutrino can't be seen directly; the sensors catch the light made when one interacts with the ice. From May 2011 to October 2023 the detector flagged 348 high-energy alerts, each with a best-fit direction.\n\nBy that direction, 274 came from under the horizon, which at the Pole means through the planet. Mostly not far through it: half of those paths are shorter than 2,866 km and only 13 are longer than 10,000. The longest, on 29 June 2019, ran 12,685 km; the Earth is 12,742 km across. These are candidates, not confirmed neutrinos from space: 235 of the 348 have a less than even chance of being one.\n\nOne alert, on 22 September 2017, came from the direction of a blazar that was flaring at the time. Until then the only single sources seen in neutrinos were the Sun and supernova 1987A. Halzen is the only physics laureate of 2026; the prize cites the observatory and the discovery of high-energy neutrinos of astrophysical origin.",
+		reelCover: 122.0
 	}
 ];
