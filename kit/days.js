@@ -301,5 +301,15 @@ window.CD_DAYS = [
 		reel: "2026-12-10-reel.mp4",
 		reelDek: "IceCube is a cubic kilometre of ice under the South Pole with 5,160 light sensors in it, the highest of them 1,450 metres down. A neutrino can't be seen directly; the sensors catch the light made when one interacts with the ice. From May 2011 to October 2023 the detector flagged 348 high-energy alerts, each with a best-fit direction.\n\nBy that direction, 274 came from under the horizon, which at the Pole means through the planet. Mostly not far through it: half of those paths are shorter than 2,866 km and only 13 are longer than 10,000. The longest, on 29 June 2019, ran 12,685 km; the Earth is 12,742 km across. These are candidates, not confirmed neutrinos from space: 235 of the 348 have a less than even chance of being one.\n\nOne alert, on 22 September 2017, came from the direction of a blazar that was flaring at the time. Until then the only single sources seen in neutrinos were the Sun and supernova 1987A. Halzen is the only physics laureate of 2026; the prize cites the observatory and the discovery of high-energy neutrinos of astrophysical origin.",
 		reelCover: 122.0
+	},
+	{
+		date: "2026-12-11",
+		path: "/2026-12-11/",
+		title: "Tomatoes cost 24% more in the US in November 2026 than a year earlier. No other grocery rose as much",
+		dek: "Every grocery item in the US consumer price index, lifted or sunk on its shelf by its price change from November 2025 to November 2026.",
+		tags: ["tomatoes", "groceries", "inflation", "foodprices"],
+		reel: "2026-12-11-reel.mp4",
+		reelDek: "Overall US prices slipped 0.1% in November, the first monthly fall since June, as gasoline dropped 8.6% in a month. Groceries kept climbing: food at home cost 3.1% more than a year earlier, above its 20-year average of 2.6%, and 0.6% more than in October, the biggest monthly rise since April.\n\nTomatoes rose twice as much as the next grocery on the list, lettuce at 11.7%, and much of it came at once: 11.5% in November alone, seasonally adjusted, after 1.4% in September and 1.7% in October. Most fresh tomatoes sold in the US are imported, 69% in 2025, and Mexico supplied 90% of those imports from 2023 to 2025. In Mexico itself, tomato prices rose 41% from October to November, and the US has charged a duty of roughly 17% on Mexican tomatoes since July 2025.\n\nNot everything went up. Eggs cost 11.8% less than a year ago and butter 8.4% less.",
+		reelCover: 104.0
 	}
 ];
