@@ -6,8 +6,16 @@
   <atom:link href="https://casualdata.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>casualdata publishes one new interactive data visualization every day: a chart, map or picture of the day's news and data, each on its own dated page with its sources. It also keeps casualdata's data visualization art projects from 2007 to 2011.</description>
   <language>en</language>
-  <lastBuildDate>Fri, 11 Dec 2026 07:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Sat, 12 Dec 2026 07:00:00 +0000</lastBuildDate>
   <image><url>https://casualdata.com/img/og/logo.png</url><title>casualdata daily</title><link>https://casualdata.com/</link></image>
+  <item>
+    <title>Benjamin Netanyahu was Israel’s prime minister for 19 of its 78 years. Gadi Eisenkot replaced him on 10 December 2026</title>
+    <link>https://casualdata.com/2026-12-12/</link>
+    <guid isPermaLink="true">https://casualdata.com/2026-12-12/</guid>
+    <pubDate>Sat, 12 Dec 2026 07:00:00 +0000</pubDate>
+    <description>Every day of Israel from 14 May 1948 to 10 December 2026 as one coiled band, coloured by who was prime minister. Benjamin Netanyahu held the job for 7,012 of the 28,699 days, about one in four; David Ben-Gurion is next with 4,875.</description>
+    <enclosure url="https://casualdata.com/2026-12-12/card.png" type="image/png" length="0"/>
+  </item>
   <item>
     <title>Tomatoes cost 24% more in the US in November 2026 than a year earlier. No other grocery rose as much</title>
     <link>https://casualdata.com/2026-12-11/</link>

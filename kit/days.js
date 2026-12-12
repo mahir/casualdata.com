@@ -311,5 +311,15 @@ window.CD_DAYS = [
 		reel: "2026-12-11-reel.mp4",
 		reelDek: "Overall US prices slipped 0.1% in November, the first monthly fall since June, as gasoline dropped 8.6% in a month. Groceries kept climbing: food at home cost 3.1% more than a year earlier, above its 20-year average of 2.6%, and 0.6% more than in October, the biggest monthly rise since April.\n\nTomatoes rose twice as much as the next grocery on the list, lettuce at 11.7%, and much of it came at once: 11.5% in November alone, seasonally adjusted, after 1.4% in September and 1.7% in October. Most fresh tomatoes sold in the US are imported, 69% in 2025, and Mexico supplied 90% of those imports from 2023 to 2025. In Mexico itself, tomato prices rose 41% from October to November, and the US has charged a duty of roughly 17% on Mexican tomatoes since July 2025.\n\nNot everything went up. Eggs cost 11.8% less than a year ago and butter 8.4% less.",
 		reelCover: 104.0
+	},
+	{
+		date: "2026-12-12",
+		path: "/2026-12-12/",
+		title: "Benjamin Netanyahu was Israel’s prime minister for 19 of its 78 years. Gadi Eisenkot replaced him on 10 December 2026",
+		dek: "Every day of Israel since 14 May 1948 as one coiled band, coloured by who was prime minister, with Benjamin Netanyahu’s 7,012 days in red.",
+		tags: ["netanyahu", "israel", "eisenkot", "primeminister"],
+		reel: "2026-12-12-reel.mp4",
+		reelDek: "Israel has had 28,699 days since 14 May 1948, and Benjamin Netanyahu was prime minister on 7,012 of them, about one in four. Nobody else comes close: David Ben-Gurion, the first prime minister, had 4,875 days, and no one after him passed 2,432.\n\nMost of it is recent. He held the job from 1996 to 1999, spent nearly ten years out of it, and came back on 31 March 2009. From then until this week he was prime minister on 5,899 of 6,463 days, with one break of 564 days under Naftali Bennett and Yair Lapid.\n\nOn 10 December the Knesset approved Gadi Eisenkot’s government by 58 votes to 50, after the election of 27 October. Eisenkot is Israel’s 15th prime minister.",
+		reelCover: 162.0
 	}
 ];
