@@ -1,5 +1,6 @@
-# Posts a day's image to Instagram (tools/instagram.js). It is started for the day's date when the
-# day is published (NEXT.md, "Instagram"); the schedule below is only a fallback. Secret: IG_ACCESS_TOKEN, the
+# Posts a day's image to Instagram (tools/instagram.js). It is started for the day's date at 06:00
+# in New York by a local task (NEXT.md, "Instagram": a test since 12 Dec 2026; before that, when the
+# day was published); the schedule below is only a fallback. Secret: IG_ACCESS_TOKEN, the
 # token from the Meta app dashboard (tools/instagram.js says which kinds work).
 # A token that starts with EAA can't be refreshed: when it expires the Post step fails, and it is
 # replaced by hand. A token that starts with IG lasts 60 days; the Refresh step renews it and stores
@@ -10,14 +11,15 @@ name: Instagram
 
 on:
   schedule:
-    # A fallback for a day that was not posted when it was published. 04:07 in New York all year,
-    # then two runs in plain UTC (05:37 and 08:37 in New York in winter, an hour later in summer).
+    # A fallback for a day that the 06:00 task did not post. 07:07 in New York all year, then two
+    # runs in plain UTC (08:37 and 11:37 in New York in winter, an hour later in summer).
     # GitHub starts these hours late or not at all (on 18 Nov 2026 one of three ran, at 17:56 UTC),
-    # so don't count on them. A day that is already posted is skipped.
-    - cron: "7 4 * * *"
+    # so don't count on them. A day that is already posted is skipped. A late run can land after
+    # midnight, so the Post step lets a scheduled run do nothing before 06:30 in New York.
+    - cron: "7 7 * * *"
       timezone: "America/New_York"
-    - cron: "37 10 * * *"
     - cron: "37 13 * * *"
+    - cron: "37 16 * * *"
   workflow_dispatch:
     inputs:
       date:
@@ -51,6 +53,12 @@ jobs:
           MODE: ${{ inputs.mode || 'post' }}
           EXTRA: ${{ inputs.extra && '--extra' || '' }}
         run: |
+          # The day goes out at 06:00 in New York (NEXT.md, "Instagram"). A scheduled run that
+          # GitHub starts between midnight and 06:30 there would post it early, so it stops here.
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$(TZ=America/New_York date +%H%M)" -lt 630 ]; then
+            echo "before 06:30 in New York: the 06:00 task posts the day; nothing to do"
+            exit 0
+          fi
           flag=""
           [ "$MODE" != post ] && flag="--$MODE"
           node tools/instagram.js $EXTRA ${DAY:+"$DAY"} $flag
