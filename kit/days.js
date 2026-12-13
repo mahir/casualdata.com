@@ -321,5 +321,15 @@ window.CD_DAYS = [
 		reel: "2026-12-12-reel.mp4",
 		reelDek: "Israel has had 28,699 days since 14 May 1948, and Benjamin Netanyahu was prime minister on 7,012 of them, about one in four. Nobody else comes close: David Ben-Gurion, the first prime minister, had 4,875 days, and no one after him passed 2,432.\n\nMost of it is recent. He held the job from 1996 to 1999, spent nearly ten years out of it, and came back on 31 March 2009. From then until this week he was prime minister on 5,899 of 6,463 days, with one break of 564 days under Naftali Bennett and Yair Lapid.\n\nOn 10 December the Knesset approved Gadi Eisenkot’s government by 58 votes to 50, after the election of 27 October. Eisenkot is Israel’s 15th prime minister.",
 		reelCover: 162.0
+	},
+	{
+		date: "2026-12-13",
+		path: "/2026-12-13/",
+		title: "686 of the 1,432 meteors over central England on the night of 11 to 12 December 2026 came from one patch of sky, beside the star Castor",
+		dek: "Every meteor the Global Meteor Network measured over one spot in England that night, replayed at its real time and path. Red ones are Geminids.",
+		tags: ["geminids", "meteorshower", "astronomy", "nightsky"],
+		reel: "2026-12-13-reel.mp4",
+		reelDek: "Over central England on the night of 11 to 12 December, 173 of the Global Meteor Network’s cameras measured the paths of meteors crossing the sky. Traced back, the Geminids all point to one spot beside the star Castor in Gemini, while the other 746 meteors came from every direction, 532 of them from no known shower.\n\nGeminids are dust from one small body, 3200 Phaethon, an asteroid or perhaps a rock comet, and Earth runs through its trail every December. They hit the air at about 129,000 km/h and burn out around 84 km up. Across the whole network the cameras counted 1,620 Geminids one night and 3,979 the next.\n\nThe shower peaks on the night of 13 to 14 December. After dark, look east toward Castor and Pollux.",
+		reelCover: 115.0
 	}
 ];
