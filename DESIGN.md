@@ -132,9 +132,9 @@ components:
 
 **Creative North Star: "One Red Dot"**
 
-casualdata daily is a sheet of paper that turns over with the day. By the reader's own clock it is white from 07:00 to 18:59 and black otherwise, and on either ground everything is ink and a short ladder of warm greys, except one thing: the single point in each chart that matters, drawn in red. The home page says it outright ("One screen, one idea, one red dot."). The logo stays out of it: it is black and white, so the red belongs to the charts alone. The red is rare on purpose, so a reader finds the point in seconds and recognizes casualdata from a shared image alone.
+casualdata daily is a sheet of paper that turns over with the day. By the reader's own clock it is white from 07:00 to 18:59 and black otherwise, and on either ground the frame is ink and a short ladder of warm greys, and the single point in each chart that matters is drawn in red. The home page says it outright ("One screen, one idea, one red dot."). The logo stays out of it: it is black and white, so the red belongs to the charts alone. The red is rare on purpose, so a reader finds the point in seconds and recognizes casualdata from a shared image alone.
 
-The frame is flat, ruled and quiet: a 1px ink rule under the top bar, a grotesk title set light and large, a two-sentence dek saying how to read the chart, and then the chart takes the rest of the screen. Short labels are uppercase mono, so dates, counts, axes and buttons read as one register of small facts. Charts carry their own words: the reading sits inside the drawing in an ink chip beside the point, and every exported image carries the logo and the date at its foot.
+The frame is flat, ruled and quiet: a 1px ink rule under the top bar, a grotesk title set light and large, one sentence of dek saying what is plotted, and then the chart takes the rest of the screen. In the frame, short labels are uppercase mono, so dates, counts and buttons read as one register of small facts. Charts carry their own words: a reading sits beside the mark it describes, and every exported image carries the logo and the date at its foot. The drawing inside the frame is free: its form, palette and medium are the day's own (the user, 8 and 12 Dec 2026).
 
 This file documents the daily frame (`kit/`). The 2007–2011 archive pages (`/work/` and the project folders, on `css/casualdata.css`) follow [DESIGN-archive.md](DESIGN-archive.md), not this file.
 
@@ -142,7 +142,7 @@ This file documents the daily frame (`kit/`). The 2007–2011 archive pages (`/w
 - Two grounds, chosen by the reader's local hour; every token has a day and a night value and every drawing works on both.
 - Red, tuned per ground, marks the one point that matters. Since 2026-12-08 the data may also bring its own colours, 3D, illustration or any other method when the picture needs them ("The Colour and Medium Rule").
 - Host Grotesk for names and sentences, Ioskeley Mono uppercase for short labels.
-- Flat: 1px rules, square chart surfaces, pill buttons, no shadows.
+- A flat frame: 1px rules, square surfaces, pill buttons, no shadows. The drawing inside it may be shaded, lit or 3D.
 - One screen per day when it fits; the chart has a floor height and the page scrolls rather than squeeze it.
 
 ## Colors
@@ -165,7 +165,7 @@ A white or black page, ink, three warm greys, and one red per ground, with a gre
 ### Named Rules
 **The One Red Rule.** Each chart has exactly one red idea: one line, one arrow, one row, one group of people, one "you". If a second thing wants to be red, it is not the point.
 
-**The Colour and Medium Rule** (the user's decision on 2026-12-08: "it's also ok to use more colors than red if we need and use 3d, illustrations or any other methods"). Every day, not only on experiment nights, the drawing may use more colours than red where the data needs them (categories that must be told apart, a heat or depth scale, land and sea, the colours of real things), and may be 3D, illustrated, textured or made with any other method, when that makes a better picture of the data (`.daily/inspiration/forms.md`). Ink and greys remain the default for everything that does not need a colour. Colour carries meaning, never decoration; a day's own colours work on both grounds (a day and a night value each), marks keep 3:1 and text 4.5:1, and a key or direct labels name every colour. Red still marks only the point that matters, and the No Party Colors Rule still holds on pages.
+**The Colour and Medium Rule** (the user's decision on 2026-12-08: "it's also ok to use more colors than red if we need and use 3d, illustrations or any other methods"). Every day, not only on experiment nights, the drawing may use more colours than red where the data needs them (categories that must be told apart, a heat or depth scale, land and sea, the colours of real things), and may be 3D, illustrated, textured or made with any other method, when that makes a better picture of the data (`.daily/inspiration/forms.md`). The palette is the day's own ("ink and greys remain the default" and "never decoration" were cut on 2026-12-12, the user's decision). A day's own colours work on both grounds (a day and a night value each), marks keep 3:1 and text 4.5:1, and where a colour stands for a value or a group the drawing says which. Red still marks only the point that matters, and the No Party Colors Rule still holds on pages.
 
 **The No Party Colors Rule.** On a chart about political parties the accent is Party-Day Green, never red, and blue is never used: readers take red for Republican and blue for Democratic, so a red highlight tells the wrong story at first glance. The parties themselves stay in ink and greys, named in the key. The user's decision on 2026-11-09; 5, 7 and 9 Nov 2026 follow it.
 
@@ -187,7 +187,7 @@ A white or black page, ink, three warm greys, and one red per ground, with a gre
 - **Title** (400, 16px, 1.38, at most 34ch): tile titles on home, in body weight so a page of them stays quiet; share-panel rows use 600 at 17px.
 - **Body** (400, 16px, 1.4–1.45): deks, at most 44–60ch; the day dek steps down to 14px on phones.
 - **Label** (Ioskeley Mono 400, 12px, 0.02em, uppercase; buttons and panel headings 0.04em): dates, counts, the top-bar date, buttons, the toast. Source footers use the mono at 12.5px but keep sentence case, because sources are sentences.
-- **Chart label** (Ioskeley Mono 400, 11.5px, uppercase): axes, row tags, counts drawn in canvas.
+- **Chart label** (Ioskeley Mono 400, at least 11.5px): axes, row tags, counts drawn in the chart. Uppercase suits a short tag; a stack of uppercase mono lines is what the user found hard to read on 25 Nov 2026.
 - **Reading value** (Host Grotesk 600, 17px): the number in the reading chip, over an 11px mono context line.
 
 ### Named Rules
@@ -215,7 +215,7 @@ Breakpoints: 960px and 600px for the home grid, 720px for the phone frame (botto
 
 ## Elevation & Depth
 
-Flat. There are no shadows anywhere in the frame. Separation is done with 1px rules: ink for structural edges (under the top bar, above the phone bottom bar and home footer, the share panel's left edge, the top of the share list) and Hairline for dividers inside a group. The only overlay is the share panel, a full-height sheet from the right over a 60% black backdrop.
+Flat. There are no shadows anywhere in the frame. This is the frame's rule: a drawing may be shaded, lit or 3D (The Colour and Medium Rule). Separation is done with 1px rules: ink for structural edges (under the top bar, above the phone bottom bar and home footer, the share panel's left edge, the top of the share list) and Hairline for dividers inside a group. The only overlay is the share panel, a full-height sheet from the right over a 60% black backdrop.
 
 **The Ruled Not Raised Rule.** Depth is a line, never a shadow. A surface that needs to stand apart gets an ink rule on its edge.
 
@@ -234,8 +234,8 @@ Quiet, small and outlined: they read as labels until touched.
 - **Phone (≤720px):** the text label hides, leaving the icon in a 44px minimum target.
 - **Like (the heart, from 27 Nov 2026):** on every published day, between All days and Share: a 12px line heart and "Like", a toggle (`aria-pressed`). Liked, the heart fills with ink and beats once (scale 1.4, 0.32s, none with reduced motion); no number is ever shown and there is no red. On phones it is the one button left in the top bar, its heart 16px; touch screens drop the hover fill, so a tapped heart does not read as a second, solid state. It is a private signal for the owner (`tools/heart`), not social proof.
 
-### Reading chip (signature)
-The chart's reading, drawn in canvas beside the point it describes (`CD.label`): a square ink block with the value in Host Grotesk 600 over a mono uppercase context line in paper, 8px padding, 12px from the point. It flips left near the right edge, wraps its context at " · " breaks, and is mirrored to screen readers by a polite live region.
+### Reading chip (a kit part, optional)
+A day may draw its reading its own way; since 25 Nov 2026 a reading is one number and one plain sentence, and almost no day since has used the chip. The kit still offers it: the chart's reading, drawn in canvas beside the point it describes (`CD.label`): a square ink block with the value in Host Grotesk 600 over a mono uppercase context line in paper, 8px padding, 12px from the point. It flips left near the right edge, wraps its context at " · " breaks, and is mirrored to screen readers by a polite live region.
 
 ### Day tile (home)
 - **Two shapes only.** The newest day takes a full row: its picture across five eighths at the left, and beside it, as one block standing on the picture's bottom line (12px apart), the date (its label starts with a small red dot and "Latest"), the title and the dek. Every earlier day is the same tile in one even grid, newest first: three across, four from 1600px, two under 960px (where the newest day stacks its caption under the picture), one under 600px. A part-filled last row is left as it is: it is where the collection has got to.
@@ -251,7 +251,7 @@ The chart's reading, drawn in canvas beside the point it describes (`CD.label`):
 - **Phone bottom bar (≤720px):** previous day · All days · Share · next day, cells at least 52px tall, mono 13px uppercase, a Hairline divider before All days, sticky to the bottom over the paper with the safe-area inset. Share moves here from the top bar as the one solid pill (44px). On the newest day the next cell reads "Tomorrow" in Graphite.
 
 ### The reader's selection
-Every day handles its reading the same way, through `CD.selection` and `CD.bindSelection` in `kit/cd.js`: pointing previews a reading, a click, tap or key pins it, and only the pinned reading goes into the link (`CD.state`, which keeps `?theme` and `?drafts`); leaving the chart returns to the pinned reading. Keys are the same on every day: arrows step, Escape and Home return to the overview. The chosen mark gets an ink ring. The reading chip (`CD.label`) takes an `avoid` list (headings, other marks) and sits in the first clear place right of, left of, above or below the point. **Touch never traps the reader** (the user's report on 2026-11-21: a chart taller than the phone screen could not be scrolled past, because every drag on it read the chart). With a finger, a tap pins what is under it and a drag reads along the chart; where the page is taller than the screen, an up-or-down drag on the chart scrolls the page instead and pins nothing (`touch-action: pan-y`, set by `CD.bindSelection`), and sideways drags still read the chart. On a page that fits the screen every drag reads the chart, as before.
+A day need not have a reading to pin (the user's decision, 12 Dec 2026). A day that has one handles it the same way as every other, through `CD.selection` and `CD.bindSelection` in `kit/cd.js`: pointing previews a reading, a click, tap or key pins it, and only the pinned reading goes into the link (`CD.state`, which keeps `?theme` and `?drafts`); leaving the chart returns to the pinned reading. Keys are the same on every day: arrows step, Escape and Home return to the overview. The chosen mark gets an ink ring. The reading chip (`CD.label`) takes an `avoid` list (headings, other marks) and sits in the first clear place right of, left of, above or below the point. **Touch never traps the reader** (the user's report on 2026-11-21: a chart taller than the phone screen could not be scrolled past, because every drag on it read the chart). With a finger, a tap pins what is under it and a drag reads along the chart; where the page is taller than the screen, an up-or-down drag on the chart scrolls the page instead and pins nothing (`touch-action: pan-y`, set by `CD.bindSelection`), and sideways drags still read the chart. On a page that fits the screen every drag reads the chart, as before.
 
 ### Share panel
 A full-height dialog sliding from the right edge (up to 420px) over a 35% black backdrop, so the view being shared stays visible; paper ground with an ink left rule, the logo and a Close button at top, a mono heading in Graphite, a line naming the reading the link and image carry, then a ruled list: each row a short mono key (link, send, 4:5, 16:9) and a 600 17px action, red underline on hover. It opens with focus on Copy link. Exported images are the drawing plus one foot line, the same on every image: the logo (38 units tall, the name's baseline level with the date's) at left and the date in Graphite mono at right, in the reader's theme. The name and the date are each said once.
@@ -266,11 +266,11 @@ An ink pill with paper mono label text, centred 24px from the bottom, rising 20p
 
 ### Do:
 - **Do** read every color from the tokens (`var(--…)` in CSS, `CD.colors` in canvas) and redraw on the `cd-theme` event.
-- **Do** give each chart exactly one red idea (green on a chart about political parties); draw the rest in ink and greys unless the data needs its own colours, 3D or illustration (The Colour and Medium Rule).
-- **Do** put the chart's point in words inside the drawing, with `CD.label` beside the point.
-- **Do** keep short labels in uppercase Ioskeley Mono at 11.5–12px and sentences in Host Grotesk in their own case.
+- **Do** give each chart exactly one red idea (green on a chart about political parties); the rest of the palette and the medium are the day's own (The Colour and Medium Rule).
+- **Do** put the chart's point in words inside the drawing in shared images; on the page the title says it.
+- **Do** keep the frame's short labels in uppercase Ioskeley Mono and sentences in Host Grotesk in their own case; text in a drawing is at least 11.5px.
 - **Do** give phone controls 44px minimum targets and keep previous day, All days, Share and next day in the bottom bar.
-- **Do** wire every chart through `CD.selection` / `CD.bindSelection`, so preview, pin, keys and the link behave the same on every day.
+- **Do** wire a chart that has readings to pin through `CD.selection` / `CD.bindSelection`, so preview, pin, keys and the link behave the same on every such day.
 - **Do** let the page scroll before the stage drops below `--stage-min`.
 - **Do** separate surfaces with 1px rules: ink for structure, Hairline inside a group.
 
@@ -279,5 +279,5 @@ An ink pill with paper mono label text, centred 24px from the bottom, rising 20p
 - **Don't** use weight 800 or -0.05em tracking anywhere but the name in the logo.
 - **Don't** color the logo: it is Logo Ink on the page ground, with no red.
 - **Don't** put the date or any daily variation inside the logo.
-- **Don't** add shadows, gradients or rounded cards; surfaces are flat and square, and only buttons are pills.
+- **Don't** add shadows, gradients or rounded cards to the frame; its surfaces are flat and square, and only buttons are pills. A drawing is free to use them.
 - **Don't** hard-code a hex or rgba for chrome, accent or grey in a day's `viz.js`; a literal color will not turn with the page (subject tones that must stay fixed, like the daylight map's night and day, are the exception).
