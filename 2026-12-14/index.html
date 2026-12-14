@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Apollo 17’s astronauts drove 31 km but stayed within 7.4 km of their lander · casualdata</title>
+  <meta name="description" content="They needed enough oxygen and cooling water to walk back if the rover failed.">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Apollo 17’s astronauts drove 31 km but stayed within 7.4 km of their lander">
+  <meta property="og:description" content="They needed enough oxygen and cooling water to walk back if the rover failed.">
+  <meta property="og:url" content="https://casualdata.com/2026-12-14/">
+  <meta property="og:image" content="https://casualdata.com/2026-12-14/card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The three Apollo 17 drives over lunar relief. The line to the lander spans 7.4 km from Station 2.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/kit/favicon.svg?v=a2177b6d" type="image/svg+xml">
+  <link rel="preload" href="/fonts/host-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ioskeley-mono-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="/kit/theme.js?v=116912da"></script>
+  <link rel="stylesheet" href="/kit/cd.css?v=6efa6006">
+  <style>
+#cd-lunar-drive *{box-sizing:border-box}
+#cd-lunar-drive .bar,#cd-lunar-drive .footer,#cd-lunar-drive .playbar,#cd-lunar-drive .detail,#cd-lunar-drive .actions{display:flex;align-items:center;gap:12px}
+#cd-lunar-drive .tiny{font:400 12px/1.35 var(--mono);letter-spacing:.03em;text-transform:uppercase}
+#cd-lunar-drive .model{position:relative;height:clamp(367px,49cqw,494px);margin-bottom:8px;isolation:isolate}
+#cd-lunar-drive canvas{width:100%;height:100%;position:absolute;inset:0;display:block;cursor:grab;touch-action:pan-y}
+#cd-lunar-drive canvas:active{cursor:grabbing}
+#cd-lunar-drive button{display:inline-flex;align-items:center;justify-content:center;background:var(--page);color:var(--ink);border:1px solid var(--rule);border-radius:40px;padding:0 14px;height:36px;font:500 14px/1 var(--sans);cursor:pointer;white-space:nowrap}
+#cd-lunar-drive button:hover{border-color:var(--ink)}
+#cd-lunar-drive button[aria-pressed=true],#cd-lunar-drive .run{color:var(--page);background:var(--ink);border-color:var(--ink)}
+#cd-lunar-drive .run{padding:0;width:44px;height:44px;flex-shrink:0}
+#cd-lunar-drive .run svg{height:18px;width:18px}
+#cd-lunar-drive [hidden]{display:none!important}
+#cd-lunar-drive .actions{position:absolute;top:5px;right:0;gap:4px}
+#cd-lunar-drive .where{position:absolute;left:0;top:7px;color:var(--dim);pointer-events:none}
+#cd-lunar-drive .where strong{font-weight:400;color:var(--ink)}
+#cd-lunar-drive .detail{justify-content:space-between;align-items:baseline;gap:8px}
+#cd-lunar-drive .stop{font:500 clamp(18px,2.25cqw,24px)/1.15 var(--sans);letter-spacing:-.02em}
+#cd-lunar-drive .distance{font:400 clamp(14px,1.74cqw,17px)/1.25 var(--mono);white-space:nowrap}
+#cd-lunar-drive .drive{font:400 12px/1 var(--mono);letter-spacing:.03em;text-transform:uppercase}
+#cd-lunar-drive .track{flex:1;min-width:0;position:relative;padding:0 7px;margin-top:8px}
+#cd-lunar-drive input{padding:0;margin:0 -7px;display:block;width:calc(100% + 14px);height:30px;appearance:none;background:transparent;position:relative;cursor:ew-resize}
+#cd-lunar-drive input::-webkit-slider-thumb{appearance:none;width:14px;height:14px;border-radius:50%;background:var(--red);box-shadow:0 0 0 2px var(--page)}
+#cd-lunar-drive input::-moz-range-thumb{background:var(--red);width:14px;height:14px;border:none;border-radius:50%}
+#cd-lunar-drive .line{height:2px;background:var(--rule);position:absolute;left:7px;right:7px;top:14px}
+#cd-lunar-drive .line i{display:block;height:2px;background:var(--red)}
+#cd-lunar-drive .line span{position:absolute;background:var(--ink);width:1px;height:10px;top:-4px}
+#cd-lunar-drive .labels{position:relative;height:22px;color:var(--dim)}
+#cd-lunar-drive .labels span{position:absolute;top:0;white-space:nowrap}
+#cd-lunar-drive .labels span:last-child{right:0}
+#cd-lunar-drive .playbar{gap:16px;margin-bottom:12px}
+#cd-lunar-drive .message{position:absolute;inset:43% 4% auto;text-align:center}
+#cd-lunar-drive .keysteps{display:flex;gap:4px}
+#cd-lunar-drive .keysteps button{padding:0;width:40px;height:40px}
+#cd-lunar-drive .keysteps svg{width:17px;height:17px}
+#cd-lunar-drive .keysteps button:disabled{opacity:.4;cursor:default}
+#cd-lunar-drive[data-fly=true] .where{background:#121212;color:#eee;top:8px;left:8px;padding:5px 7px}
+#cd-lunar-drive[data-fly=true] .where strong{color:white}
+#cd-lunar-drive[data-fly=true] .actions{right:8px;top:8px}
+#cd-lunar-drive[data-fly=true] .model{margin-top:5px;margin-bottom:14px}
+@container(max-width:672px){
+ #cd-lunar-drive .detail{align-items:flex-start;flex-direction:column;gap:7px}
+ #cd-lunar-drive .distance{font-size:14px}
+ #cd-lunar-drive .model{height:clamp(304px,73cqw,393px);margin:0 0 7px}
+ #cd-lunar-drive .playbar{gap:8px;margin-bottom:8px}
+ #cd-lunar-drive .actions button{padding:0 11px}
+ #cd-lunar-drive .keysteps button{width:36px;height:39px}
+ #cd-lunar-drive .lastLabel{display:none}
+}
+@container(max-width:420px){
+ #cd-lunar-drive .where{max-width:125px}
+ #cd-lunar-drive .actions button{padding:0 8px;font-size:13px}
+}
+@container(max-width:353px){#cd-lunar-drive .where{font-size:0} #cd-lunar-drive .where strong{font-size:11px} #cd-lunar-drive .distance{font-size:13px}}
+@media(pointer:coarse){#cd-lunar-drive button,#cd-lunar-drive .keysteps button{min-width:44px;min-height:44px}}
+body.cd-day{--stage-min:425px}
+#cd-lunar-drive{--page:var(--paper);--dim:var(--ink-2);position:absolute;inset:10px var(--gut) 0;display:flex;flex-direction:column;container-type:inline-size}
+#cd-lunar-drive .model{height:auto;min-height:0;flex:1}
+#cd-lunar-drive .detail,#cd-lunar-drive .playbar{display:flex;align-items:center}
+#cd-lunar-drive .playbar{margin-top:4px}
+#cd-lunar-drive .where{line-height:1.6}
+#cd-lunar-drive button{cursor:pointer}
+#cd-lunar-drive button:focus-visible,#cd-lunar-drive input:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+#cd-lunar-drive .go,#cd-lunar-drive .pause{font-size:16px}
+#cd-lunar-drive .keysteps button{font:20px var(--sans)}
+#cd-lunar-drive .detail{flex-wrap:wrap}
+@container(max-width:672px){#cd-lunar-drive .detail{align-items:flex-start;gap:4px}}
+@media(min-width:1024px){#cd-lunar-drive{left:calc(var(--gut) + min(31vw,430px) + 28px);top:clamp(18px,3.6vh,36px)}}
+body.film #cd-lunar-drive{visibility:hidden}
+.cd-head .cd-text{pointer-events:auto}
+.cd-foot a{color:inherit;text-underline-offset:3px}
+#cd-lunar-drive.tile{inset:0 5px}
+#cd-lunar-drive.tile .detail,#cd-lunar-drive.tile .actions,#cd-lunar-drive.tile .where,#cd-lunar-drive.tile .playbar{display:none}
+#cd-lunar-drive.tile .model{margin:0}
+@media(max-width:430px){.cd-full .cd-title{font-size:23px}.cd-full .cd-head{padding:12px var(--gut) 3px}.cd-full .cd-dek{margin-top:6px}}
+
+  .cd-title{text-wrap:balance}
+#cd-lunar-drive .actions button,#cd-lunar-drive .keysteps button{border-color:var(--ink-3)}
+@media(max-width:380px){#cd-lunar-drive .where{display:none}#cd-lunar-drive .actions{left:0;right:auto}}
+@media(min-width:1024px){.cd-full .cd-title{max-width:13em}}
+</style>
+  <!-- seo -->
+  <meta property="article:published_time" content="2026-12-14T07:00:00Z">
+  <link rel="canonical" href="https://casualdata.com/2026-12-14/">
+  <link rel="alternate" type="application/rss+xml" title="casualdata daily" href="https://casualdata.com/feed.xml">
+  <meta property="og:site_name" content="casualdata">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:title" content="Apollo 17’s astronauts drove 31 km but stayed within 7.4 km of their lander">
+  <meta name="twitter:description" content="They needed enough oxygen and cooling water to walk back if the rover failed.">
+  <meta name="twitter:image" content="https://casualdata.com/2026-12-14/card.png">
+  <meta name="twitter:image:alt" content="The three Apollo 17 drives over lunar relief. The line to the lander spans 7.4 km from Station 2.">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://casualdata.com/#org","name":"casualdata","alternateName":"{casualdata}","url":"https://casualdata.com/","logo":{"@type":"ImageObject","url":"https://casualdata.com/img/og/logo.png","width":512,"height":512},"foundingDate":"2005","description":"casualdata publishes one new interactive data visualization every day: a chart, map or picture of the day's news and data, each on its own dated page with its sources. It also keeps casualdata's data visualization art projects from 2007 to 2011.","founder":{"@type":"Person","@id":"https://mahiryavuz.com/#person","name":"Mahir Yavuz","url":"https://mahiryavuz.com/"},"knowsAbout":["data visualization","information design","data journalism","generative art"]},{"@type":"WebSite","@id":"https://casualdata.com/#website","url":"https://casualdata.com/","name":"casualdata","description":"casualdata publishes one new interactive data visualization every day: a chart, map or picture of the day's news and data, each on its own dated page with its sources. It also keeps casualdata's data visualization art projects from 2007 to 2011.","inLanguage":"en","publisher":{"@id":"https://casualdata.com/#org"}},{"@type":"Article","@id":"https://casualdata.com/2026-12-14/#article","url":"https://casualdata.com/2026-12-14/","mainEntityOfPage":"https://casualdata.com/2026-12-14/","headline":"Apollo 17’s astronauts drove 31 km but stayed within 7.4 km of their lander","alternativeHeadline":"They needed enough oxygen and cooling water to walk back if the rover failed.","description":"They needed enough oxygen and cooling water to walk back if the rover failed.","datePublished":"2026-12-14T07:00:00Z","dateModified":"2026-12-14T07:00:00Z","image":{"@type":"ImageObject","url":"https://casualdata.com/2026-12-14/card.png","width":1200,"height":630,"caption":"The three Apollo 17 drives over lunar relief. The line to the lander spans 7.4 km from Station 2."},"author":{"@id":"https://casualdata.com/#org"},"publisher":{"@id":"https://casualdata.com/#org"},"isPartOf":{"@id":"https://casualdata.com/#website"},"inLanguage":"en","genre":"data visualization","isAccessibleForFree":true,"keywords":["data visualization","interactive chart","casualdata daily"],"about":{"@id":"https://casualdata.com/2026-12-14/#data"}},{"@type":"Dataset","@id":"https://casualdata.com/2026-12-14/#data","url":"https://casualdata.com/2026-12-14/","name":"Apollo 17’s astronauts drove 31 km but stayed within 7.4 km of their lander (data, 14 December 2026)","description":"The data behind the casualdata visualization of 14 December 2026: They needed enough oxygen and cooling water to walk back if the rover failed. Source: Haase et al. (2019), Tables 3–4, USGS, NASA/GSFC/Arizona State University, Apollo Lunar Surface Journal.","creator":{"@id":"https://casualdata.com/#org"},"datePublished":"2026-12-14","isAccessibleForFree":true,"distribution":{"@type":"DataDownload","encodingFormat":"text/javascript","contentUrl":"https://casualdata.com/2026-12-14/data.js"},"isBasedOn":["https://elib.dlr.de/131963/1/Haase_et_al-2019-Earth_and_Space_Science.pdf","https://astrogeology.usgs.gov/search/map/Moon/Apollo/Traverse/Apollo17/Taurus-Littrow-Valley_Apollo_17_Orthomosaic_50cm","https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_DTM_APOLLO17","https://nasa.gov/wp-content/uploads/static/apollo50th/pdf/A17_PressKit.pdf","https://apollojournals.org/alsj/a16/a16.launch.html#1753126","https://apollojournals.org/alsj/a17/a17.launch.html#1880127","https://www.nasa.gov/wp-content/uploads/2025/07/fendellei-10-19-00.pdf","https://ntrs.nasa.gov/api/citations/20130011595/downloads/20130011595.pdf"],"citation":"Haase et al. (2019), Tables 3–4, USGS, NASA/GSFC/Arizona State University, Apollo Lunar Surface Journal"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"casualdata","item":"https://casualdata.com/"},{"@type":"ListItem","position":2,"name":"14 December 2026: Apollo 17’s astronauts drove 31 km but stayed within 7.4 km of their lander","item":"https://casualdata.com/2026-12-14/"}]}]}
+</script>
+  <link rel="prev" href="https://casualdata.com/2026-12-13/">
+  <script>if (location.hostname === "casualdata.com" && !navigator.webdriver) { const s = document.createElement("script"); s.type = "module"; s.src = "https://static.cloudflareinsights.com/beacon.min.js"; s.dataset.cfBeacon = '{"token": "5fb2a28cde40414ba6337abb10453747"}'; document.head.append(s); }</script>
+  <!-- /seo -->
+</head>
+<body class="cd-day cd-full" data-day="2026-12-14" data-experiment data-film="1:45" data-film-chart="Map" data-film-label="A 105-second film about the crew’s last parking spot and how a camera on the rover filmed liftoff from the Moon.">
+
+<header class="cd-bar">
+  <a class="cd-mark" href="/" aria-label="casualdata"><img class="wm wm-d" src="/kit/wordmark.svg" alt="" width="135" height="26"><img class="wm wm-l" src="/kit/wordmark-light.svg" alt="" width="135" height="26"><img class="sym wm-d" src="/kit/mark.svg" alt="" width="32" height="26"><img class="sym wm-l" src="/kit/mark-light.svg" alt="" width="32" height="26"></a>
+  <p class="cd-meta" style="margin:0"><b>Mon 14 Dec 2026</b></p>
+  <div class="cd-actions">
+    <a class="cd-btn cd-all" href="/" aria-label="All days"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1h4v4H1zM7 1h4v4H7zM1 7h4v4H1zM7 7h4v4H7z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span class="label">All days</span></a>
+    <button class="cd-btn solid" data-open="cd-share" aria-label="Share"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v7M3 4l3-3 3 3M1 8v3h10V8" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span class="label">Share</span></button>
+  </div>
+</header>
+
+<section class="cd-head">
+  <div class="cd-text">
+  <h1 class="cd-title">Apollo 17’s astronauts drove 31&nbsp;km but stayed within 7.4&nbsp;km of their lander</h1>
+  <p class="cd-dek">They needed enough oxygen and cooling water to walk back if the rover failed.</p>
+  </div>
+  <p class="visually-hidden" id="cd-live" aria-live="polite"></p>
+</section>
+
+<main class="cd-stage" id="stage">
+<div id="cd-lunar-drive">
+<div class="model">
+ <canvas id="cv" tabindex="0" role="application" aria-label="Three reconstructed rover drives on a three-dimensional model of the Taurus–Littrow valley. The red trail follows the rover. Arrow keys move between stops, space plays or pauses and Escape resets."></canvas>
+ <div class="where tiny"><strong>Apollo 17</strong><br>Taurus–Littrow</div>
+ <div class="actions" role="group" aria-label="Terrain view"><button type="button" aria-pressed="true">Relief</button><button type="button" aria-pressed="false">Overhead</button><button type="button" aria-pressed="false">Follow</button></div>
+ <div class="message tiny" role="status">Drawing the valley…</div>
+</div>
+<div class="detail" aria-live="polite"><span class="stop"></span><span class="distance"></span></div>
+<div class="playbar">
+ <button type="button" class="run" aria-label="Play all three drives"><span class="go"><span aria-hidden="true">▶</span></span><span class="pause" hidden><span aria-hidden="true">Ⅱ</span></span></button>
+ <div class="track">
+  <div class="line"><i></i></div>
+  <input type="range" min="0" max="31204" step="1" value="10754" aria-label="Distance along the three reconstructed drives in meters">
+  <div class="labels tiny"><span>0 km</span><span class="lastLabel" style="left:32.05%">10</span><span class="lastLabel" style="left:64.1%">20</span><span>31.2 km</span></div>
+ </div>
+ <div class="keysteps"><button type="button" aria-label="Previous stop"><span aria-hidden="true">←</span></button><button type="button" aria-label="Next stop"><span aria-hidden="true">→</span></button></div>
+</div>
+</div>
+</main>
+<footer class="cd-foot cd-meta">
+  <span data-source="Haase et al. (2019), Tables 3–4, USGS, NASA/GSFC/Arizona State University, Apollo Lunar Surface Journal">Routes · <a href="https://doi.org/10.1029/2018EA000408">Haase et al.</a> / USGS · <a href="https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_DTM_APOLLO17">NASA/GSFC/ASU</a> · <a href="https://www.nasa.gov/wp-content/uploads/2025/07/fendellei-10-19-00.pdf#page=61">Filming liftoff</a></span>
+  <span class="hint gesture">Drag to rotate · Tap a stop</span>
+</footer>
+<script src="/kit/days.js"></script>
+<script src="/kit/cd.js?v=70406b48"></script>
+<script src="data.js?v=1f850b45"></script>
+<script src="viz.js?v=c5aa470e"></script>
+</body>
+</html>

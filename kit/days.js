@@ -331,5 +331,15 @@ window.CD_DAYS = [
 		reel: "2026-12-13-reel.mp4",
 		reelDek: "Over central England on the night of 11 to 12 December, 173 of the Global Meteor Network’s cameras measured the paths of meteors crossing the sky. Traced back, the Geminids all point to one spot beside the star Castor in Gemini, while the other 746 meteors came from every direction, 532 of them from no known shower.\n\nGeminids are dust from one small body, 3200 Phaethon, an asteroid or perhaps a rock comet, and Earth runs through its trail every December. They hit the air at about 129,000 km/h and burn out around 84 km up. Across the whole network the cameras counted 1,620 Geminids one night and 3,979 the next.\n\nThe shower peaks on the night of 13 to 14 December. After dark, look east toward Castor and Pollux.",
 		reelCover: 115.0
+	},
+	{
+		date: "2026-12-14",
+		path: "/2026-12-14/",
+		title: "Apollo 17’s astronauts drove 31 km but stayed within 7.4 km of their lander",
+		dek: "They needed enough oxygen and cooling water to walk back if the rover failed.",
+		tags: ["apollo17", "lunarrover", "moon", "nasa"],
+		reel: "2026-12-14-reel.mp4",
+		reelDek: "When Apollo 17 lifted off the Moon on December 14, 1972, both astronauts were inside. So who tilted the camera?\n\nAfter three drives across the valley, Gene Cernan parked the rover about 140 meters from the lander and walked back. The TV camera stayed on the rover. In Houston, Ed Fendell had to allow for the time it took a signal to travel all that way.\n\nHe sent the first command three seconds before liftoff. He was watching a clock. He only saw the shot himself on replay.",
+		reelCover: 3.5
 	}
 ];

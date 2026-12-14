@@ -6,8 +6,16 @@
   <atom:link href="https://casualdata.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>casualdata publishes one new interactive data visualization every day: a chart, map or picture of the day's news and data, each on its own dated page with its sources. It also keeps casualdata's data visualization art projects from 2007 to 2011.</description>
   <language>en</language>
-  <lastBuildDate>Sun, 13 Dec 2026 07:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Mon, 14 Dec 2026 07:00:00 +0000</lastBuildDate>
   <image><url>https://casualdata.com/img/og/logo.png</url><title>casualdata daily</title><link>https://casualdata.com/</link></image>
+  <item>
+    <title>Apollo 17’s astronauts drove 31 km but stayed within 7.4 km of their lander</title>
+    <link>https://casualdata.com/2026-12-14/</link>
+    <guid isPermaLink="true">https://casualdata.com/2026-12-14/</guid>
+    <pubDate>Mon, 14 Dec 2026 07:00:00 +0000</pubDate>
+    <description>They needed enough oxygen and cooling water to walk back if the rover failed.</description>
+    <enclosure url="https://casualdata.com/2026-12-14/card.png" type="image/png" length="0"/>
+  </item>
   <item>
     <title>686 of the 1,432 meteors over central England on the night of 11 to 12 December 2026 came from one patch of sky, beside the star Castor</title>
     <link>https://casualdata.com/2026-12-13/</link>
