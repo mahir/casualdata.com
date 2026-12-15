@@ -371,7 +371,9 @@
 	// Since 5 Dec 2026 the two .mp4 cuts live in Cloudflare R2 at media.casualdata.com/<date>/ (git-ignored here,
 	// so the site stays under GitHub Pages' 1 GB); the posters stay in the day's folder. Anywhere but casualdata.com
 	// (a local preview) the page plays the copies in the day's own folder.
-	const filmAt = location.hostname === "casualdata.com" && id ? `https://media.casualdata.com/${id}/` : "";
+	const revision = document.body.dataset.filmRevision || "";
+	const subdir = /^[a-z0-9-]+$/.test(revision) ? revision + "/" : "";
+	const filmAt = location.hostname === "casualdata.com" && id ? `https://media.casualdata.com/${id}/${subdir}` : "";
 	const filmLen = document.body.dataset.film, filmStage = document.querySelector(".cd-stage"), dek = document.querySelector(".cd-head .cd-dek");
 	if (filmLen && filmStage && dek) {
 		const chartName = document.body.dataset.filmChart || "Chart";
