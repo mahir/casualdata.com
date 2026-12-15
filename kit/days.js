@@ -345,11 +345,11 @@ window.CD_DAYS = [
 	{
 		date: "2026-12-15",
 		path: "/2026-12-15/",
-		title: "Can you finish Scrooge’s bells?",
-		dek: "In A Christmas Carol, the churches ring on Christmas morning. Dickens gives you six words. What comes next?",
-		tags: ["achristmascarol", "charlesdickens", "palindrome"],
-		reel: "2026-12-15-reel.mp4",
-		reelDek: "Chapter three has a little trick of its own. Six laughs in a row read the same backwards.\n\nThe bells go twice as far. We searched each chapter in two editions of A Christmas Carol, from Project Gutenberg and Standard Ebooks. Both give the bells the longest run, even though they disagree on two words.",
-		reelCover: 14
+		title: "Is an hour enough to get to JFK?",
+		dek: "Every cab here drove from Midtown to JFK. Give them an hour. Which ones got there?",
+		tags: ["nyc", "taxi", "jfk"],
+		reel: "2026-12-15-airport-clock-reel.mp4",
+		reelDek: "Compared with the 4 AM pickups, the 4 PM cabs had a slightly shorter median distance and still took 46 minutes longer at the median. Try giving them another 15 minutes.\n\nNew York City yellow taxis, weekdays in December 2025. Four Midtown zones to JFK, meter on to meter off. These are past trips. They leave out the wait for a cab and everything inside the airport. Source: NYC TLC.",
+		reelCover: 10
 	}
 ];

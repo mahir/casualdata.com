@@ -1,0 +1,43 @@
+body.cd-day{--stage-min:475px}
+#airport{position:absolute;inset:4px var(--gut) 1px;max-width:970px;margin-inline:auto;container-type:size}
+body.film #airport{visibility:hidden}
+.cd-stage #lot{height:100%;width:100%;touch-action:pan-y;cursor:pointer}
+#controls,#reading{position:absolute;left:0;right:0;display:flex;align-items:center}
+#controls{top:0;display:grid;gap:3px}
+#reading{bottom:0;min-height:48px;font-size:clamp(14px,4.3cqw,19px);line-height:1.18;text-wrap:pretty;letter-spacing:-.02em}
+#controls button,#controls select{background:var(--paper);color:var(--ink);border:1px solid var(--ink-3);font:500 clamp(14px,4.3cqw,17px) "Host Grotesk",sans-serif;min-height:39px;border-radius:22px;cursor:pointer;padding:0 .72em}
+#controls button:hover,#controls select:hover,#controls [aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#controls .time,#controls .picks{display:flex;align-items:center;gap:clamp(4px,1.7cqw,16px)}
+#controls .time{gap:10px}
+#controls .picks span{font:13px "Ioskeley Mono",monospace;color:var(--ink-2)}
+#controls #all{margin-left:auto}
+#controls #play{width:39px;padding:0;font-size:14px}
+#controls output{font:400 clamp(17px,5.4cqw,24px) "Ioskeley Mono",monospace;letter-spacing:-.06em;min-width:7ch;text-align:center}
+#limit{min-width:0;flex:1;margin:0;accent-color:var(--red);cursor:ew-resize;height:40px}
+#airport.tile #controls,#airport.tile #reading{display:none}
+#airport.tile{inset:0}
+@media(min-width:1024px){#airport{left:calc(var(--gut) + min(31vw,430px) + 42px);top:clamp(18px,3.6vh,36px);bottom:3vh}}
+@container(min-width:720px){#controls{display:flex;gap:20px}#controls .time{flex:1}}
+@media(max-width:720px){.cd-full .cd-head{padding-block:11px 4px}.cd-full .cd-dek{margin-top:5px}.cd-full .cd-view{margin-top:3px}.cd-full .cd-foot{padding-block:7px}}
+.cd-view [data-view=film]::before{content:"▶ ";font-size:.8em}
+#meter{display:none}
+@media(min-width:1024px) and (min-height:705px){
+ #meter{display:block;margin-top:clamp(25px,6vh,95px);max-width:360px;font:14px/1.4 var(--mono);color:var(--ink-2)}
+ #meter img{display:block;width:min(76%,23vh);margin:0 auto 3vh}
+ #ticket{border-top:1px dashed var(--ink-3);border-bottom:1px dashed var(--ink-3);padding:14px 0}
+ #ticket div{display:flex;justify-content:space-between;gap:8px}
+ #ticket div+div{margin-top:7px;color:var(--ink);font-size:clamp(15px,1.22vw,19px)}
+ #ticket small{font-size:12px}
+}
+@media(max-width:720px) and (max-height:755px){
+ body.cd-day{--stage-min:410px}
+ .cd-full .cd-head{padding-top:5px}
+ .cd-full .cd-dek{font-size:13px;line-height:1.25}
+ #reading{font-size:13px;min-height:40px}
+}
+/* The heading spans the visual area on desktop. Its optional receipt must not add a second viewport. */
+@media(min-width:1024px){
+ body.cd-day{--stage-min:230px}
+ body.film #meter{display:none}
+}
+#cd-film[data-cut="wide"]::cue{font-size:clamp(14px,1.22vw,22px)}
