@@ -341,5 +341,15 @@ window.CD_DAYS = [
 		reel: "2026-12-14-reel.mp4",
 		reelDek: "When Apollo 17 lifted off the Moon on December 14, 1972, both astronauts were inside. So who tilted the camera?\n\nAfter three drives across the valley, Gene Cernan parked the rover about 140 meters from the lander and walked back. The TV camera stayed on the rover. In Houston, Ed Fendell had to allow for the time it took a signal to travel all that way.\n\nHe sent the first command three seconds before liftoff. He was watching a clock. He only saw the shot himself on replay.",
 		reelCover: 3.5
+	},
+	{
+		date: "2026-12-15",
+		path: "/2026-12-15/",
+		title: "Can you finish Scrooge’s bells?",
+		dek: "In A Christmas Carol, the churches ring on Christmas morning. Dickens gives you six words. What comes next?",
+		tags: ["achristmascarol", "charlesdickens", "palindrome"],
+		reel: "2026-12-15-reel.mp4",
+		reelDek: "Chapter three has a little trick of its own. Six laughs in a row read the same backwards.\n\nThe bells go twice as far. We searched each chapter in two editions of A Christmas Carol, from Project Gutenberg and Standard Ebooks. Both give the bells the longest run, even though they disagree on two words.",
+		reelCover: 14
 	}
 ];
