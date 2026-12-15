@@ -389,24 +389,70 @@
 		// quiet: what the reader last chose (the mute button in the player's own controls), kept across days
 		let quiet = false; try { quiet = localStorage.getItem("cd-film-muted") === "1"; } catch (e) {}
 		film.muted = quiet;
-		let forced = false;   // the next mute is the browser's doing, not the reader's choice
 		film.addEventListener("volumechange", () => {
-			if (forced) { forced = false; return; }
 			if (film.muted !== quiet) { quiet = film.muted; try { localStorage.setItem("cd-film-muted", quiet ? "1" : "0"); } catch (e) {} }
 		});
-		// play with the sound the reader wants; if the browser will not start sound, play muted rather than not at all
-		const play = () => film.play().catch(() => { if (!film.muted) { forced = true; film.muted = true; film.play().catch(() => {}); } });
 		filmStage.appendChild(film);
 		const views = sw.querySelectorAll("button"), still = matchMedia("(prefers-reduced-motion: reduce)");
+		const local = document.body.hasAttribute("data-film-local");
+		const open = document.createElement("a"), retry = document.createElement("button");
+		open.textContent = "Open MP4";
+		open.hidden = retry.hidden = true;
+		open.setAttribute("aria-label", "Open the film directly in your video player");
+		open.style.cssText = "color:inherit;text-decoration:underline;text-underline-offset:4px";
+		sw.append(open);
+		retry.type = "button";
+		retry.style.cssText = "position:absolute;transform:translate(-50%,-50%);background:#111;color:white;border:2px solid white;border-radius:32px;padding:14px 22px;cursor:pointer;font:500 17px var(--sans);white-space:nowrap";
+		filmStage.append(retry);
+		let backup = "", timer, request = 0;
+		const prompt = label => {
+			clearTimeout(timer);
+			retry.textContent = label;
+			retry.hidden = film.hidden || !label;
+		};
+		const play = () => {
+			const token = ++request;
+			prompt("");
+			timer = setTimeout(() => {
+				if (token === request && !film.hidden && film.readyState < 3) recover();
+			}, 8000);
+			film.play().catch(err => {
+				if (token !== request || film.hidden || err.name === "AbortError") return;
+				if (err.name === "NotAllowedError") prompt("▶ Play film");
+				else if (film.error) prompt("Retry film");
+				else recover();
+			});
+		};
+		function recover() {
+			if (film.hidden) return;
+			if (!backup) { prompt("Retry film"); return; }
+			const t = film.currentTime;
+			open.href = backup;
+			film.src = backup;
+			backup = "";
+			if (t) film.currentTime = t;
+			play();
+		}
+		film.addEventListener("error", recover);
+		film.addEventListener("playing", () => prompt(""));
+		retry.onclick = () => {
+			if (film.error || (!film.paused && film.readyState < 3)) film.load();
+			play();
+		};
 		const place = () => {
 			const h = CD.headBox(filmStage), left = h ? Math.round(h.x + h.w + 24) : 0, gut = h ? Math.max(0, Math.round(h.x)) : 0;
 			const r = filmStage.getBoundingClientRect(), aw = r.width - left - gut, ah = r.height;
 			const cut = aw / ah >= 1 ? "wide" : "tall", a = cut === "wide" ? 16 / 9 : 9 / 16;
 			const w = Math.min(aw, ah * a), fh = w / a;
 			Object.assign(film.style, { left: Math.round(left + (aw - w) / 2) + "px", top: Math.round((ah - fh) / 2) + "px", width: Math.round(w) + "px", height: Math.round(fh) + "px" });
+			retry.style.left = Math.round(left + aw / 2) + "px";
+			retry.style.top = Math.round(ah / 2) + "px";
 			if (film.dataset.cut !== cut) {
 				const t = film.currentTime || 0, playing = !film.paused;
-				film.dataset.cut = cut; film.poster = `film-${cut}.webp`; film.src = `${filmAt}film-${cut}.mp4`;
+				film.dataset.cut = cut; film.poster = `film-${cut}.webp`; const name = `film-${cut}.mp4`;
+				open.href = local ? name : filmAt + name;
+				backup = local && filmAt ? filmAt + name : "";
+				film.src = open.href;
 				if (t) film.currentTime = t;
 				if (playing) play();
 			}
@@ -414,11 +460,11 @@
 		const show = on => {
 			document.body.classList.toggle("film", on);
 			views.forEach(b => b.setAttribute("aria-pressed", (b.dataset.view === "film") === on ? "true" : "false"));
-			film.hidden = !on;
-			if (on) { place(); if (!still.matches) play(); film.focus(); }
-			else { film.pause(); const c = filmStage.querySelector("canvas"); if (c) c.focus(); filmStage.dispatchEvent(new Event("cd:chart")); }
+			film.hidden = open.hidden = !on;
+			if (on) { place(); if (!still.matches) play(); else prompt("▶ Play film"); film.focus(); }
+			else { ++request; prompt(""); film.pause(); const c = filmStage.querySelector("canvas"); if (c) c.focus(); filmStage.dispatchEvent(new Event("cd:chart")); }
 		};
-		views.forEach(b => b.addEventListener("click", () => { const on = b.dataset.view === "film"; if (on === film.hidden) show(on); }));
+		views.forEach(b => b.addEventListener("click", () => { const on = b.dataset.view === "film"; if (on === film.hidden) show(on); else if (on && film.paused) retry.click(); }));
 		film.addEventListener("keydown", e => { if (e.key === "Escape") { e.preventDefault(); show(false); } });
 		new ResizeObserver(() => { if (!film.hidden) place(); }).observe(filmStage);
 	}
