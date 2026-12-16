@@ -6,8 +6,16 @@
   <atom:link href="https://casualdata.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>casualdata publishes one new interactive data visualization every day: a chart, map or picture of the day's news and data, each on its own dated page with its sources. It also keeps casualdata's data visualization art projects from 2007 to 2011.</description>
   <language>en</language>
-  <lastBuildDate>Tue, 15 Dec 2026 07:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Wed, 16 Dec 2026 07:00:00 +0000</lastBuildDate>
   <image><url>https://casualdata.com/img/og/logo.png</url><title>casualdata daily</title><link>https://casualdata.com/</link></image>
+  <item>
+    <title>By 14 October 2026, Russia had launched more drones and missiles at Ukraine than in all of 2025</title>
+    <link>https://casualdata.com/2026-12-16/</link>
+    <guid isPermaLink="true">https://casualdata.com/2026-12-16/</guid>
+    <pubDate>Wed, 16 Dec 2026 07:00:00 +0000</pubDate>
+    <description>Every day of Russia’s drone and missile launches at Ukraine since 28 September 2022, as Ukraine’s Air Force national reports counted them, stacked into one tower a year. 2026 passed all of 2025 (56,514) on 14 October and reached 68,920 by 13 December, 12,406 more.</description>
+    <enclosure url="https://casualdata.com/2026-12-16/card.png" type="image/png" length="0"/>
+  </item>
   <item>
     <title>An hour to JFK</title>
     <link>https://casualdata.com/2026-12-15/</link>
