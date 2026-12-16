@@ -275,13 +275,8 @@ initPin();update()
 fonts.then(draw)
 new ResizeObserver(draw).observe($('mapBox'))
 
-const track=document.createElement('track'),film=$('cd-film');
-Object.assign(track,{kind:'captions',label:'English',srclang:'en',src:'narration.vtt?v=at-eight'});
-function position(){
- const wide=film.dataset.cut==='wide';
- for(const cue of Array.from(track.track.cues||[])){cue.position=wide?23:50;cue.size=wide?44:100;cue.line=wide?-1:0}
-}
-track.addEventListener('load',position);film.addEventListener('loadedmetadata',position);film.append(track);
+// No <track> on the film: days that attached a captions track (14 and 15 Dec 2026) were the only films iPhone Safari would not play.
+const film=$('cd-film');
 function dark(){return document.documentElement.dataset.theme==='dark'}
 function stripes(g){
  const c=document.createElement('canvas');c.width=c.height=14

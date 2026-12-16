@@ -368,10 +368,7 @@ document.querySelectorAll('[data-open="cd-share"]').forEach(button=>{
  button.addEventListener('click',()=>{if(playing)jump(Math.round(s))},true);
 });
 document.querySelector('[data-view="film"]')?.addEventListener('click',()=>{if(playing){stop();remember()}});
-const movie=document.getElementById('cd-film');
-if(movie){
- const captions=document.createElement('track');captions.kind='captions';captions.label='English';captions.srclang='en';captions.src='narration.vtt';movie.appendChild(captions);
-}
+// No <track> on the film: days that attached a captions track (14 and 15 Dec 2026) were the only films iPhone Safari would not play.
 new ResizeObserver(size).observe(canvas);
 const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function start(){
