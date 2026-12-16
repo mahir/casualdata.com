@@ -395,12 +395,8 @@
 		filmStage.appendChild(film);
 		const views = sw.querySelectorAll("button"), still = matchMedia("(prefers-reduced-motion: reduce)");
 		const local = document.body.hasAttribute("data-film-local");
-		const open = document.createElement("a"), retry = document.createElement("button");
-		open.textContent = "Open MP4";
-		open.hidden = retry.hidden = true;
-		open.setAttribute("aria-label", "Open the film directly in your video player");
-		open.style.cssText = "color:inherit;text-decoration:underline;text-underline-offset:4px";
-		sw.append(open);
+		const retry = document.createElement("button");
+		retry.hidden = true;
 		retry.type = "button";
 		retry.style.cssText = "position:absolute;transform:translate(-50%,-50%);background:#111;color:white;border:2px solid white;border-radius:32px;padding:14px 22px;cursor:pointer;font:500 17px var(--sans);white-space:nowrap";
 		filmStage.append(retry);
@@ -427,7 +423,6 @@
 			if (film.hidden) return;
 			if (!backup) { prompt("Retry film"); return; }
 			const t = film.currentTime;
-			open.href = backup;
 			film.src = backup;
 			backup = "";
 			if (t) film.currentTime = t;
@@ -450,9 +445,8 @@
 			if (film.dataset.cut !== cut) {
 				const t = film.currentTime || 0, playing = !film.paused;
 				film.dataset.cut = cut; film.poster = `film-${cut}.webp`; const name = `film-${cut}.mp4`;
-				open.href = local ? name : filmAt + name;
 				backup = local && filmAt ? filmAt + name : "";
-				film.src = open.href;
+				film.src = local ? name : filmAt + name;
 				if (t) film.currentTime = t;
 				if (playing) play();
 			}
@@ -460,7 +454,7 @@
 		const show = on => {
 			document.body.classList.toggle("film", on);
 			views.forEach(b => b.setAttribute("aria-pressed", (b.dataset.view === "film") === on ? "true" : "false"));
-			film.hidden = open.hidden = !on;
+			film.hidden = !on;
 			if (on) { place(); if (!still.matches) play(); else prompt("▶ Play film"); film.focus(); }
 			else { ++request; prompt(""); film.pause(); const c = filmStage.querySelector("canvas"); if (c) c.focus(); filmStage.dispatchEvent(new Event("cd:chart")); }
 		};
