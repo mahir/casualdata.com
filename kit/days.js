@@ -351,15 +351,5 @@ window.CD_DAYS = [
 		reel: "2026-12-15-jfk-at-eight-centered-reel.mp4",
 		reelDek: "Imagine you’re in the car with the shorter ride to JFK. You leave first. How long will you have to wait for the other car?\n\nWe mapped 3,613,723 Uber and Lyft rides to JFK in 2025, Monday through Friday including holidays. Each hour refers to pickup. We compare 232 NYC taxi zones with at least 20 trips in both the 4 AM and 4 PM hours over the year. Hatching marks exclusions. The map clock measures median ride time, excluding the wait for a car.\n\nSeven zones lost more than four median miles between those hours, all in Brooklyn. Park Slope had the most weekday rides of the seven. Its 4 PM median distance was shorter and median ride time longer than at 4 AM in all twelve months.\n\nWe chose two pairs to illustrate the timing. On May 16 both pickups read 7:14:29 AM. The strips show distance at trip-average speed. On May 21 the first car left at 7:09:08 and arrived at 8:07:10. The second left at 7:09:34 and arrived at 7:47:19. The final clock marks the gap between drop-offs. We know zones, distances and times. Pickup blocks, streets and airport terminals could differ.\n\nFor the wider test we took each calendar minute with exactly two qualifying Park Slope rides to JFK where one went at least twice as far. That gave us 471 pairs across 201 dates. The earlier recorded drop-off wins. From 4 to 8 AM the longer trip won 177 of 280. From 4 to 8 PM it won 6 of just 29 qualifying pairs. In the morning 135 longer trips started second. Of those, 87 still arrived first. Among those 87 wins, the median lead was 4 minutes 39 seconds. The May 21 pair had the biggest lead, 19 minutes 51 seconds. These results describe selected rides and cannot tell you which route to take.\n\nSource · NYC Taxi and Limousine Commission high-volume trip records and taxi zones. NYC pickups outside JFK, drop-offs in JFK zone 132. Reported rides of 2–240 minutes and 0.1–80 miles.",
 		reelCover: 2.55
-	},
-	{
-		date: "2026-12-16",
-		path: "/2026-12-16/",
-		title: "Which medium box holds more gifts?",
-		dek: "The smaller USPS box holds ten more two-inch cubes in straight rows. Make the cubes a quarter inch bigger and the other box wins.",
-		tags: ["design", "math"],
-		reel: "2026-12-16-reel.mp4",
-		reelDek: "Both boxes say Medium. The top loader has about 514 cubic inches inside and the side loader has about 546. Try packing the same cubes in each. These counts use USPS inside dimensions, straight rows and no padding. Allow for seams and clearance when packing.",
-		reelCover: 0
 	}
 ];
