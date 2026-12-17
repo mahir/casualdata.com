@@ -361,5 +361,15 @@ window.CD_DAYS = [
 		reel: "2026-12-16-ukraine-towers-reel.mp4",
 		reelDek: "On Tuesday night Russian ballistic missiles hit Kyiv while a prisoner exchange with Ukraine was under way. At least seven people were killed and 20 hurt, four of them children. On the swap’s first day, 500 Ukrainian prisoners of war came home.\n\nIt came at the end of the heaviest year of the air war so far. By the Ukrainian Air Force’s own national reports, Russia launched 56,514 drones and missiles at Ukraine in all of 2025. This year passed that on 14 October, with 78 days still to go, and by 13 December it stood at 68,920. In all of 2023 it was 4,457.\n\nAlmost all of it is drones, mostly Shahed types: 66,849 this year, twenty times as many as in 2023. Missiles have stayed near 2,000 a year since 2024, but they are what hit Kyiv on Tuesday. And these are only the counts the Air Force publishes nationally, so the real total is higher.",
 		reelCover: 78.8
+	},
+	{
+		date: "2026-12-17",
+		path: "/2026-12-17/",
+		title: "India now makes 9,500 phone payments a second, and has 2.4 times the cash it had before the 2016 note ban",
+		dek: "Each dot is one UPI payment at the real rate of the month you pick; the green line is India’s cash, which halved in the 2016 note ban and came back.",
+		tags: ["upi", "india", "digitalpayments", "cash"],
+		reel: "2026-12-17-reel.mp4",
+		reelDek: "In November 2026 people in India made 24.7 billion payments on UPI, the phone-payment system: about 9,535 every second. In September 2016 it was one every 30 seconds. Most are small, at shops and mostly under ₹500, and over the last year UPI handled 268 billion payments, almost as many as Visa processed across the whole world.\n\nThe surprise is cash. When India withdrew its ₹500 and ₹1,000 notes on 8 November 2016, the cash in circulation halved, from ₹18 trillion to ₹9 trillion by January, and phone payments took off. But the cash came back: by the end of October 2026 it was ₹43.6 trillion, 2.4 times what it was before the ban, and a bigger share of the economy than in 2017–18 (12.1% of GDP against 10.7%).\n\nIndia went digital, and kept its cash.",
+		reelCover: 108.0
 	}
 ];

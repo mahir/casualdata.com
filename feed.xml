@@ -6,8 +6,16 @@
   <atom:link href="https://casualdata.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>casualdata publishes one new interactive data visualization every day: a chart, map or picture of the day's news and data, each on its own dated page with its sources. It also keeps casualdata's data visualization art projects from 2007 to 2011.</description>
   <language>en</language>
-  <lastBuildDate>Wed, 16 Dec 2026 07:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Thu, 17 Dec 2026 07:00:00 +0000</lastBuildDate>
   <image><url>https://casualdata.com/img/og/logo.png</url><title>casualdata daily</title><link>https://casualdata.com/</link></image>
+  <item>
+    <title>India now makes 9,500 phone payments a second, and has 2.4 times the cash it had before the 2016 note ban</title>
+    <link>https://casualdata.com/2026-12-17/</link>
+    <guid isPermaLink="true">https://casualdata.com/2026-12-17/</guid>
+    <pubDate>Thu, 17 Dec 2026 07:00:00 +0000</pubDate>
+    <description>In November 2026 people in India made 24.7 billion payments on UPI, the phone-payment system run by NPCI: about 9,535 a second on average. They kept their cash too. When the ₹500 and ₹1,000 notes were withdrawn on 8 November 2016, currency in circulation fell from ₹18 trillion to ₹9 trillion by January 2017; by 31 October 2026 it was ₹43.6 trillion, 2.4 times its level before the ban (RBI).</description>
+    <enclosure url="https://casualdata.com/2026-12-17/card.png" type="image/png" length="0"/>
+  </item>
   <item>
     <title>By 14 October 2026, Russia had launched more drones and missiles at Ukraine than in all of 2025</title>
     <link>https://casualdata.com/2026-12-16/</link>
