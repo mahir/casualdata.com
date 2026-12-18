@@ -270,6 +270,8 @@
 		const bx = x + gut, bw = w - 2 * gut;
 		let sy = y + 6 * s;
 		sy += key(ctx, bx, sy + 6 * s, s, bw) + 2 * s;
+		// a short stage (the home grid's pictures) has no room for the reading and the record: the stadium takes it all
+		if (y + h - sy - 330 * s < 140 * s) return stadium(ctx, x, sy, w, y + h - sy, s, { dpr: page.dpr, camT: page.camT });
 		const sh = Math.min(w * 1.08, y + h - sy - 330 * s);
 		const at = stadium(ctx, x, sy, w, sh, s, { dpr: page.dpr, camT: page.camT });
 		sy += sh + 6 * s;
