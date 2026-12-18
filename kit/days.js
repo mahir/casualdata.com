@@ -371,5 +371,15 @@ window.CD_DAYS = [
 		reel: "2026-12-17-reel.mp4",
 		reelDek: "In November 2026 people in India made 24.7 billion payments on UPI, the phone-payment system: about 9,535 every second. In September 2016 it was one every 30 seconds. Most are small, at shops and mostly under ₹500, and over the last year UPI handled 268 billion payments, almost as many as Visa processed across the whole world.\n\nThe surprise is cash. When India withdrew its ₹500 and ₹1,000 notes on 8 November 2016, the cash in circulation halved, from ₹18 trillion to ₹9 trillion by January, and phone payments took off. But the cash came back: by the end of October 2026 it was ₹43.6 trillion, 2.4 times what it was before the ban, and a bigger share of the economy than in 2017–18 (12.1% of GDP against 10.7%).\n\nIndia went digital, and kept its cash.",
 		reelCover: 108.0
+	},
+	{
+		date: "2026-12-18",
+		path: "/2026-12-18/",
+		title: "Barcelona have gone 52 league games without a draw, beating a record set before the club was founded",
+		dek: "In the two seasons before, they were level after 80 minutes in 22 of 76 games, and 8 of those ended drawn. In the run: 6 of 52, and none did.",
+		tags: ["fcbarcelona", "laliga", "football", "barca"],
+		reel: "2026-12-18-reel.mp4",
+		reelDek: "Barcelona have now played 52 La Liga games in a row without a draw. The last one was a 1–1 at Rayo Vallecano on 31 August 2025, and since then it has been 45 wins and 7 defeats.\n\nIt isn't that they never got stuck. In the two seasons before the run, 22 of their 76 league games were still level after 80 minutes, and 8 of those finished as draws. In the run, 6 games were still level at 80 minutes, and every one was settled by a late goal, 4 for Barcelona and 2 against.\n\nThe record they took belonged to Aston Villa: 51 games without a draw, set in 1892, seven years before FC Barcelona was founded. Game 53 is at home to Real Sociedad on 19 December.",
+		reelCover: 78.0
 	}
 ];

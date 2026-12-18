@@ -6,8 +6,16 @@
   <atom:link href="https://casualdata.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>casualdata publishes one new interactive data visualization every day: a chart, map or picture of the day's news and data, each on its own dated page with its sources. It also keeps casualdata's data visualization art projects from 2007 to 2011.</description>
   <language>en</language>
-  <lastBuildDate>Thu, 17 Dec 2026 07:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 18 Dec 2026 07:00:00 +0000</lastBuildDate>
   <image><url>https://casualdata.com/img/og/logo.png</url><title>casualdata daily</title><link>https://casualdata.com/</link></image>
+  <item>
+    <title>Barcelona have gone 52 league games without a draw, beating a record set before the club was founded</title>
+    <link>https://casualdata.com/2026-12-18/</link>
+    <guid isPermaLink="true">https://casualdata.com/2026-12-18/</guid>
+    <pubDate>Fri, 18 Dec 2026 07:00:00 +0000</pubDate>
+    <description>Barcelona’s 52 La Liga games since their last draw on 31 August 2025, minute by minute: 45 wins, 7 losses, and six games still level after 80 minutes, each settled by a late goal. They drew 7 league games in 2023–24 and 4 in 2024–25; Aston Villa’s old record of 51 was set in 1892, before Barcelona were founded in 1899.</description>
+    <enclosure url="https://casualdata.com/2026-12-18/card.png" type="image/png" length="0"/>
+  </item>
   <item>
     <title>India now makes 9,500 phone payments a second, and has 2.4 times the cash it had before the 2016 note ban</title>
     <link>https://casualdata.com/2026-12-17/</link>
