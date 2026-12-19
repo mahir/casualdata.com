@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
 <channel>
   <title>casualdata daily</title>
   <link>https://casualdata.com/</link>
@@ -14,7 +14,8 @@
     <guid isPermaLink="true">https://casualdata.com/2026-12-19/</guid>
     <pubDate>Sat, 19 Dec 2026 07:00:00 +0000</pubDate>
     <description>The Paraguay River at the port of Asunción rose from 4.75 m on 4 December 2026 to 7.70 m on 18 December. Paraguay’s weather service (DMH) forecasts 8.75 m by 24 December, above every flood since the 1983 record of 9.01 m; two years earlier the same gauge read −1.61 m, its lowest ever. More than 10,000 families have left their homes.</description>
-    <enclosure url="https://casualdata.com/2026-12-19/card.png" type="image/png" length="0"/>
+    <content:encoded><![CDATA[<p><a href="https://casualdata.com/2026-12-19/"><img src="https://casualdata.com/2026-12-19/card.png" width="1200" height="630" alt="A shaded relief map of Asunción from above, its main roads in grey, with the Paraguay River and the low riverside neighbourhoods flooded in blue to 7.70 m, the level of 18 December 2026, and hatching where the 8.75 m forecast for 24 December would reach; 10,223 families moved to shelters. At the right a tall river staff from −2 to 10 m: the water at 7.70 m in red, notches for the floods of 1983 (9.01 m), 1992 (8.55 m) and 2015 (7.88 m), and at its foot the record low of −1.61 m on 2 November 2024."></a></p><p>The Paraguay River at the port of Asunción rose from 4.75 m on 4 December 2026 to 7.70 m on 18 December. Paraguay’s weather service (DMH) forecasts 8.75 m by 24 December, above every flood since the 1983 record of 9.01 m; two years earlier the same gauge read −1.61 m, its lowest ever. More than 10,000 families have left their homes.</p><p><a href="https://casualdata.com/2026-12-19/">Open the interactive chart</a></p>]]></content:encoded>
+    <enclosure url="https://casualdata.com/2026-12-19/card.png" type="image/png" length="278695"/>
   </item>
   <item>
     <title>Barcelona have gone 52 league games without a draw, beating a record set before the club was founded</title>
@@ -22,7 +23,8 @@
     <guid isPermaLink="true">https://casualdata.com/2026-12-18/</guid>
     <pubDate>Fri, 18 Dec 2026 07:00:00 +0000</pubDate>
     <description>Barcelona’s 52 La Liga games since their last draw on 31 August 2025, minute by minute: 45 wins, 7 losses, and six games still level after 80 minutes, each settled by a late goal. They drew 7 league games in 2023–24 and 4 in 2024–25; Aston Villa’s old record of 51 was set in 1892, before Barcelona were founded in 1899.</description>
-    <enclosure url="https://casualdata.com/2026-12-18/card.png" type="image/png" length="0"/>
+    <content:encoded><![CDATA[<p><a href="https://casualdata.com/2026-12-18/"><img src="https://casualdata.com/2026-12-18/card.png" width="1200" height="630" alt="A football stadium built from Barcelona’s league games: each row of seats is one game in the order played, each seat one minute from kick-off at one end to full time at the other, coloured by the score (grey while level, red while still level after the 80th minute, blue while Barcelona led, dark while they trailed). One stand holds the 52 games since the last draw, 1–1 at Rayo Vallecano on 31 August 2025, which sits in front of it; the opposite stand holds the 76 games of the two seasons before. In the old stand 22 rows are still red at the 80th minute and 8 stay red to full time; in the run 6 rows are red at the 80th minute and every one turns blue or dark before full time: 4 won, 2 lost. Beside it, a line of years: Aston Villa’s record of 51 set in 1892, Barcelona founded in 1899, Barcelona’s 52 in 2026; the next longest runs are Juventus 38, Lille 35 and Eintracht Frankfurt 34."></a></p><p>Barcelona’s 52 La Liga games since their last draw on 31 August 2025, minute by minute: 45 wins, 7 losses, and six games still level after 80 minutes, each settled by a late goal. They drew 7 league games in 2023–24 and 4 in 2024–25; Aston Villa’s old record of 51 was set in 1892, before Barcelona were founded in 1899.</p><p><a href="https://casualdata.com/2026-12-18/">Open the interactive chart</a></p>]]></content:encoded>
+    <enclosure url="https://casualdata.com/2026-12-18/card.png" type="image/png" length="142569"/>
   </item>
   <item>
     <title>India now makes 9,500 phone payments a second, and has 2.4 times the cash it had before the 2016 note ban</title>
@@ -30,7 +32,8 @@
     <guid isPermaLink="true">https://casualdata.com/2026-12-17/</guid>
     <pubDate>Thu, 17 Dec 2026 07:00:00 +0000</pubDate>
     <description>In November 2026 people in India made 24.7 billion payments on UPI, the phone-payment system run by NPCI: about 9,535 a second on average. They kept their cash too. When the ₹500 and ₹1,000 notes were withdrawn on 8 November 2016, currency in circulation fell from ₹18 trillion to ₹9 trillion by January 2017; by 31 October 2026 it was ₹43.6 trillion, 2.4 times its level before the ban (RBI).</description>
-    <enclosure url="https://casualdata.com/2026-12-17/card.png" type="image/png" length="0"/>
+    <content:encoded><![CDATA[<p><a href="https://casualdata.com/2026-12-17/"><img src="https://casualdata.com/2026-12-17/card.png" width="1200" height="630" alt="A sentence: India makes 9,535 phone payments a second, and has 2.4 times the cash it had before the 2016 note ban. Beside it a square filled with 9,535 dots, one second of UPI payments in November 2026, and an empty square with one red dot, 30 seconds of September 2016. Under them a green line of India’s cash in circulation: ₹18 trillion in November 2016, ₹9 trillion in January 2017, ₹43.6 trillion in October 2026; and a bar for each month of payments, rising to November 2026 in red."></a></p><p>In November 2026 people in India made 24.7 billion payments on UPI, the phone-payment system run by NPCI: about 9,535 a second on average. They kept their cash too. When the ₹500 and ₹1,000 notes were withdrawn on 8 November 2016, currency in circulation fell from ₹18 trillion to ₹9 trillion by January 2017; by 31 October 2026 it was ₹43.6 trillion, 2.4 times its level before the ban (RBI).</p><p><a href="https://casualdata.com/2026-12-17/">Open the interactive chart</a></p>]]></content:encoded>
+    <enclosure url="https://casualdata.com/2026-12-17/card.png" type="image/png" length="171620"/>
   </item>
   <item>
     <title>By 14 October 2026, Russia had launched more drones and missiles at Ukraine than in all of 2025</title>
@@ -38,7 +41,8 @@
     <guid isPermaLink="true">https://casualdata.com/2026-12-16/</guid>
     <pubDate>Wed, 16 Dec 2026 07:00:00 +0000</pubDate>
     <description>Every day of Russia’s drone and missile launches at Ukraine since 28 September 2022, as Ukraine’s Air Force national reports counted them, stacked into one tower a year. 2026 passed all of 2025 (56,514) on 14 October and reached 68,920 by 13 December, 12,406 more.</description>
-    <enclosure url="https://casualdata.com/2026-12-16/card.png" type="image/png" length="0"/>
+    <content:encoded><![CDATA[<p><a href="https://casualdata.com/2026-12-16/"><img src="https://casualdata.com/2026-12-16/card.png" width="1200" height="630" alt="Five towers of the same width, one for each year from 2022 to 2026, built from thin courses of grey, one day each, in bands that alternate by month, with ochre specks for missiles. 2022, 2023 and 2024 are short stubs; 2025 rises to 56,514; 2026 to 68,920. A black line marked “All of 2025” runs from the top of 2025’s tower across 2026, which crossed it on 14 October with 78 days of the year left. Everything 2026 laid above it is red: 12,406 more than all of 2025."></a></p><p>Every day of Russia’s drone and missile launches at Ukraine since 28 September 2022, as Ukraine’s Air Force national reports counted them, stacked into one tower a year. 2026 passed all of 2025 (56,514) on 14 October and reached 68,920 by 13 December, 12,406 more.</p><p><a href="https://casualdata.com/2026-12-16/">Open the interactive chart</a></p>]]></content:encoded>
+    <enclosure url="https://casualdata.com/2026-12-16/card.png" type="image/png" length="135369"/>
   </item>
   <item>
     <title>An hour to JFK</title>
@@ -46,7 +50,8 @@
     <guid isPermaLink="true">https://casualdata.com/2026-12-15/</guid>
     <pubDate>Tue, 15 Dec 2026 07:00:00 +0000</pubDate>
     <description>You have an hour to get to JFK. Pick a neighborhood and see what changes between four in the morning and four in the afternoon.</description>
-    <enclosure url="https://casualdata.com/2026-12-15/card.png" type="image/png" length="0"/>
+    <content:encoded><![CDATA[<p><a href="https://casualdata.com/2026-12-15/"><img src="https://casualdata.com/2026-12-15/card.png" width="1200" height="630" alt="All 232 matched zones had median rides to JFK within an hour at 4 AM. At 4 PM, 104 did."></a></p><p>You have an hour to get to JFK. Pick a neighborhood and see what changes between four in the morning and four in the afternoon.</p><p><a href="https://casualdata.com/2026-12-15/">Open the interactive chart</a></p>]]></content:encoded>
+    <enclosure url="https://casualdata.com/2026-12-15/card.png" type="image/png" length="251792"/>
   </item>
   <item>
     <title>Apollo 17’s astronauts drove 31 km but stayed within 7.4 km of their lander</title>
@@ -54,7 +59,8 @@
     <guid isPermaLink="true">https://casualdata.com/2026-12-14/</guid>
     <pubDate>Mon, 14 Dec 2026 07:00:00 +0000</pubDate>
     <description>They needed enough oxygen and cooling water to walk back if the rover failed.</description>
-    <enclosure url="https://casualdata.com/2026-12-14/card.png" type="image/png" length="0"/>
+    <content:encoded><![CDATA[<p><a href="https://casualdata.com/2026-12-14/"><img src="https://casualdata.com/2026-12-14/card.png" width="1200" height="630" alt="The three Apollo 17 drives over lunar relief. The line to the lander spans 7.4 km from Station 2."></a></p><p>They needed enough oxygen and cooling water to walk back if the rover failed.</p><p><a href="https://casualdata.com/2026-12-14/">Open the interactive chart</a></p>]]></content:encoded>
+    <enclosure url="https://casualdata.com/2026-12-14/card.png" type="image/png" length="157840"/>
   </item>
   <item>
     <title>686 of the 1,432 meteors over central England on the night of 11 to 12 December 2026 came from one patch of sky, beside the star Castor</title>
@@ -62,7 +68,8 @@
     <guid isPermaLink="true">https://casualdata.com/2026-12-13/</guid>
     <pubDate>Sun, 13 Dec 2026 07:00:00 +0000</pubDate>
     <description>The Global Meteor Network's cameras measured the paths of 9,112 meteors around the world on the night of 11 to 12 December 2026. Over central England, 1,432 crossed the sky at least 15 degrees up, and 686 of them, the Geminids, shot out of one patch of sky in Gemini, beside the star Castor. The night is replayed with every meteor at its real time and path while the stars turn. The Geminids peak on the night of 13 to 14 December.</description>
-    <enclosure url="https://casualdata.com/2026-12-13/card.png" type="image/png" length="0"/>
+    <content:encoded><![CDATA[<p><a href="https://casualdata.com/2026-12-13/"><img src="https://casualdata.com/2026-12-13/card.png" width="1200" height="630" alt="A round sky chart over central England in the small hours of 12 December 2026, the horizon as a circle, with Gemini, Orion and the Plough drawn faintly among the stars. 686 red streaks all point back to one patch of sky beside the star Castor; 746 grey streaks cross the sky in every direction. Beside it: 686 of 1,432 meteors over central England came from one patch of sky in Gemini."></a></p><p>The Global Meteor Network's cameras measured the paths of 9,112 meteors around the world on the night of 11 to 12 December 2026. Over central England, 1,432 crossed the sky at least 15 degrees up, and 686 of them, the Geminids, shot out of one patch of sky in Gemini, beside the star Castor. The night is replayed with every meteor at its real time and path while the stars turn. The Geminids peak on the night of 13 to 14 December.</p><p><a href="https://casualdata.com/2026-12-13/">Open the interactive chart</a></p>]]></content:encoded>
+    <enclosure url="https://casualdata.com/2026-12-13/card.png" type="image/png" length="118130"/>
   </item>
   <item>
     <title>Benjamin Netanyahu was Israel’s prime minister for 19 of its 78 years. Gadi Eisenkot replaced him on 10 December 2026</title>
@@ -70,7 +77,8 @@
     <guid isPermaLink="true">https://casualdata.com/2026-12-12/</guid>
     <pubDate>Sat, 12 Dec 2026 07:00:00 +0000</pubDate>
     <description>Every day of Israel from 14 May 1948 to 10 December 2026 as one coiled band, coloured by who was prime minister. Benjamin Netanyahu held the job for 7,012 of the 28,699 days, about one in four; David Ben-Gurion is next with 4,875.</description>
-    <enclosure url="https://casualdata.com/2026-12-12/card.png" type="image/png" length="0"/>
+    <content:encoded><![CDATA[<p><a href="https://casualdata.com/2026-12-12/"><img src="https://casualdata.com/2026-12-12/card.png" width="1200" height="630" alt="A thick band coiled outward from the centre in about seven turns, standing for every day of Israel from 1948 to 10 December 2026, coloured by who was prime minister. David Ben-Gurion’s two stretches near the centre are black, the others grey, and Benjamin Netanyahu’s three stretches are red: a short one in the 1990s and nearly the whole outermost ring. Beside it: 7,012 of 28,699 days."></a></p><p>Every day of Israel from 14 May 1948 to 10 December 2026 as one coiled band, coloured by who was prime minister. Benjamin Netanyahu held the job for 7,012 of the 28,699 days, about one in four; David Ben-Gurion is next with 4,875.</p><p><a href="https://casualdata.com/2026-12-12/">Open the interactive chart</a></p>]]></content:encoded>
+    <enclosure url="https://casualdata.com/2026-12-12/card.png" type="image/png" length="214786"/>
   </item>
   <item>
     <title>Tomatoes cost 24% more in the US in November 2026 than a year earlier. No other grocery rose as much</title>
@@ -78,7 +86,8 @@
     <guid isPermaLink="true">https://casualdata.com/2026-12-11/</guid>
     <pubDate>Fri, 11 Dec 2026 07:00:00 +0000</pubDate>
     <description>Every grocery item in the US consumer price index, on six store shelves, each lifted or sunk by its price change in the year to November 2026. Tomatoes rose 24%, twice as much as any other; eggs fell 11.8%; the whole basket rose 3.1%.</description>
-    <enclosure url="https://casualdata.com/2026-12-11/card.png" type="image/png" length="0"/>
+    <content:encoded><![CDATA[<p><a href="https://casualdata.com/2026-12-11/"><img src="https://casualdata.com/2026-12-11/card.png" width="1200" height="630" alt="An illustrated grocery shelving unit with six shelves: bakery and cereals, meat, fish and eggs, dairy, fruit and vegetables, drinks, and pantry and sweets. Each of 75 products stands raised above its shelf or sunk below it by its price change in the year to November 2026. Tomatoes, in red, stand far above everything else at +24%. Eggs hang lowest at −12% and butter at −8%. A dashed line on every shelf marks the whole basket, +3.1%."></a></p><p>Every grocery item in the US consumer price index, on six store shelves, each lifted or sunk by its price change in the year to November 2026. Tomatoes rose 24%, twice as much as any other; eggs fell 11.8%; the whole basket rose 3.1%.</p><p><a href="https://casualdata.com/2026-12-11/">Open the interactive chart</a></p>]]></content:encoded>
+    <enclosure url="https://casualdata.com/2026-12-11/card.png" type="image/png" length="112057"/>
   </item>
   <item>
     <title>At the South Pole, 274 of IceCube’s 348 neutrino alerts came up through the Earth. Francis Halzen receives the Nobel Prize for the detector on 10 December 2026</title>
@@ -86,7 +95,8 @@
     <guid isPermaLink="true">https://casualdata.com/2026-12-10/</guid>
     <pubDate>Thu, 10 Dec 2026 07:00:00 +0000</pubDate>
     <description>IceCube, the neutrino detector in the ice under the South Pole, flagged 348 high-energy neutrino alerts from May 2011 to October 2023. By their best-fit direction, 274 came from under the horizon, on straight paths through the Earth, and 74 from the sky above. Each is drawn on its path through a cut-through planet. Francis Halzen receives the 2026 Nobel Prize in Physics on 10 December 2026.</description>
-    <enclosure url="https://casualdata.com/2026-12-10/card.png" type="image/png" length="0"/>
+    <content:encoded><![CDATA[<p><a href="https://casualdata.com/2026-12-10/"><img src="https://casualdata.com/2026-12-10/card.png" width="1200" height="630" alt="The Earth drawn upside down and see-through, the South Pole on top. From one point at the Pole, 274 thin amber lines fan down through the planet, most of them short and shallow under Antarctica, a few running deep; 74 blue-grey lines arrive from the sky above. One short line is red: 22 September 2017, in line with a blazar. Beside it: 274 of 348 neutrino alerts reached the South Pole from below, through the Earth."></a></p><p>IceCube, the neutrino detector in the ice under the South Pole, flagged 348 high-energy neutrino alerts from May 2011 to October 2023. By their best-fit direction, 274 came from under the horizon, on straight paths through the Earth, and 74 from the sky above. Each is drawn on its path through a cut-through planet. Francis Halzen receives the 2026 Nobel Prize in Physics on 10 December 2026.</p><p><a href="https://casualdata.com/2026-12-10/">Open the interactive chart</a></p>]]></content:encoded>
+    <enclosure url="https://casualdata.com/2026-12-10/card.png" type="image/png" length="246538"/>
   </item>
   <item>
     <title>Nigeria has three of every ten malaria deaths in the world: an estimated 185,000 in 2024</title>
@@ -94,7 +104,8 @@
     <guid isPermaLink="true">https://casualdata.com/2026-12-09/</guid>
     <pubDate>Wed, 09 Dec 2026 07:00:00 +0000</pubDate>
     <description>A map of Africa in which every country is redrawn at the size of its estimated malaria deaths in 2024. Nigeria had an estimated 184,933 of the world’s 609,930, about 30%, with about 3% of the world’s people. Estimates as WHO published them in December 2025.</description>
-    <enclosure url="https://casualdata.com/2026-12-09/card.png" type="image/png" length="0"/>
+    <content:encoded><![CDATA[<p><a href="https://casualdata.com/2026-12-09/"><img src="https://casualdata.com/2026-12-09/card.png" width="1200" height="630" alt="A map of Africa in which each country’s outline is redrawn at the size of its estimated malaria deaths in 2024, over a pale grey map of the continent’s true shape. Nigeria, in red, is by far the largest shape, with 184,933. DR Congo, Niger and Tanzania follow. A small square stands for everywhere outside Africa: 15,811."></a></p><p>A map of Africa in which every country is redrawn at the size of its estimated malaria deaths in 2024. Nigeria had an estimated 184,933 of the world’s 609,930, about 30%, with about 3% of the world’s people. Estimates as WHO published them in December 2025.</p><p><a href="https://casualdata.com/2026-12-09/">Open the interactive chart</a></p>]]></content:encoded>
+    <enclosure url="https://casualdata.com/2026-12-09/card.png" type="image/png" length="155726"/>
   </item>
   <item>
     <title>Hong Kong reached 28.9 °C on 3 December 2026, its hottest December day since records began in 1884</title>
@@ -102,7 +113,8 @@
     <guid isPermaLink="true">https://casualdata.com/2026-12-08/</guid>
     <pubDate>Tue, 08 Dec 2026 07:00:00 +0000</pubDate>
     <description>The highest temperature of every December day at the Hong Kong Observatory since 1884, 4,192 days in all. On 3 December 2026 it reached 28.9 °C, above the old record of 28.7 °C set in 1953 and equalled in 2023.</description>
-    <enclosure url="https://casualdata.com/2026-12-08/card.png" type="image/png" length="0"/>
+    <content:encoded><![CDATA[<p><a href="https://casualdata.com/2026-12-08/"><img src="https://casualdata.com/2026-12-08/card.png" width="1200" height="630" alt="A strip of grey dots, one per December day at the Hong Kong Observatory from 1884 to 2026, one column per year, from about 9 °C to 29 °C. A dashed line marks the old record, 28.7 °C. One red dot, at the far right, rises above it: 28.9 °C on 3 December 2026."></a></p><p>The highest temperature of every December day at the Hong Kong Observatory since 1884, 4,192 days in all. On 3 December 2026 it reached 28.9 °C, above the old record of 28.7 °C set in 1953 and equalled in 2023.</p><p><a href="https://casualdata.com/2026-12-08/">Open the interactive chart</a></p>]]></content:encoded>
+    <enclosure url="https://casualdata.com/2026-12-08/card.png" type="image/png" length="228813"/>
   </item>
   <item>
     <title>1,177 men died on the USS Arizona at Pearl Harbor on 7 December 1941, nearly half of everyone killed that day. More than 900 are still inside the ship</title>
@@ -110,7 +122,8 @@
     <guid isPermaLink="true">https://casualdata.com/2026-12-07/</guid>
     <pubDate>Mon, 07 Dec 2026 07:00:00 +0000</pubDate>
     <description>On 7 December 1941, 2,390 Americans were killed at Pearl Harbor, the National Park Service counts; 1,177 of them were crew of the battleship USS Arizona, and more than 900 of those were never brought out of the sunken ship. One light for each name on a list of the dead, with the Arizona drawn at its real length of 185 metres, to scroll from bow to stern.</description>
-    <enclosure url="https://casualdata.com/2026-12-07/card.png" type="image/png" length="0"/>
+    <content:encoded><![CDATA[<p><a href="https://casualdata.com/2026-12-07/"><img src="https://casualdata.com/2026-12-07/card.png" width="1200" height="630" alt="On a dark ground, the outline of the battleship USS Arizona seen from above, filled with 1,177 small red lights, one for each of its crew killed, beside smaller groups of pale lights for the other ships and airfields. The sentence: 1,177 men died on the USS Arizona on 7 December 1941. More than 900 are still inside it."></a></p><p>On 7 December 1941, 2,390 Americans were killed at Pearl Harbor, the National Park Service counts; 1,177 of them were crew of the battleship USS Arizona, and more than 900 of those were never brought out of the sunken ship. One light for each name on a list of the dead, with the Arizona drawn at its real length of 185 metres, to scroll from bow to stern.</p><p><a href="https://casualdata.com/2026-12-07/">Open the interactive chart</a></p>]]></content:encoded>
+    <enclosure url="https://casualdata.com/2026-12-07/card.png" type="image/png" length="160172"/>
   </item>
   <item>
     <title>15,754 people reached the Canary Islands by boat in November 2026, more than in any month on record</title>
@@ -118,7 +131,8 @@
     <guid isPermaLink="true">https://casualdata.com/2026-12-06/</guid>
     <pubDate>Sun, 06 Dec 2026 07:00:00 +0000</pubDate>
     <description>People who reached Spain’s Canary Islands by sea in each of the 119 months from January 2017 to November 2026, ranked. November 2026 had 15,754, the most of any month, 173 more than October 2023’s 15,581.</description>
-    <enclosure url="https://casualdata.com/2026-12-06/card.png" type="image/png" length="0"/>
+    <content:encoded><![CDATA[<p><a href="https://casualdata.com/2026-12-06/"><img src="https://casualdata.com/2026-12-06/card.png" width="1200" height="630" alt="119 horizontal bars, one per month from January 2017 to November 2026, ranked from most to fewest boat arrivals in the Canary Islands. The top bar is red: November 2026, 15,754 people. Just under it, October 2023, 15,581. The other months are far shorter."></a></p><p>People who reached Spain’s Canary Islands by sea in each of the 119 months from January 2017 to November 2026, ranked. November 2026 had 15,754, the most of any month, 173 more than October 2023’s 15,581.</p><p><a href="https://casualdata.com/2026-12-06/">Open the interactive chart</a></p>]]></content:encoded>
+    <enclosure url="https://casualdata.com/2026-12-06/card.png" type="image/png" length="87549"/>
   </item>
   <item>
     <title>Wholesale electricity in Germany cost more on 3 December 2026 than on any day since September 2022</title>
@@ -126,7 +140,8 @@
     <guid isPermaLink="true">https://casualdata.com/2026-12-05/</guid>
     <pubDate>Sat, 05 Dec 2026 07:00:00 +0000</pubDate>
     <description>The average wholesale (day-ahead) price of electricity in Germany for every day since 2015, one row per year. On 3 December 2026 it averaged €558 per megawatt-hour, the most for any day since 1 September 2022; the only higher days were 11 in August and September 2022.</description>
-    <enclosure url="https://casualdata.com/2026-12-05/card.png" type="image/png" length="0"/>
+    <content:encoded><![CDATA[<p><a href="https://casualdata.com/2026-12-05/"><img src="https://casualdata.com/2026-12-05/card.png" width="1200" height="630" alt="Twelve rows of thin daily columns, one row per year from 2015 to 2026, on one scale. A dashed line at €558 crosses every row; only 11 days in late August and early September 2022 rise above it. In the 2026 row, 3 December is a red column reaching €558."></a></p><p>The average wholesale (day-ahead) price of electricity in Germany for every day since 2015, one row per year. On 3 December 2026 it averaged €558 per megawatt-hour, the most for any day since 1 September 2022; the only higher days were 11 in August and September 2022.</p><p><a href="https://casualdata.com/2026-12-05/">Open the interactive chart</a></p>]]></content:encoded>
+    <enclosure url="https://casualdata.com/2026-12-05/card.png" type="image/png" length="163631"/>
   </item>
   <item>
     <title>Two of every three working satellites in orbit belong to Starlink. Russia launched more satellites for a rival network on 3 December 2026</title>
@@ -134,7 +149,8 @@
     <guid isPermaLink="true">https://casualdata.com/2026-12-04/</guid>
     <pubDate>Fri, 04 Dec 2026 07:00:00 +0000</pubDate>
     <description>On 4 December 2026, 11,179 of the 16,924 working satellites tracked by CelesTrak belonged to SpaceX’s Starlink. The next networks are far smaller: OneWeb has 651, Amazon Leo (Kuiper) 427, China’s Qianfan 275 and Guowang 249, and Russia’s Rassvet 30, before its third batch launched on 3 December. Every satellite is drawn at its place in orbit on a globe the reader turns.</description>
-    <enclosure url="https://casualdata.com/2026-12-04/card.png" type="image/png" length="0"/>
+    <content:encoded><![CDATA[<p><a href="https://casualdata.com/2026-12-04/"><img src="https://casualdata.com/2026-12-04/card.png" width="1200" height="630" alt="A dark globe seen from above the North Atlantic, wrapped in a dense red haze of Starlink satellites, with fewer grey dots of every other satellite among them and a sparse grey ring far out. Beside it: 11,179 of the 16,924 working satellites in orbit belong to Starlink."></a></p><p>On 4 December 2026, 11,179 of the 16,924 working satellites tracked by CelesTrak belonged to SpaceX’s Starlink. The next networks are far smaller: OneWeb has 651, Amazon Leo (Kuiper) 427, China’s Qianfan 275 and Guowang 249, and Russia’s Rassvet 30, before its third batch launched on 3 December. Every satellite is drawn at its place in orbit on a globe the reader turns.</p><p><a href="https://casualdata.com/2026-12-04/">Open the interactive chart</a></p>]]></content:encoded>
+    <enclosure url="https://casualdata.com/2026-12-04/card.png" type="image/png" length="113893"/>
   </item>
   <item>
     <title>All I Want for Christmas Is You has been the most played song on Spotify in the world every day since 28 November 2026. It was No. 1 for at least a week in six of the last eight Decembers</title>
@@ -142,7 +158,8 @@
     <guid isPermaLink="true">https://casualdata.com/2026-12-03/</guid>
     <pubDate>Thu, 03 Dec 2026 07:00:00 +0000</pubDate>
     <description>Where Mariah Carey’s All I Want for Christmas Is You ranked on Spotify’s weekly world chart every season from 2013 to 2026. It was No. 1 in at least one December week in 2018, 2020, 2021, 2022, 2023 and 2024, and No. 2 in 2019 and 2025. Its biggest week was Christmas 2024, with 92.5 million plays. On the daily chart it has been No. 1 since 28 November 2026, as of 1 December.</description>
-    <enclosure url="https://casualdata.com/2026-12-03/card.png" type="image/png" length="0"/>
+    <content:encoded><![CDATA[<p><a href="https://casualdata.com/2026-12-03/"><img src="https://casualdata.com/2026-12-03/card.png" width="1200" height="630" alt="A grid with one row for each season from 2013 to 2026 and one column for each week from early November to New Year. Cells darken with the song’s plays on Spotify, year after year. Rings mark the weeks it was No. 1 in the world: in 2018 and 2020 to 2024. The 2026 row ends in a red cell: No. 1 every day since 28 November."></a></p><p>Where Mariah Carey’s All I Want for Christmas Is You ranked on Spotify’s weekly world chart every season from 2013 to 2026. It was No. 1 in at least one December week in 2018, 2020, 2021, 2022, 2023 and 2024, and No. 2 in 2019 and 2025. Its biggest week was Christmas 2024, with 92.5 million plays. On the daily chart it has been No. 1 since 28 November 2026, as of 1 December.</p><p><a href="https://casualdata.com/2026-12-03/">Open the interactive chart</a></p>]]></content:encoded>
+    <enclosure url="https://casualdata.com/2026-12-03/card.png" type="image/png" length="97388"/>
   </item>
   <item>
     <title>Copper lost 15% of its price in November 2026. It had not fallen so far in one month since September 2011</title>
@@ -150,7 +167,8 @@
     <guid isPermaLink="true">https://casualdata.com/2026-12-02/</guid>
     <pubDate>Wed, 02 Dec 2026 07:00:00 +0000</pubDate>
     <description>Every month’s change in the COMEX copper price from September 2000 to November 2026. Copper fell 15.4% in November 2026, from $6.46 to $5.46 a pound, its 4th-biggest monthly fall since 2000. Only October 2008 (−36.1%), September 2011 (−24.9%) and September 2008 (−15.8%) fell further.</description>
-    <enclosure url="https://casualdata.com/2026-12-02/card.png" type="image/png" length="0"/>
+    <content:encoded><![CDATA[<p><a href="https://casualdata.com/2026-12-02/"><img src="https://casualdata.com/2026-12-02/card.png" width="1200" height="630" alt="A beeswarm of 315 grey dots, one for each month's change in the price of copper since September 2000, falls to the left and gains to the right. Most dots crowd within 10% of no change. A red dot at −15.4% marks November 2026; only three dots lie further left: September 2008, September 2011 and October 2008."></a></p><p>Every month’s change in the COMEX copper price from September 2000 to November 2026. Copper fell 15.4% in November 2026, from $6.46 to $5.46 a pound, its 4th-biggest monthly fall since 2000. Only October 2008 (−36.1%), September 2011 (−24.9%) and September 2008 (−15.8%) fell further.</p><p><a href="https://casualdata.com/2026-12-02/">Open the interactive chart</a></p>]]></content:encoded>
+    <enclosure url="https://casualdata.com/2026-12-02/card.png" type="image/png" length="144266"/>
   </item>
   <item>
     <title>The Atlantic hurricane season ended on 30 November 2026 with one hurricane. The last season with so few was 1925</title>
@@ -158,7 +176,8 @@
     <guid isPermaLink="true">https://casualdata.com/2026-12-01/</guid>
     <pubDate>Tue, 01 Dec 2026 07:00:00 +0000</pubDate>
     <description>The 2026 Atlantic hurricane season ended on 30 November with ten named storms and one hurricane, Isaias, which reached 105 knots on 9 October. The last season with so few hurricanes was 1925, which also had one. In the same months the eastern and central Pacific had 13 hurricanes. Every storm of both seas is drawn as a spiral sized by its wind and played day by day; any season since 1851 can be played.</description>
-    <enclosure url="https://casualdata.com/2026-12-01/card.png" type="image/png" length="0"/>
+    <content:encoded><![CDATA[<p><a href="https://casualdata.com/2026-12-01/"><img src="https://casualdata.com/2026-12-01/card.png" width="1200" height="630" alt="Two dark seas side by side, each running from May to November 2026. The Pacific holds 13 large white spirals, its hurricanes, among smaller pale ones; the Atlantic holds small pale spirals and one red one, Isaias, its only hurricane. Below, a row of columns shows the Atlantic's hurricanes in each season since 1851, with 1925 and 2026 marked at one."></a></p><p>The 2026 Atlantic hurricane season ended on 30 November with ten named storms and one hurricane, Isaias, which reached 105 knots on 9 October. The last season with so few hurricanes was 1925, which also had one. In the same months the eastern and central Pacific had 13 hurricanes. Every storm of both seas is drawn as a spiral sized by its wind and played day by day; any season since 1851 can be played.</p><p><a href="https://casualdata.com/2026-12-01/">Open the interactive chart</a></p>]]></content:encoded>
+    <enclosure url="https://casualdata.com/2026-12-01/card.png" type="image/png" length="120400"/>
   </item>
   <item>
     <title>The earthquake off Manhattan Beach on 28 November 2026 was the strongest within 35 km of the spot since 1979</title>
@@ -166,7 +185,8 @@
     <guid isPermaLink="true">https://casualdata.com/2026-11-30/</guid>
     <pubDate>Mon, 30 Nov 2026 07:00:00 +0000</pubDate>
     <description>A magnitude 5.0 earthquake struck 5 km off Manhattan Beach, Los Angeles, on 28 November 2026. A map of all 2,518 earthquakes of magnitude 3 or more within 100 km since 1932: within 35 km only two were stronger, a 5.1 in 1941 (20 km away) and a 5.2 offshore from Malibu in 1979 (22 km). The next stronger one is Northridge, 1994, 40 km away.</description>
-    <enclosure url="https://casualdata.com/2026-11-30/card.png" type="image/png" length="0"/>
+    <content:encoded><![CDATA[<p><a href="https://casualdata.com/2026-11-30/"><img src="https://casualdata.com/2026-11-30/card.png" width="1200" height="630" alt="A relief map of the Los Angeles coast with 2,518 earthquakes since 1932 as grey dots, the 28 November 2026 quake off Manhattan Beach as a red dot, and a circle 35 km around it. Inside the circle only two quakes were stronger: 1941, magnitude 5.1, and 1979, magnitude 5.2."></a></p><p>A magnitude 5.0 earthquake struck 5 km off Manhattan Beach, Los Angeles, on 28 November 2026. A map of all 2,518 earthquakes of magnitude 3 or more within 100 km since 1932: within 35 km only two were stronger, a 5.1 in 1941 (20 km away) and a 5.2 offshore from Malibu in 1979 (22 km). The next stronger one is Northridge, 1994, 40 km away.</p><p><a href="https://casualdata.com/2026-11-30/">Open the interactive chart</a></p>]]></content:encoded>
+    <enclosure url="https://casualdata.com/2026-11-30/card.png" type="image/png" length="147629"/>
   </item>
   <item>
     <title>The US has had 6,039 measles cases in 2026, the most in any year since 1991. Measles is no longer eliminated in the US</title>
@@ -174,7 +194,8 @@
     <guid isPermaLink="true">https://casualdata.com/2026-11-29/</guid>
     <pubDate>Sun, 29 Nov 2026 07:00:00 +0000</pubDate>
     <description>Measles cases reported in the United States each year from 1974 to 2026. 6,039 cases were reported in 2026 as of 24 November, more than in any year since 1991 (9,643). Cases fell to 85 in 2000, when measles was declared eliminated in the US; CDC says sustained spread led to losing that status in 2026. 2,289 cases were reported in 2025.</description>
-    <enclosure url="https://casualdata.com/2026-11-29/card.png" type="image/png" length="0"/>
+    <content:encoded><![CDATA[<p><a href="https://casualdata.com/2026-11-29/"><img src="https://casualdata.com/2026-11-29/card.png" width="1200" height="630" alt="A line of measles cases in the United States each year since 1974. It peaks near 57,000 in 1977 and 27,808 in 1990, then stays under 1,000 a year from 1993 to 2018. At the right end it rises in red to 6,039 in 2026, with a dashed line at that height running back to 1991, the last year with more cases."></a></p><p>Measles cases reported in the United States each year from 1974 to 2026. 6,039 cases were reported in 2026 as of 24 November, more than in any year since 1991 (9,643). Cases fell to 85 in 2000, when measles was declared eliminated in the US; CDC says sustained spread led to losing that status in 2026. 2,289 cases were reported in 2025.</p><p><a href="https://casualdata.com/2026-11-29/">Open the interactive chart</a></p>]]></content:encoded>
+    <enclosure url="https://casualdata.com/2026-11-29/card.png" type="image/png" length="82539"/>
   </item>
   <item>
     <title>Only Valentino Rossi has won more races in motorcycling’s top class than Marc Márquez. Márquez said on 27 November 2026 that he is retiring</title>
@@ -182,7 +203,8 @@
     <guid isPermaLink="true">https://casualdata.com/2026-11-28/</guid>
     <pubDate>Sat, 28 Nov 2026 07:00:00 +0000</pubDate>
     <description>One bar for each of the 126 riders who have won a race in motorcycling’s top class, 500cc from 1949 and MotoGP from 2002, by number of wins up to 27 November 2026. Valentino Rossi has 89, Marc Márquez 80, Giacomo Agostini 68, Mick Doohan 54 and Jorge Lorenzo 47; 51 riders won one race. Márquez said on 27 November 2026 that he is retiring; the season’s last race is on 29 November. Sprint races are not counted.</description>
-    <enclosure url="https://casualdata.com/2026-11-28/card.png" type="image/png" length="0"/>
+    <content:encoded><![CDATA[<p><a href="https://casualdata.com/2026-11-28/"><img src="https://casualdata.com/2026-11-28/card.png" width="1200" height="630" alt="A ranked list of horizontal bars, one for each rider who has won a race in motorcycling’s top class. Valentino Rossi’s bar at the top is the longest, 89 wins. The second bar, Marc Márquez with 80, is red. Giacomo Agostini follows with 68, then Mick Doohan with 54 and Jorge Lorenzo with 47. Below the named riders, a long tail of thin grey bars, the last 51 of them riders who won one race."></a></p><p>One bar for each of the 126 riders who have won a race in motorcycling’s top class, 500cc from 1949 and MotoGP from 2002, by number of wins up to 27 November 2026. Valentino Rossi has 89, Marc Márquez 80, Giacomo Agostini 68, Mick Doohan 54 and Jorge Lorenzo 47; 51 riders won one race. Márquez said on 27 November 2026 that he is retiring; the season’s last race is on 29 November. Sprint races are not counted.</p><p><a href="https://casualdata.com/2026-11-28/">Open the interactive chart</a></p>]]></content:encoded>
+    <enclosure url="https://casualdata.com/2026-11-28/card.png" type="image/png" length="109763"/>
   </item>
   <item>
     <title>About 3 ships a day were tracked through the Strait of Hormuz in November 2026, down from 86 a day in 2025. The fall began on 1 March 2026</title>
@@ -190,7 +212,8 @@
     <guid isPermaLink="true">https://casualdata.com/2026-11-27/</guid>
     <pubDate>Fri, 27 Nov 2026 07:00:00 +0000</pubDate>
     <description>28 strips on a world map, one for each sea passage IMF PortWatch tracks, each the ships tracked a day week by week since January 2019 on its own scale. In red, the Strait of Hormuz: 85.5 ships a day in 2025, 3.8 in October 2026 and 2.9 in 1–22 November 2026, after falling from 57 on 28 February to 20 on 1 March and 4 on 2 March. From October 2025 to October 2026 it lost more ships a day than any other passage (89.4 to 3.8; next the Bosporus, down 49 a day).</description>
-    <enclosure url="https://casualdata.com/2026-11-27/card.png" type="image/png" length="0"/>
+    <content:encoded><![CDATA[<p><a href="https://casualdata.com/2026-11-27/"><img src="https://casualdata.com/2026-11-27/card.png" width="1200" height="630" alt="A world map with 28 small strip charts, one beside each sea passage, from Panama and Suez to Malacca and the Bering Strait. Each strip shows ships a day week by week since 2019. The grey strips keep roughly the same shape; the red strip for the Strait of Hormuz runs level near 86 ships a day and then falls to almost nothing in March 2026, with a small bump in June and July, ending at about 3 a day in November 2026."></a></p><p>28 strips on a world map, one for each sea passage IMF PortWatch tracks, each the ships tracked a day week by week since January 2019 on its own scale. In red, the Strait of Hormuz: 85.5 ships a day in 2025, 3.8 in October 2026 and 2.9 in 1–22 November 2026, after falling from 57 on 28 February to 20 on 1 March and 4 on 2 March. From October 2025 to October 2026 it lost more ships a day than any other passage (89.4 to 3.8; next the Bosporus, down 49 a day).</p><p><a href="https://casualdata.com/2026-11-27/">Open the interactive chart</a></p>]]></content:encoded>
+    <enclosure url="https://casualdata.com/2026-11-27/card.png" type="image/png" length="166206"/>
   </item>
   <item>
     <title>The water at San Francisco rose higher on 24 November 2026 than in any November since 1897. Only four months on record went higher</title>
@@ -198,7 +221,8 @@
     <guid isPermaLink="true">https://casualdata.com/2026-11-26/</guid>
     <pubDate>Thu, 26 Nov 2026 07:00:00 +0000</pubDate>
     <description>One dot for each month since August 1897: the highest water at San Francisco’s tide gauge that month, in feet above mean higher high water, in twelve columns from January to December. In red, 2.39 feet at 10:06 on 24 November 2026, above every November on record (the old record was 2.13 feet in November 1982). Only January 1983 (2.82), December 1983 (2.81), February 1998 (2.54) and January 2026 (2.54) went higher.</description>
-    <enclosure url="https://casualdata.com/2026-11-26/card.png" type="image/png" length="0"/>
+    <content:encoded><![CDATA[<p><a href="https://casualdata.com/2026-11-26/"><img src="https://casualdata.com/2026-11-26/card.png" width="1200" height="630" alt="Twelve columns of grey dots, one per month of the year, each dot the highest water at San Francisco in one month since 1897. Most dots sit between half a foot and a foot and a half above the usual high tide, higher in winter. A red dot in the November column at 2.39 feet stands above all other Novembers; a thin line at its height has only four dots above it: January 1983, December 1983, February 1998 and January 2026."></a></p><p>One dot for each month since August 1897: the highest water at San Francisco’s tide gauge that month, in feet above mean higher high water, in twelve columns from January to December. In red, 2.39 feet at 10:06 on 24 November 2026, above every November on record (the old record was 2.13 feet in November 1982). Only January 1983 (2.82), December 1983 (2.81), February 1998 (2.54) and January 2026 (2.54) went higher.</p><p><a href="https://casualdata.com/2026-11-26/">Open the interactive chart</a></p>]]></content:encoded>
+    <enclosure url="https://casualdata.com/2026-11-26/card.png" type="image/png" length="196434"/>
   </item>
   <item>
     <title>In 2025, partners and relatives killed about 47,000 women and girls, 129 a day</title>
@@ -206,7 +230,8 @@
     <guid isPermaLink="true">https://casualdata.com/2026-11-25/</guid>
     <pubDate>Wed, 25 Nov 2026 07:00:00 +0000</pubDate>
     <description>One dot for every 100 women and girls murdered in 2025, in a block for each region. In red, the 47,000 killed by a current or former partner or another family member, 129 a day: Africa 22,100 of about 29,500, Asia 15,100 of 28,000, the Americas 7,400 of 15,400, Europe 2,100 of 4,100, Oceania 300 of 500. In grey, those killed by someone else.</description>
-    <enclosure url="https://casualdata.com/2026-11-25/card.png" type="image/png" length="0"/>
+    <content:encoded><![CDATA[<p><a href="https://casualdata.com/2026-11-25/"><img src="https://casualdata.com/2026-11-25/card.png" width="1200" height="630" alt="Dots in five blocks, one for every 100 women and girls murdered in 2025 in Africa, Asia, the Americas, Europe and Oceania. In each block the red dots, 470 in all, are those killed by a partner or a relative; the grey ones, those killed by someone else. Africa's block is three quarters red, the Americas' and Europe's about half."></a></p><p>One dot for every 100 women and girls murdered in 2025, in a block for each region. In red, the 47,000 killed by a current or former partner or another family member, 129 a day: Africa 22,100 of about 29,500, Asia 15,100 of 28,000, the Americas 7,400 of 15,400, Europe 2,100 of 4,100, Oceania 300 of 500. In grey, those killed by someone else.</p><p><a href="https://casualdata.com/2026-11-25/">Open the interactive chart</a></p>]]></content:encoded>
+    <enclosure url="https://casualdata.com/2026-11-25/card.png" type="image/png" length="100259"/>
   </item>
   <item>
     <title>Gukesh and Sindarov, both 20, began their world chess title match on 24 November 2026. No earlier title match had two players so young</title>
@@ -214,7 +239,8 @@
     <guid isPermaLink="true">https://casualdata.com/2026-11-24/</guid>
     <pubDate>Tue, 24 Nov 2026 07:00:00 +0000</pubDate>
     <description>A lifeline diagram of every two-player world chess title match from 1886 to 2026: each match is a link between its two players’ ages when it began, and each repeat player’s matches are joined by a diagonal line. Gukesh and Sindarov are both 20; in every earlier match at least one player was 26 or older.</description>
-    <enclosure url="https://casualdata.com/2026-11-24/card.png" type="image/png" length="0"/>
+    <content:encoded><![CDATA[<p><a href="https://casualdata.com/2026-11-24/"><img src="https://casualdata.com/2026-11-24/card.png" width="1200" height="630" alt="A diagram with years from 1886 to 2026 across and age up. Grey links join the two players’ ages in each world chess title match, with a black dot for the winner and a ring for the loser; grey diagonals follow players such as Lasker, Botvinnik, Karpov, Kasparov, Anand and Carlsen through their matches. Every grey link reaches age 26 or higher. Two red dots at age 20 in 2026 are labelled Gukesh 20, Sindarov 20."></a></p><p>A lifeline diagram of every two-player world chess title match from 1886 to 2026: each match is a link between its two players’ ages when it began, and each repeat player’s matches are joined by a diagonal line. Gukesh and Sindarov are both 20; in every earlier match at least one player was 26 or older.</p><p><a href="https://casualdata.com/2026-11-24/">Open the interactive chart</a></p>]]></content:encoded>
+    <enclosure url="https://casualdata.com/2026-11-24/card.png" type="image/png" length="114199"/>
   </item>
   <item>
     <title>Turnout rose from the 2022 midterms to 2026, most in counties Harris won and least where Trump had done best</title>
@@ -222,7 +248,8 @@
     <guid isPermaLink="true">https://casualdata.com/2026-11-23/</guid>
     <pubDate>Mon, 23 Nov 2026 07:00:00 +0000</pubDate>
     <description>Each of 2,361 counties in 36 states is a circle: how it voted for president in 2024, and the change in the votes it cast between the 2022 and 2026 midterms. Counties Harris won cast 13% more votes than in 2022; counties Trump won by 60 points or more cast 2% more.</description>
-    <enclosure url="https://casualdata.com/2026-11-23/card.png" type="image/png" length="0"/>
+    <content:encoded><![CDATA[<p><a href="https://casualdata.com/2026-11-23/"><img src="https://casualdata.com/2026-11-23/card.png" width="1200" height="630" alt="A scatter of 2,361 circles, one per county, sized by its 2022 midterm vote. Across: the county’s 2024 result. Up: the change in votes cast between the 2022 and 2026 midterms. An orange stepped line runs from plus 12%, plus 14% and plus 11% in the three bands of counties Harris won down to plus 2% in counties Trump won by 60 points or more."></a></p><p>Each of 2,361 counties in 36 states is a circle: how it voted for president in 2024, and the change in the votes it cast between the 2022 and 2026 midterms. Counties Harris won cast 13% more votes than in 2022; counties Trump won by 60 points or more cast 2% more.</p><p><a href="https://casualdata.com/2026-11-23/">Open the interactive chart</a></p>]]></content:encoded>
+    <enclosure url="https://casualdata.com/2026-11-23/card.png" type="image/png" length="269068"/>
   </item>
   <item>
     <title>Grand Theft Auto VI took in $3.79 billion by the end of its first day. No film has made that much in cinemas</title>
@@ -230,7 +257,8 @@
     <guid isPermaLink="true">https://casualdata.com/2026-11-22/</guid>
     <pubDate>Sun, 22 Nov 2026 07:00:00 +0000</pubDate>
     <description>One axis of money from $0 to $4 billion. 200 dots, one for each of the 200 biggest films by worldwide cinema gross, stop at Avengers: Endgame, $2.94 billion. One red mark stands past them: Grand Theft Auto VI, $3.79 billion in sales by the end of its first day, 19 November 2026, by Take-Two’s own estimate.</description>
-    <enclosure url="https://casualdata.com/2026-11-22/card.png" type="image/png" length="0"/>
+    <content:encoded><![CDATA[<p><a href="https://casualdata.com/2026-11-22/"><img src="https://casualdata.com/2026-11-22/card.png" width="1200" height="630" alt="An axis from $0 to $4 billion. 200 grey dots, one per film, are stacked along it by worldwide cinema gross, the tallest stacks between $650 and $800 million; the last, Avengers: Endgame, is at $2.94 billion. A red mark stands alone past it at $3.79 billion: Grand Theft Auto VI, by the end of day one, $847 million more."></a></p><p>One axis of money from $0 to $4 billion. 200 dots, one for each of the 200 biggest films by worldwide cinema gross, stop at Avengers: Endgame, $2.94 billion. One red mark stands past them: Grand Theft Auto VI, $3.79 billion in sales by the end of its first day, 19 November 2026, by Take-Two’s own estimate.</p><p><a href="https://casualdata.com/2026-11-22/">Open the interactive chart</a></p>]]></content:encoded>
+    <enclosure url="https://casualdata.com/2026-11-22/card.png" type="image/png" length="128167"/>
   </item>
   <item>
     <title>Voyager 1 is now so far from Earth that a radio signal takes 24 hours to reach it. It passed that mark on 18 November 2026, 49 years after its launch</title>
@@ -238,7 +266,8 @@
     <guid isPermaLink="true">https://casualdata.com/2026-11-21/</guid>
     <pubDate>Sat, 21 Nov 2026 07:00:00 +0000</pubDate>
     <description>Five lines, one for each spacecraft leaving the solar system, show how many hours a radio signal from Earth takes to reach it, every month since launch. On 21 November 2026 the answer is 24 hours for Voyager 1, 20.1 for Voyager 2, 19.6 for Pioneer 10, 16.5 for Pioneer 11 and 9.3 for New Horizons.</description>
-    <enclosure url="https://casualdata.com/2026-11-21/card.png" type="image/png" length="0"/>
+    <content:encoded><![CDATA[<p><a href="https://casualdata.com/2026-11-21/"><img src="https://casualdata.com/2026-11-21/card.png" width="1200" height="630" alt="A line chart from 1972 to 2026. A red line, Voyager 1, climbs to a red dot on a hairline marked 24 hours: one light-day, labelled 24 hours, 18 November 2026. Four grey lines end below it: Voyager 2 at 20.1 hours, Pioneer 10 at 19.6, Pioneer 11 at 16.5 and New Horizons at 9.3."></a></p><p>Five lines, one for each spacecraft leaving the solar system, show how many hours a radio signal from Earth takes to reach it, every month since launch. On 21 November 2026 the answer is 24 hours for Voyager 1, 20.1 for Voyager 2, 19.6 for Pioneer 10, 16.5 for Pioneer 11 and 9.3 for New Horizons.</p><p><a href="https://casualdata.com/2026-11-21/">Open the interactive chart</a></p>]]></content:encoded>
+    <enclosure url="https://casualdata.com/2026-11-21/card.png" type="image/png" length="142766"/>
   </item>
   <item>
     <title>Russia, the United States and China hold 91 of every 100 nuclear warheads in the world. Their three leaders met together for the first time on 19 November 2026</title>
@@ -246,7 +275,8 @@
     <guid isPermaLink="true">https://casualdata.com/2026-11-20/</guid>
     <pubDate>Fri, 20 Nov 2026 07:00:00 +0000</pubDate>
     <description>A square of 12,187 dots, one for each nuclear warhead in the world at the start of 2026, cut into nine blocks by country. Russia holds an estimated 5,420, the United States 5,042 and China 620: together 11,082, or 91 of every 100. Six other countries hold the rest.</description>
-    <enclosure url="https://casualdata.com/2026-11-20/card.png" type="image/png" length="0"/>
+    <content:encoded><![CDATA[<p><a href="https://casualdata.com/2026-11-20/"><img src="https://casualdata.com/2026-11-20/card.png" width="1200" height="630" alt="A square of 12,187 dots cut into blocks by country. Two red bands fill nearly all of it: Russia, 5,420, and the United States, 5,042. A thin red band under them is China, 620. A bracket beside the three reads 91 of every 100. Six small black blocks at the bottom are France, the United Kingdom, India, Pakistan, Israel and North Korea."></a></p><p>A square of 12,187 dots, one for each nuclear warhead in the world at the start of 2026, cut into nine blocks by country. Russia holds an estimated 5,420, the United States 5,042 and China 620: together 11,082, or 91 of every 100. Six other countries hold the rest.</p><p><a href="https://casualdata.com/2026-11-20/">Open the interactive chart</a></p>]]></content:encoded>
+    <enclosure url="https://casualdata.com/2026-11-20/card.png" type="image/png" length="92162"/>
   </item>
   <item>
     <title>In Niger, 66 of every 100 people have no toilet to use. No country has a higher share</title>
@@ -254,7 +284,8 @@
     <guid isPermaLink="true">https://casualdata.com/2026-11-19/</guid>
     <pubDate>Thu, 19 Nov 2026 07:00:00 +0000</pubDate>
     <description>A dumbbell chart of the share of people with no toilet to use (open defecation) in 2000 and in 2024, in the 27 countries where it is still 10 in every 100 or more, and in India. Niger is highest of 195 countries: 66 in every 100 people in 2024, down from 81 in 2000. India went from 73 to 7.</description>
-    <enclosure url="https://casualdata.com/2026-11-19/card.png" type="image/png" length="0"/>
+    <content:encoded><![CDATA[<p><a href="https://casualdata.com/2026-11-19/"><img src="https://casualdata.com/2026-11-19/card.png" width="1200" height="630" alt="A chart with one row per country: a hollow dot for 2000 joined to a solid dot for 2024, on a scale from 0 to 100 people in every 100. Niger, in red, is at the top: 81 in 2000, 66 in 2024. Below it come South Sudan at 63 and Chad at 62. India, in grey, went from 73 to 7."></a></p><p>A dumbbell chart of the share of people with no toilet to use (open defecation) in 2000 and in 2024, in the 27 countries where it is still 10 in every 100 or more, and in India. Niger is highest of 195 countries: 66 in every 100 people in 2024, down from 81 in 2000. India went from 73 to 7.</p><p><a href="https://casualdata.com/2026-11-19/">Open the interactive chart</a></p>]]></content:encoded>
+    <enclosure url="https://casualdata.com/2026-11-19/card.png" type="image/png" length="96503"/>
   </item>
   <item>
     <title>The US dollar has fallen 7.5% against the Korean won since 2 January 2026. It has risen against 24 of 29 currencies</title>
@@ -262,7 +293,8 @@
     <guid isPermaLink="true">https://casualdata.com/2026-11-18/</guid>
     <pubDate>Wed, 18 Nov 2026 07:00:00 +0000</pubDate>
     <description>Twenty-nine small line charts, one per currency, show how much of each currency a US dollar buys on every day from 2 January to 17 November 2026, as the change since 2 January. On 17 November a dollar bought more than on 2 January in 24 of the 29 currencies, most of all the Turkish lira, up 17.2%, and less in 5, least of all the Korean won, down 7.5%.</description>
-    <enclosure url="https://casualdata.com/2026-11-18/card.png" type="image/png" length="0"/>
+    <content:encoded><![CDATA[<p><a href="https://casualdata.com/2026-11-18/"><img src="https://casualdata.com/2026-11-18/card.png" width="1200" height="630" alt="A grid of 29 small line charts on one shared scale, one per currency, ordered from the Turkish lira, where a dollar buys 17.2% more than on 2 January 2026, to the Korean won, in red, where it buys 7.5% less. Twenty-four lines end above their starting level and five below."></a></p><p>Twenty-nine small line charts, one per currency, show how much of each currency a US dollar buys on every day from 2 January to 17 November 2026, as the change since 2 January. On 17 November a dollar bought more than on 2 January in 24 of the 29 currencies, most of all the Turkish lira, up 17.2%, and less in 5, least of all the Korean won, down 7.5%.</p><p><a href="https://casualdata.com/2026-11-18/">Open the interactive chart</a></p>]]></content:encoded>
+    <enclosure url="https://casualdata.com/2026-11-18/card.png" type="image/png" length="151551"/>
   </item>
   <item>
     <title>France ordered 137,550 people to leave in 2025, more than twice as many as any other EU country. 18,930 people left France after an order</title>
@@ -270,7 +302,8 @@
     <guid isPermaLink="true">https://casualdata.com/2026-11-17/</guid>
     <pubDate>Tue, 17 Nov 2026 07:00:00 +0000</pubDate>
     <description>A map of Europe with one circle per country, sized by how many people it ordered to leave in 2025, with a dark core for how many left after an order to leave. The EU 27 ordered 486,705 people to leave and 156,000 left. France gave the most orders, 137,550, more than twice Germany’s 55,240, and 18,930 people left France after an order.</description>
-    <enclosure url="https://casualdata.com/2026-11-17/card.png" type="image/png" length="0"/>
+    <content:encoded><![CDATA[<p><a href="https://casualdata.com/2026-11-17/"><img src="https://casualdata.com/2026-11-17/card.png" width="1200" height="630" alt="A map of Europe with 31 grey circles, one per country, sized by orders to leave in 2025, each with a darker core for people who left after an order. France’s circle, in red, is by far the largest, 137,550, with a small core, 18,930; Germany and Spain follow at about 55,000 each, Germany with a large core and Spain a small one."></a></p><p>A map of Europe with one circle per country, sized by how many people it ordered to leave in 2025, with a dark core for how many left after an order to leave. The EU 27 ordered 486,705 people to leave and 156,000 left. France gave the most orders, 137,550, more than twice Germany’s 55,240, and 18,930 people left France after an order.</p><p><a href="https://casualdata.com/2026-11-17/">Open the interactive chart</a></p>]]></content:encoded>
+    <enclosure url="https://casualdata.com/2026-11-17/card.png" type="image/png" length="172623"/>
   </item>
   <item>
     <title>Türkiye made less than a third of its electricity from fossil fuels in April, May and June 2026. No other month since 2018 did</title>
@@ -278,7 +311,8 @@
     <guid isPermaLink="true">https://casualdata.com/2026-11-16/</guid>
     <pubDate>Mon, 16 Nov 2026 07:00:00 +0000</pubDate>
     <description>Türkiye’s electricity, each month from January 2018 to September 2026, as a grid of 105 squares shaded by the share made from coal, gas and oil. Only April, May and June 2026 were under a third (29.3%, 27.3% and 31.6%); the next lowest month was April 2020 at 34.3%. With each month’s mix of fossil, hydro, wind and solar and other renewables.</description>
-    <enclosure url="https://casualdata.com/2026-11-16/card.png" type="image/png" length="0"/>
+    <content:encoded><![CDATA[<p><a href="https://casualdata.com/2026-11-16/"><img src="https://casualdata.com/2026-11-16/card.png" width="1200" height="630" alt="A grid of 105 squares, one per month from January 2018 to September 2026, months across and years down, shaded darker for a larger share of electricity from fossil fuels. Most are dark grey, between 34% and 77%; three pale squares in the bottom row, April, May and June 2026, are outlined in red at 29%, 27% and 32%."></a></p><p>Türkiye’s electricity, each month from January 2018 to September 2026, as a grid of 105 squares shaded by the share made from coal, gas and oil. Only April, May and June 2026 were under a third (29.3%, 27.3% and 31.6%); the next lowest month was April 2020 at 34.3%. With each month’s mix of fossil, hydro, wind and solar and other renewables.</p><p><a href="https://casualdata.com/2026-11-16/">Open the interactive chart</a></p>]]></content:encoded>
+    <enclosure url="https://casualdata.com/2026-11-16/card.png" type="image/png" length="124013"/>
   </item>
   <item>
     <title>Wales lost to New Zealand 34 times in a row. On 14 November they won, 35–28</title>
@@ -286,7 +320,8 @@
     <guid isPermaLink="true">https://casualdata.com/2026-11-15/</guid>
     <pubDate>Sun, 15 Nov 2026 07:00:00 +0000</pubDate>
     <description>All 39 rugby union matches between Wales and New Zealand, 1905 to 2026, as bars either side of zero: four Welsh wins and 35 defeats, 34 of them in a row from 1963 to 2025, before Wales won 35–28 in Cardiff on 14 November 2026. With each match’s date, ground and score.</description>
-    <enclosure url="https://casualdata.com/2026-11-15/card.png" type="image/png" length="0"/>
+    <content:encoded><![CDATA[<p><a href="https://casualdata.com/2026-11-15/"><img src="https://casualdata.com/2026-11-15/card.png" width="1200" height="630" alt="A row of 39 bars, one per Wales v New Zealand rugby union match since 1905. Three short bars rise at the left for the Welsh wins of 1905, 1935 and 1953; 34 grey bars then hang below the line for the defeats of 1963 to 2025, the deepest 3–55; a short red bar rises at the right end for Wales’s 35–28 win on 14 November 2026"></a></p><p>All 39 rugby union matches between Wales and New Zealand, 1905 to 2026, as bars either side of zero: four Welsh wins and 35 defeats, 34 of them in a row from 1963 to 2025, before Wales won 35–28 in Cardiff on 14 November 2026. With each match’s date, ground and score.</p><p><a href="https://casualdata.com/2026-11-15/">Open the interactive chart</a></p>]]></content:encoded>
+    <enclosure url="https://casualdata.com/2026-11-15/card.png" type="image/png" length="79013"/>
   </item>
   <item>
     <title>Same city, same ground stop: Dallas-Fort Worth lost 34% of its departures, Love Field 9%</title>
@@ -294,7 +329,8 @@
     <guid isPermaLink="true">https://casualdata.com/2026-11-14/</guid>
     <pubDate>Sat, 14 Nov 2026 07:00:00 +0000</pubDate>
     <description>On 13 November 2026 the FAA halted departures across the US for hours. The share of the day’s departures cancelled at each of 84 US airports, from 6% to LaGuardia’s 41%: Dallas-Fort Worth 34%, Dallas Love Field 9%. With the counts of cancelled and delayed flights.</description>
-    <enclosure url="https://casualdata.com/2026-11-14/card.png" type="image/png" length="0"/>
+    <content:encoded><![CDATA[<p><a href="https://casualdata.com/2026-11-14/"><img src="https://casualdata.com/2026-11-14/card.png" width="1200" height="630" alt="A column chart of 84 US airports ranked by the share of their departures cancelled on 13 November 2026, rising from 6% at the left to 41% at the right. Dallas Love Field, in red near the left, is at 9%; Dallas-Fort Worth, in black, is at 34%; LaGuardia is the highest at 41%"></a></p><p>On 13 November 2026 the FAA halted departures across the US for hours. The share of the day’s departures cancelled at each of 84 US airports, from 6% to LaGuardia’s 41%: Dallas-Fort Worth 34%, Dallas Love Field 9%. With the counts of cancelled and delayed flights.</p><p><a href="https://casualdata.com/2026-11-14/">Open the interactive chart</a></p>]]></content:encoded>
+    <enclosure url="https://casualdata.com/2026-11-14/card.png" type="image/png" length="82925"/>
   </item>
   <item>
     <title>A 1960 equation put the world’s population at infinity on 13 November 2026. Until the mid-1990s the world was ahead of it</title>
@@ -302,7 +338,8 @@
     <guid isPermaLink="true">https://casualdata.com/2026-11-13/</guid>
     <pubDate>Fri, 13 Nov 2026 07:00:00 +0000</pubDate>
     <description>The 1960 “Doomsday” equation of von Foerster, Mora and Amiot against the world’s population, year by year from 1700 to 2026: the population ran above the equation until the mid-1990s and has been below it since.</description>
-    <enclosure url="https://casualdata.com/2026-11-13/card.png" type="image/png" length="0"/>
+    <content:encoded><![CDATA[<p><a href="https://casualdata.com/2026-11-13/"><img src="https://casualdata.com/2026-11-13/card.png" width="1200" height="630" alt="A chart on two log scales: the world’s population against the years left until 13 November 2026. A straight line, the 1960 equation, climbs out of the top of the chart; a band of dots, one per year since 1700, runs just above it, crosses under it in 1994 and flattens, ending in a red dot at 8.3 billion in 2026"></a></p><p>The 1960 “Doomsday” equation of von Foerster, Mora and Amiot against the world’s population, year by year from 1700 to 2026: the population ran above the equation until the mid-1990s and has been below it since.</p><p><a href="https://casualdata.com/2026-11-13/">Open the interactive chart</a></p>]]></content:encoded>
+    <enclosure url="https://casualdata.com/2026-11-13/card.png" type="image/png" length="100833"/>
   </item>
   <item>
     <title>India more than halved its child pneumonia deaths. Nigeria’s have barely moved</title>
@@ -310,7 +347,8 @@
     <guid isPermaLink="true">https://casualdata.com/2026-11-12/</guid>
     <pubDate>Thu, 12 Nov 2026 07:00:00 +0000</pubDate>
     <description>Estimated deaths of children under five from pneumonia in 2015 and 2024, for the six countries that lose the most: India’s fell from about 179,000 to about 70,000, while Nigeria’s stayed near 150,000. UNICEF estimates.</description>
-    <enclosure url="https://casualdata.com/2026-11-12/card.png" type="image/png" length="0"/>
+    <content:encoded><![CDATA[<p><a href="https://casualdata.com/2026-11-12/"><img src="https://casualdata.com/2026-11-12/card.png" width="1200" height="630" alt="A slope chart of six countries’ estimated child pneumonia deaths in 2015 and 2024: India’s black line falls steeply from 179,275 to 70,242, Nigeria’s red line stays almost flat from 152,763 to 147,153, and four grey lines for DR Congo, Pakistan, Ethiopia and Bangladesh run low down"></a></p><p>Estimated deaths of children under five from pneumonia in 2015 and 2024, for the six countries that lose the most: India’s fell from about 179,000 to about 70,000, while Nigeria’s stayed near 150,000. UNICEF estimates.</p><p><a href="https://casualdata.com/2026-11-12/">Open the interactive chart</a></p>]]></content:encoded>
+    <enclosure url="https://casualdata.com/2026-11-12/card.png" type="image/png" length="105801"/>
   </item>
   <item>
     <title>No El Niño week on record was as far above normal as the last seven</title>
@@ -318,7 +356,8 @@
     <guid isPermaLink="true">https://casualdata.com/2026-11-11/</guid>
     <pubDate>Wed, 11 Nov 2026 07:00:00 +0000</pubDate>
     <description>Weekly sea-surface temperature in the central Pacific (Niño 3.4), in degrees above the 1991–2020 normal: for seven weeks running, to the week of 4 November 2026, it has been above +3.0 °C, the highest week before this year in NOAA's record, which starts in 1981.</description>
-    <enclosure url="https://casualdata.com/2026-11-11/card.png" type="image/png" length="0"/>
+    <content:encoded><![CDATA[<p><a href="https://casualdata.com/2026-11-11/"><img src="https://casualdata.com/2026-11-11/card.png" width="1200" height="630" alt="Five lines, one per year, of weekly sea-surface temperature in the central Pacific in degrees above normal; the red line, 2026, climbs past a dashed line at +3.0 °C, the old record from November 2015, and ends at +3.3 °C"></a></p><p>Weekly sea-surface temperature in the central Pacific (Niño 3.4), in degrees above the 1991–2020 normal: for seven weeks running, to the week of 4 November 2026, it has been above +3.0 °C, the highest week before this year in NOAA's record, which starts in 1981.</p><p><a href="https://casualdata.com/2026-11-11/">Open the interactive chart</a></p>]]></content:encoded>
+    <enclosure url="https://casualdata.com/2026-11-11/card.png" type="image/png" length="116299"/>
   </item>
   <item>
     <title>CO₂ has been higher at every climate summit than at the one before</title>
@@ -326,7 +365,8 @@
     <guid isPermaLink="true">https://casualdata.com/2026-11-10/</guid>
     <pubDate>Tue, 10 Nov 2026 07:00:00 +0000</pubDate>
     <description>Carbon dioxide in the air in the month each of the 31 UN climate summits opened, from Berlin in 1995 (360 ppm) to Antalya in 2026 (430 ppm), measured at Mauna Loa with the seasonal cycle removed: it was higher at every summit than at the one before.</description>
-    <enclosure url="https://casualdata.com/2026-11-10/card.png" type="image/png" length="0"/>
+    <content:encoded><![CDATA[<p><a href="https://casualdata.com/2026-11-10/"><img src="https://casualdata.com/2026-11-10/card.png" width="1200" height="630" alt="31 columns, one per UN climate summit from Berlin 1995 to Antalya 2026, each taller than the one before; the last, Antalya at 430 ppm of carbon dioxide, is red"></a></p><p>Carbon dioxide in the air in the month each of the 31 UN climate summits opened, from Berlin in 1995 (360 ppm) to Antalya in 2026 (430 ppm), measured at Mauna Loa with the seasonal cycle removed: it was higher at every summit than at the one before.</p><p><a href="https://casualdata.com/2026-11-10/">Open the interactive chart</a></p>]]></content:encoded>
+    <enclosure url="https://casualdata.com/2026-11-10/card.png" type="image/png" length="63290"/>
   </item>
   <item>
     <title>Every forecast miss went the same way</title>
@@ -334,7 +374,8 @@
     <guid isPermaLink="true">https://casualdata.com/2026-11-09/</guid>
     <pubDate>Mon, 09 Nov 2026 07:00:00 +0000</pubDate>
     <description>All 435 House seats of the 2026 midterms, placed by how forecasters rated them before the election and shaded by who won: Democrats took 21 seats rated Republican and every toss-up, and Republicans took none rated Democratic.</description>
-    <enclosure url="https://casualdata.com/2026-11-09/card.png" type="image/png" length="0"/>
+    <content:encoded><![CDATA[<p><a href="https://casualdata.com/2026-11-09/"><img src="https://casualdata.com/2026-11-09/card.png" width="1200" height="630" alt="435 squares, one per House seat, in seven groups from solid Democratic to solid Republican; 21 green squares mark seats rated Republican that went to Democrats"></a></p><p>All 435 House seats of the 2026 midterms, placed by how forecasters rated them before the election and shaded by who won: Democrats took 21 seats rated Republican and every toss-up, and Republicans took none rated Democratic.</p><p><a href="https://casualdata.com/2026-11-09/">Open the interactive chart</a></p>]]></content:encoded>
+    <enclosure url="https://casualdata.com/2026-11-09/card.png" type="image/png" length="65733"/>
   </item>
   <item>
     <title>99 votes may decide a seat in Congress</title>
@@ -342,7 +383,8 @@
     <guid isPermaLink="true">https://casualdata.com/2026-11-08/</guid>
     <pubDate>Sun, 08 Nov 2026 07:00:00 +0000</pubDate>
     <description>The five closest races of the 2026 midterms, drawn as crowds side by side: one figure for every vote of the lead.</description>
-    <enclosure url="https://casualdata.com/2026-11-08/card.png" type="image/png" length="0"/>
+    <content:encoded><![CDATA[<p><a href="https://casualdata.com/2026-11-08/"><img src="https://casualdata.com/2026-11-08/card.png" width="1200" height="630" alt="Five crowds of figures, one figure per vote of the lead: 99 in NC-5, 233 in NC-3, 280 in TN-4, 322 in MN-1 and 637 in the Alaska Senate race"></a></p><p>The five closest races of the 2026 midterms, drawn as crowds side by side: one figure for every vote of the lead.</p><p><a href="https://casualdata.com/2026-11-08/">Open the interactive chart</a></p>]]></content:encoded>
+    <enclosure url="https://casualdata.com/2026-11-08/card.png" type="image/png" length="263467"/>
   </item>
   <item>
     <title>Voters split by issue, not by party</title>
@@ -350,7 +392,8 @@
     <guid isPermaLink="true">https://casualdata.com/2026-11-07/</guid>
     <pubDate>Sat, 07 Nov 2026 07:00:00 +0000</pubDate>
     <description>Every 2026 ballot measure on a party issue, grouped by issue, against how the same state voted for president. Abortion rights ran ahead of Democrats everywhere; transgender limits ran ahead of Republicans everywhere.</description>
-    <enclosure url="https://casualdata.com/2026-11-07/card.png" type="image/png" length="0"/>
+    <content:encoded><![CDATA[<p><a href="https://casualdata.com/2026-11-07/"><img src="https://casualdata.com/2026-11-07/card.png" width="1200" height="630" alt="Voters split by issue, not by party"></a></p><p>Every 2026 ballot measure on a party issue, grouped by issue, against how the same state voted for president. Abortion rights ran ahead of Democrats everywhere; transgender limits ran ahead of Republicans everywhere.</p><p><a href="https://casualdata.com/2026-11-07/">Open the interactive chart</a></p>]]></content:encoded>
+    <enclosure url="https://casualdata.com/2026-11-07/card.png" type="image/png" length="76155"/>
   </item>
   <item>
     <title>If the country were 100 people, 51 of them stayed home</title>
@@ -358,7 +401,8 @@
     <guid isPermaLink="true">https://casualdata.com/2026-11-06/</guid>
     <pubDate>Fri, 06 Nov 2026 07:00:00 +0000</pubDate>
     <description>The 2026 midterm electorate as a town of 100 people: who voted, for which party, and who stayed home.</description>
-    <enclosure url="https://casualdata.com/2026-11-06/card.png" type="image/png" length="0"/>
+    <content:encoded><![CDATA[<p><a href="https://casualdata.com/2026-11-06/"><img src="https://casualdata.com/2026-11-06/card.png" width="1200" height="630" alt="If the country were 100 people, 51 of them stayed home"></a></p><p>The 2026 midterm electorate as a town of 100 people: who voted, for which party, and who stayed home.</p><p><a href="https://casualdata.com/2026-11-06/">Open the interactive chart</a></p>]]></content:encoded>
+    <enclosure url="https://casualdata.com/2026-11-06/card.png" type="image/png" length="152235"/>
   </item>
   <item>
     <title>Nearly every Senate race moved toward the Democrats</title>
@@ -366,7 +410,8 @@
     <guid isPermaLink="true">https://casualdata.com/2026-11-05/</guid>
     <pubDate>Thu, 05 Nov 2026 07:00:00 +0000</pubDate>
     <description>Each 2026 Senate race against the same state's 2024 vote for president. 30 of 31 moved toward the Democrats. The exception was Maine.</description>
-    <enclosure url="https://casualdata.com/2026-11-05/card.png" type="image/png" length="0"/>
+    <content:encoded><![CDATA[<p><a href="https://casualdata.com/2026-11-05/"><img src="https://casualdata.com/2026-11-05/card.png" width="1200" height="630" alt="Nearly every Senate race moved toward the Democrats"></a></p><p>Each 2026 Senate race against the same state's 2024 vote for president. 30 of 31 moved toward the Democrats. The exception was Maine.</p><p><a href="https://casualdata.com/2026-11-05/">Open the interactive chart</a></p>]]></content:encoded>
+    <enclosure url="https://casualdata.com/2026-11-05/card.png" type="image/png" length="63665"/>
   </item>
   <item>
     <title>Where the light goes in November</title>
@@ -374,7 +419,8 @@
     <guid isPermaLink="true">https://casualdata.com/2026-11-04/</guid>
     <pubDate>Wed, 04 Nov 2026 07:00:00 +0000</pubDate>
     <description>Hours of daylight for every latitude, every day of the year. Point anywhere to read it.</description>
-    <enclosure url="https://casualdata.com/2026-11-04/card.png" type="image/png" length="0"/>
+    <content:encoded><![CDATA[<p><a href="https://casualdata.com/2026-11-04/"><img src="https://casualdata.com/2026-11-04/card.png" width="1200" height="630" alt="Where the light goes in November"></a></p><p>Hours of daylight for every latitude, every day of the year. Point anywhere to read it.</p><p><a href="https://casualdata.com/2026-11-04/">Open the interactive chart</a></p>]]></content:encoded>
+    <enclosure url="https://casualdata.com/2026-11-04/card.png" type="image/png" length="153182"/>
   </item>
   <item>
     <title>In the time it took to win this year’s Route du Rhum, the first winner had sailed 28% of the way</title>
@@ -382,7 +428,8 @@
     <guid isPermaLink="true">https://casualdata.com/2026-11-03/</guid>
     <pubDate>Tue, 03 Nov 2026 07:00:00 +0000</pubDate>
     <description>Tom Laperche won the 2026 Route du Rhum in 6 days 13 hours 27 minutes. A map of where each of the 13 winners since 1978 would be after that long, at their own average speed: the first, Mike Birch, 998 nautical miles out with 2,544 to go.</description>
-    <enclosure url="https://casualdata.com/2026-11-03/card.png" type="image/png" length="0"/>
+    <content:encoded><![CDATA[<p><a href="https://casualdata.com/2026-11-03/"><img src="https://casualdata.com/2026-11-03/card.png" width="1200" height="630" alt="A map of the North Atlantic with the Route du Rhum course from Saint-Malo to Pointe-à-Pitre and 13 dots on it, one per winner since 1978, placed where each would be when the 2026 winner finished: 1978 is 28% of the way, six of the thirteen are less than halfway, 2022 is 96% of the way and 2026, in red, is at the finish"></a></p><p>Tom Laperche won the 2026 Route du Rhum in 6 days 13 hours 27 minutes. A map of where each of the 13 winners since 1978 would be after that long, at their own average speed: the first, Mike Birch, 998 nautical miles out with 2,544 to go.</p><p><a href="https://casualdata.com/2026-11-03/">Open the interactive chart</a></p>]]></content:encoded>
+    <enclosure url="https://casualdata.com/2026-11-03/card.png" type="image/png" length="134845"/>
   </item>
 </channel>
 </rss>

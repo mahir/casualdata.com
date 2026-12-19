@@ -124,6 +124,12 @@ components:
     typography: "{typography.label}"
     rounded: "{rounded.pill}"
     padding: "10px 16px"
+  touch-cue:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.paper}"
+    typography: "{typography.label}"
+    rounded: "{rounded.pill}"
+    padding: "10px 16px"
 ---
 
 # Design System: casualdata daily
@@ -247,20 +253,23 @@ A day may draw its reading its own way; since 25 Nov 2026 a reading is one numbe
 
 ### Navigation
 - **Top bar:** one height on every page, 64px (57px on phones) including its rule, with everything centred in it so no control can stretch it; the logo (26px tall), the date in the mono label (ink weight for the date, Graphite for the subject), and the actions on the right, over a 1px ink rule. On home the right side is a plain mono text link to the archive, never a button, so nothing outranks the days.
-- **Day stepper (desktop):** typographic ‹ and › in Host Grotesk 22px either side of the date, each in a 34px circular target that takes a Hairline disc on hover; a missing neighbour shows as a Stone arrow that is not a link; on the newest published day the missing › is announced as "The next day comes tomorrow".
+- **Day stepper (desktop):** typographic ‹ and › in Host Grotesk 22px either side of the date, each in a 34px circular target that takes a Hairline disc on hover; a missing neighbour shows as a Stone arrow that is not a link; on the newest published day the missing › is announced as "The next day comes tomorrow". `[` and `]` step the same way from anywhere on the page, since the arrow keys belong to the chart; each arrow's tooltip names its key.
 - **Phone bottom bar (≤720px):** previous day · All days · Share · next day, cells at least 52px tall, mono 13px uppercase, a Hairline divider before All days, sticky to the bottom over the paper with the safe-area inset. Share moves here from the top bar as the one solid pill (44px). On the newest day the next cell reads "Tomorrow" in Graphite.
 
 ### The reader's selection
 A day need not have a reading to pin (the user's decision, 12 Dec 2026). A day that has one handles it the same way as every other, through `CD.selection` and `CD.bindSelection` in `kit/cd.js`: pointing previews a reading, a click, tap or key pins it, and only the pinned reading goes into the link (`CD.state`, which keeps `?theme` and `?drafts`); leaving the chart returns to the pinned reading. Keys are the same on every day: arrows step, Escape and Home return to the overview. The chosen mark gets an ink ring. The reading chip (`CD.label`) takes an `avoid` list (headings, other marks) and sits in the first clear place right of, left of, above or below the point. **Touch never traps the reader** (the user's report on 2026-11-21: a chart taller than the phone screen could not be scrolled past, because every drag on it read the chart). With a finger, a tap pins what is under it and a drag reads along the chart; where the page is taller than the screen, an up-or-down drag on the chart scrolls the page instead and pins nothing (`touch-action: pan-y`, set by `CD.bindSelection`), and sideways drags still read the chart. On a page that fits the screen every drag reads the chart, as before.
 
 ### Share panel
-A full-height dialog sliding from the right edge (up to 420px) over a 35% black backdrop, so the view being shared stays visible; paper ground with an ink left rule, the logo and a Close button at top, a mono heading in Graphite, a line naming the reading the link and image carry, then a ruled list: each row a short mono key (link, send, 4:5, 16:9) and a 600 17px action, red underline on hover. It opens with focus on Copy link. Exported images are the drawing plus one foot line, the same on every image: the logo (38 units tall, the name's baseline level with the date's) at left and the date in Graphite mono at right, in the reader's theme. The name and the date are each said once.
+A full-height dialog sliding from the right edge (up to 420px) over a 35% black backdrop, so the view being shared stays visible; paper ground with an ink left rule, the logo and a Close button at top, a mono heading in Graphite, a line naming the reading the link and image carry, then a ruled list: each row a short mono key (link, send, 4:5, 16:9) and a 600 17px action, red underline on hover. Under it a second mono heading, Follow, over the same kind of list: the places a reader can follow the days (rss, Daily feed). It opens with focus on Copy link. The link it copies or shares keeps the reading and drops `?theme` and `?drafts`. Exported images are the drawing plus one foot line, the same on every image: the logo (38 units tall, the name's baseline level with the date's) at left and the date in Graphite mono at right, in the reader's theme. The name and the date are each said once.
 
 ### Logo
 The mark is `{c}`: braces around a c, all in Logo Ink, on the page ground. The braces are Host Grotesk 600 outlines. The c is drawn to match them: a ring as heavy as the braces' stems on its upright sides and as heavy as their hooks at top and bottom, opened on the right by a level slot, its ends cut flat like the hooks. It replaced the `{•}` symbol and the `{casualdata}` wordmark on 2026-11-19 (the user's choice, after three rounds of other marks were turned down). The logo is the mark followed by the name, `{c} casualdata`: the name in Host Grotesk 800 at -0.05em, at 0.8 of the mark's size, its x-height centred on the c. The mark stands alone where the name does not fit: the top bar under 400px, the tab icon and profile pictures. Under 32px a second drawing is used, with a wider slot and a heavier c, because the main slot closes up; the tab icon is that drawing on a white square. Files in `kit/`: `wordmark-light.svg` and `wordmark.svg` (the logo, for the white and the black page), `mark-light.svg` and `mark.svg` (the mark alone), `favicon.svg`. They are written by `python3 .impeccable/brand/build/mark_c.py --install`, where the proportions live. The logo never changes and never carries the date; the date sits beside it in the top bar.
 
 ### Toast
 An ink pill with paper mono label text, centred 24px from the bottom, rising 20px and fading in over 0.2s; still under reduced motion.
+
+### Touch cue
+The toast's own dress (ink pill, paper mono label), on touch screens only: one line that says the chart can be touched ("Tap or drag the chart", or the day's own words), centred 14px above the phone bottom bar (24px from the bottom where there is no bar), rising 8px and fading in once the opening motion is done. It never takes a touch, steps aside for the film, and goes at the reader's first touch or after six seconds; a reader who has touched one chart does not see it again.
 
 ## Do's and Don'ts
 

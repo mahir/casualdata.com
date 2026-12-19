@@ -441,16 +441,24 @@ def do_feed(pub):
     items = []
     for d in reversed(pub):
         when = format_datetime(datetime.fromisoformat(d["date"] + "T07:00:00+00:00"))
+        # The picture goes in the item's own HTML, since many readers show an enclosure only as an
+        # attachment, if at all: the card, linked to the day, then the description and the way in.
+        # The enclosure says the card's real size in bytes (RSS asks for it).
+        card = os.path.join(ROOT, d["date"], "card.png")
+        size = os.path.getsize(card) if os.path.exists(card) else 0
+        body = (f'<p><a href="{d["url"]}"><img src="{d["image"]}" width="1200" height="630" alt="{esc(d["alt"])}"></a></p>'
+                f'<p>{esc(d["desc"])}</p><p><a href="{d["url"]}">Open the interactive chart</a></p>').replace("]]>", "]]&gt;")
         items.append(f"""  <item>
     <title>{esc(d['title'])}</title>
     <link>{d['url']}</link>
     <guid isPermaLink="true">{d['url']}</guid>
     <pubDate>{when}</pubDate>
     <description>{esc(d['desc'])}</description>
-    <enclosure url="{d['image']}" type="image/png" length="0"/>
+    <content:encoded><![CDATA[{body}]]></content:encoded>
+    <enclosure url="{d['image']}" type="image/png" length="{size}"/>
   </item>""")
     write("feed.xml", f"""<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
 <channel>
   <title>casualdata daily</title>
   <link>{SITE}/</link>
@@ -489,6 +497,15 @@ def do_llms(pub):
 
 
 def main():
+    # lastmod() reads the git history. In a shallow clone a page last changed before the clone's oldest
+    # commit takes that commit's date, so the sitemap would misdate it: say so before writing anything.
+    try:
+        if subprocess.run(["git", "rev-parse", "--is-shallow-repository"], cwd=ROOT, capture_output=True,
+                          text=True).stdout.strip() == "true":
+            print("warning: this clone is shallow, so sitemap dates for long-unchanged pages will be wrong. "
+                  "Run: git fetch --filter=blob:none --unshallow origin main")
+    except OSError:
+        pass
     all_days = [day_info(d) for d in days()]
     pub = [d for d in all_days if not d["draft"]]
     for d in all_days:

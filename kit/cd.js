@@ -112,6 +112,8 @@
 	// than the screen, an up-or-down drag scrolls the page instead (touch-action: pan-y; the stylesheet's
 	// default is none), so a chart that fills the screen never traps the reader, and a scroll pins nothing.
 	CD.bindSelection = (cv, sel, { at, step }) => {
+		const cue = document.body.dataset.cue;
+		CD.cue(cue === undefined ? "Tap or drag the chart" : cue);
 		const root = document.documentElement;
 		const pan = () => { cv.style.touchAction = root.scrollHeight > root.clientHeight + 1 ? "pan-y" : "none"; };
 		pan(); new ResizeObserver(pan).observe(root); new ResizeObserver(pan).observe(document.body); addEventListener("resize", pan);
@@ -144,6 +146,31 @@
 		});
 	};
 
+	// ---------- the touch cue ----------
+	// On a touch screen nothing says a chart can be touched: there is no crosshair, and the key hint in
+	// the foot is hidden on phones. So a chart wired with CD.bindSelection shows one small pill over the
+	// foot of the screen once its opening motion is done: "Tap or drag the chart". It goes at the reader's
+	// first touch on the chart, or after six seconds, and a reader who has touched one chart is not told
+	// again (this browser remembers). <body data-cue="Drag to turn"> gives a day its own words, and shows
+	// the cue on a day that handles its own pointer; data-cue="" turns it off for a day that draws its own.
+	// Like the reader counter and the heart, it stays out of automated browsers, so the page check, the
+	// cards and the films' captures never carry it.
+	let cued = false;
+	CD.cue = text => {
+		const stage = document.querySelector(".cd-stage");
+		if (cued || !text || !stage || navigator.webdriver || !matchMedia("(hover: none) and (pointer: coarse)").matches) return;
+		try { if (localStorage.getItem("cd-touched")) return; } catch {}
+		cued = true;
+		const el = document.createElement("p");
+		el.className = "cd-cue"; el.setAttribute("aria-hidden", "true"); el.textContent = text;   // the chart's aria-label already says how to read it
+		document.body.append(el);
+		const hide = () => el.classList.remove("on");
+		setTimeout(() => el.classList.add("on"), 1800);
+		setTimeout(hide, 7800);
+		stage.addEventListener("pointerdown", () => { hide(); try { localStorage.setItem("cd-touched", "1"); } catch {} }, { once: true, capture: true });
+	};
+	if (document.body.dataset.cue) CD.cue(document.body.dataset.cue);
+
 	// On a cd-full day the title block lies over the chart on wide screens. Returns its box in the
 	// stage's own pixels ({x, y, w, h}), or null when it sits above the chart (phones, tablets).
 	CD.headBox = stage => {
@@ -163,6 +190,13 @@
 	CD.toast = msg => { toast.textContent = msg; toast.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove("on"), 1800); };
 
 	// ---------- the share panel ----------
+	// The link a reader passes on is this view without the parameters that are only for looking at it
+	// (theme, drafts): the selection stays, so the link opens the same reading in the next reader's own
+	// day or night.
+	const shareUrl = () => { const u = new URL(location.href); u.searchParams.delete("theme"); u.searchParams.delete("drafts"); return u.href; };
+	// Where a reader can follow the days: a short mono key and a name each, listed at the foot of the
+	// share panel (the home page's foot links the same places by hand).
+	CD.follow = [{ n: "rss", label: "Daily feed", href: "/feed.xml" }];
 	function panel(id, title, body) {
 		const d = document.createElement("dialog");
 		d.className = "cd-panel"; d.id = id; d.setAttribute("aria-label", title);
@@ -182,7 +216,7 @@
 		// the newest published day has no next one yet: the slot says so instead of going dead
 		const latest = !next && !day.draft;
 		const arrow = (d, rel, glyph) => d
-			? `<a class="cd-arrow" rel="${rel}" href="${d.path}" aria-label="${rel === "prev" ? "Previous" : "Next"} day, ${shortDate(d.date)}">${glyph}</a>`
+			? `<a class="cd-arrow" rel="${rel}" href="${d.path}" aria-label="${rel === "prev" ? "Previous" : "Next"} day, ${shortDate(d.date)}" aria-keyshortcuts="${rel === "prev" ? "[" : "]"}" title="${rel === "prev" ? "Previous day (press [)" : "Next day (press ])"}">${glyph}</a>`
 			: rel === "next" && latest
 				? `<span class="cd-arrow" role="img" aria-label="The next day comes tomorrow" title="The next day comes tomorrow">${glyph}</span>`
 				: `<span class="cd-arrow" aria-hidden="true">${glyph}</span>`;
@@ -202,6 +236,26 @@
 			+ (next ? `<a href="${next.path}" rel="next">${shortDate(next.date)} <span aria-hidden="true">›</span></a>`
 				: latest ? `<span class="soon">Tomorrow</span>` : `<span></span>`);
 		document.body.append(bar);
+
+		// [ and ] step to the previous and the next day from anywhere on the page: the arrow keys belong to
+		// the chart. Not while the reader types or chooses in a field, or with the share panel open.
+		document.addEventListener("keydown", e => {
+			const d = e.key === "[" ? prev : e.key === "]" ? next : null;
+			if (!d || e.defaultPrevented || e.metaKey || (e.ctrlKey && !e.altKey) || document.querySelector("dialog[open]")) return;
+			if (e.target.closest && e.target.closest("input, textarea, select, [contenteditable]")) return;
+			e.preventDefault(); location.href = d.path;
+		});
+		// The neighbours' pages are fetched ahead once this one has loaded, so a step does not wait for
+		// them: only the page itself, a few kilobytes, and not for a reader who asked to save data.
+		const ahead = () => {
+			if (navigator.connection && navigator.connection.saveData) return;
+			for (const d of [prev, next]) if (d) {
+				const l = document.createElement("link");
+				if (l.relList && l.relList.supports && l.relList.supports("prefetch")) { l.rel = "prefetch"; l.href = d.path; document.head.append(l); }
+				else fetch(d.path, { priority: "low" }).catch(() => {});   // Safari has no prefetch: this fills its cache instead
+			}
+		};
+		if (document.readyState === "complete") ahead(); else addEventListener("load", ahead, { once: true });
 	}
 
 	if (day) {
@@ -212,19 +266,20 @@
 				${navigator.share ? '<li><button data-act="native"><span class="n">send</span><span>Share…</span></button></li>' : ""}
 				<li><button data-act="png-tall"><span class="n">4:5</span><span>Download image, portrait</span></button></li>
 				<li><button data-act="png-wide"><span class="n">16:9</span><span>Download image, wide</span></button></li>
-			</ul>`);
+			</ul>
+			<section><h2>Follow</h2><ul class="cd-list">${CD.follow.map(f => `<li><a href="${f.href}"><span class="n">${f.n}</span><span>${f.label}</span></a></li>`).join("")}</ul></section>`);
 
 		share.addEventListener("click", async e => {
 			const b = e.target.closest("[data-act]"); if (!b) return;
 			const act = b.dataset.act;
 			if (act === "copy") {
-				try { await navigator.clipboard.writeText(location.href); CD.toast("Link copied"); }
-				catch { prompt("Copy this link", location.href); }
+				try { await navigator.clipboard.writeText(shareUrl()); CD.toast("Link copied"); }
+				catch { prompt("Copy this link", shareUrl()); }
 			} else if (act === "native") {
 				try {
 					const blob = await render(1080, 1350);
 					const file = new File([blob], fileName(), { type: "image/png" });
-					const data = { title: day ? day.title : document.title, url: location.href };
+					const data = { title: day ? day.title : document.title, url: shareUrl() };
 					if (navigator.canShare && navigator.canShare({ files: [file] })) data.files = [file];
 					await navigator.share(data);
 				} catch (err) { if (err && err.name !== "AbortError") CD.toast("Could not share"); }
@@ -281,7 +336,7 @@
 		if (view) {
 			const r = CD.exporter && CD.exporter.readout ? CD.exporter.readout() : null;
 			view.innerHTML = r ? `The link and the image show <b></b>.` : "The link and the image show this view.";
-			if (r) view.querySelector("b").textContent = r[0];
+			if (r) view.querySelector("b").textContent = r[0].replace(/\.$/, "");   // a reading that is a sentence ends itself; the line here has the full stop
 		}
 		panelEl.showModal();
 	});

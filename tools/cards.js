@@ -13,9 +13,13 @@
 // Instagram API takes only JPEG; tools/instagram.js posts it). With --ig it writes only ig.jpg.
 // The few days whose drawing carries no sentence (noTitle on their exporter) get the day's title
 // written above the drawing in this image only.
+// A card over 300 KB is written again as a palette PNG, the same picture under the same name (see
+// squeeze() below): link previews drop a heavy image. With --squeeze it renders nothing and only does
+// that to the cards already in the day folders.
 const fs = require("fs");
 const path = require("path");
 const os = require("os");
+const zlib = require("zlib");
 const { execFileSync } = require("child_process");
 const { chromium } = require("playwright");
 
@@ -43,8 +47,90 @@ const thumbCss = (w, h) => `
 	.cd-stage { position: fixed !important; left: 0 !important; top: 400px !important; width: ${w}px !important; height: ${h}px !important; margin: 0 !important; }
 	.cd-stage canvas { cursor: default !important; }`;
 
+// ---------- a light card ----------
+// A link preview shows the card only if the file is light enough: WhatsApp's documentation asks for
+// under 600 KB, and people who publish there report images over 300 KB being dropped. A chart in flat
+// colours is well under that as rendered and is left exactly as it is. A card with a relief map, a
+// photo or a lit 3D scene can pass a megabyte in full colour, so a card over CARD_MAX is written again
+// with a palette: 256 colours, then 128 and 64 while it is still too heavy. Same picture, same name.
+const CARD_MAX = 300 * 1024;
+
+// Median cut. The image's own colours, each with its count of pixels, go in one box; the box with the
+// widest spread for its weight is cut in two at the middle pixel along its longest side, until there
+// are `max` boxes. A box's colour is the mean of its pixels. Returns the palette and each pixel's index.
+function quantize(px, max) {
+	const count = new Map();
+	for (let i = 0; i < px.length; i += 4) { const k = px[i] << 16 | px[i + 1] << 8 | px[i + 2]; count.set(k, (count.get(k) || 0) + 1); }
+	const box = list => {
+		const lo = [255, 255, 255], hi = [0, 0, 0]; let n = 0;
+		for (const c of list) { for (let j = 0; j < 3; j++) { if (c[j] < lo[j]) lo[j] = c[j]; if (c[j] > hi[j]) hi[j] = c[j]; } n += c[3]; }
+		const ax = [0, 1, 2].reduce((a, j) => hi[j] - lo[j] > hi[a] - lo[a] ? j : a, 0);
+		return { list, n, ax, range: hi[ax] - lo[ax] };
+	};
+	const boxes = [box([...count].map(([k, n]) => [k >> 16, k >> 8 & 255, k & 255, n]))];
+	while (boxes.length < max) {
+		let at = -1, most = 0;
+		boxes.forEach((b, i) => { const v = b.range * Math.sqrt(b.n); if (v > most) { most = v; at = i; } });
+		if (at < 0) break;   // every box is one colour: the image has fewer colours than the palette
+		const b = boxes[at]; b.list.sort((p, q) => p[b.ax] - q[b.ax]);
+		let cut = 0, seen = 0;
+		while (cut < b.list.length - 1 && seen + b.list[cut][3] <= b.n / 2) seen += b.list[cut++][3];
+		cut = Math.max(1, cut);
+		boxes.splice(at, 1, box(b.list.slice(0, cut)), box(b.list.slice(cut)));
+	}
+	const pal = [], where = new Map();
+	boxes.forEach((b, i) => {
+		const sum = [0, 0, 0];
+		for (const c of b.list) { for (let j = 0; j < 3; j++) sum[j] += c[j] * c[3]; where.set(c[0] << 16 | c[1] << 8 | c[2], i); }
+		pal.push(...sum.map(v => Math.round(v / b.n)));
+	});
+	const idx = Buffer.alloc(px.length / 4);
+	for (let i = 0, j = 0; i < px.length; i += 4, j++) idx[j] = where.get(px[i] << 16 | px[i + 1] << 8 | px[i + 2]);
+	return { pal: Buffer.from(pal), idx };
+}
+
+// A PNG with a palette: 8 bits a pixel, every line unfiltered, which is what packs flat colour best.
+const CRC = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xEDB88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
+function palettePng(w, h, pal, idx) {
+	const chunk = (type, data) => {
+		const body = Buffer.concat([Buffer.from(type, "latin1"), data]), out = Buffer.alloc(body.length + 8);
+		let c = 0xFFFFFFFF; for (const v of body) c = CRC[(c ^ v) & 255] ^ (c >>> 8);
+		out.writeUInt32BE(data.length, 0); body.copy(out, 4); out.writeUInt32BE((c ^ 0xFFFFFFFF) >>> 0, body.length + 4);
+		return out;
+	};
+	const head = Buffer.alloc(13); head.writeUInt32BE(w, 0); head.writeUInt32BE(h, 4); head[8] = 8; head[9] = 3;
+	const lines = Buffer.alloc((w + 1) * h);
+	for (let y = 0; y < h; y++) idx.copy(lines, y * (w + 1) + 1, y * w, (y + 1) * w);
+	return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk("IHDR", head), chunk("PLTE", pal),
+		chunk("IDAT", zlib.deflateSync(lines, { level: 9 })), chunk("IEND", Buffer.alloc(0))]);
+}
+
+// Writes /<date>/card.png again with a palette if it is over CARD_MAX. `page` is any page open on the
+// site: it reads the file's pixels, since Node has no PNG reader of its own.
+async function squeeze(page, d) {
+	const file = path.join(root, d, "card.png");
+	if (!fs.existsSync(file)) return;
+	const before = fs.statSync(file).size, kb = n => Math.round(n / 1024) + " KB";
+	if (before <= CARD_MAX) return;
+	const { w, h, b64 } = await page.evaluate(async url => {
+		const bmp = await createImageBitmap(await (await fetch(url, { cache: "no-store" })).blob());
+		const cv = document.createElement("canvas"); cv.width = bmp.width; cv.height = bmp.height;
+		const ctx = cv.getContext("2d"); ctx.drawImage(bmp, 0, 0);
+		const data = ctx.getImageData(0, 0, bmp.width, bmp.height).data;
+		let s = ""; for (let i = 0; i < data.length; i += 0x8000) s += String.fromCharCode.apply(null, data.subarray(i, i + 0x8000));
+		return { w: bmp.width, h: bmp.height, b64: btoa(s) };
+	}, `${base}/${d}/card.png`);
+	const px = Buffer.from(b64, "base64");
+	for (let i = 3; i < px.length; i += 4) if (px[i] !== 255) { console.warn(`${file}: ${kb(before)}, left as it is (it is see-through in places)`); return; }
+	let out, colours;
+	for (colours of [256, 128, 64]) { const q = quantize(px, colours); out = palettePng(w, h, q.pal, q.idx); if (out.length <= CARD_MAX) break; }
+	if (out.length >= before) return;
+	fs.writeFileSync(file, out);
+	console.log(`${file}: ${kb(before)} to ${kb(out.length)}, ${colours} colours` + (out.length > CARD_MAX ? `, still over ${kb(CARD_MAX)}: check its link preview` : ""));
+}
+
 (async () => {
-	const igOnly = process.argv.includes("--ig"), thumbsOnly = process.argv.includes("--thumbs");
+	const igOnly = process.argv.includes("--ig"), thumbsOnly = process.argv.includes("--thumbs"), squeezeOnly = process.argv.includes("--squeeze");
 	let dates = process.argv.slice(2).filter(a => !a.startsWith("--"));
 	if (!dates.length) {
 		const src = fs.readFileSync(path.join(root, "kit/days.js"), "utf8");
@@ -53,6 +139,12 @@ const thumbCss = (w, h) => `
 	const browser = await chromium.launch();
 	const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
 	for (const size of SIZES) size.page = await (await browser.newContext({ viewport: { width: 800, height: 1000 }, deviceScaleFactor: size.dpr, reducedMotion: "reduce" })).newPage();
+	if (squeezeOnly) {
+		await page.goto(`${base}/robots.txt`);
+		for (const d of dates) await squeeze(page, d);
+		await browser.close();
+		return;
+	}
 	for (const d of dates) {
 		const errors = [];
 		page.removeAllListeners("pageerror");
@@ -102,6 +194,7 @@ const thumbCss = (w, h) => `
 		if (igOnly) { done(ig); continue; }
 		const out = path.join(root, d, "card.png");
 		fs.writeFileSync(out, await shot("light"));
+		await squeeze(page, d);
 		await thumbs();
 		done(out);
 	}
