@@ -6,8 +6,16 @@
   <atom:link href="https://casualdata.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>casualdata publishes one new interactive data visualization every day: a chart, map or picture of the day's news and data, each on its own dated page with its sources. It also keeps casualdata's data visualization art projects from 2007 to 2011.</description>
   <language>en</language>
-  <lastBuildDate>Fri, 18 Dec 2026 07:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Sat, 19 Dec 2026 07:00:00 +0000</lastBuildDate>
   <image><url>https://casualdata.com/img/og/logo.png</url><title>casualdata daily</title><link>https://casualdata.com/</link></image>
+  <item>
+    <title>Two years after its lowest level on record, the Paraguay River at Asunción is expected to pass every flood since 1983 by Christmas Eve</title>
+    <link>https://casualdata.com/2026-12-19/</link>
+    <guid isPermaLink="true">https://casualdata.com/2026-12-19/</guid>
+    <pubDate>Sat, 19 Dec 2026 07:00:00 +0000</pubDate>
+    <description>The Paraguay River at the port of Asunción rose from 4.75 m on 4 December 2026 to 7.70 m on 18 December. Paraguay’s weather service (DMH) forecasts 8.75 m by 24 December, above every flood since the 1983 record of 9.01 m; two years earlier the same gauge read −1.61 m, its lowest ever. More than 10,000 families have left their homes.</description>
+    <enclosure url="https://casualdata.com/2026-12-19/card.png" type="image/png" length="0"/>
+  </item>
   <item>
     <title>Barcelona have gone 52 league games without a draw, beating a record set before the club was founded</title>
     <link>https://casualdata.com/2026-12-18/</link>

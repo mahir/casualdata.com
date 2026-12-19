@@ -381,5 +381,15 @@ window.CD_DAYS = [
 		reel: "2026-12-18-reel.mp4",
 		reelDek: "Barcelona have now played 52 La Liga games in a row without a draw. The last one was a 1–1 at Rayo Vallecano on 31 August 2025, and since then it has been 45 wins and 7 defeats.\n\nIt isn't that they never got stuck. In the two seasons before the run, 22 of their 76 league games were still level after 80 minutes, and 8 of those finished as draws. In the run, 6 games were still level at 80 minutes, and every one was settled by a late goal, 4 for Barcelona and 2 against.\n\nThe record they took belonged to Aston Villa: 51 games without a draw, set in 1892, seven years before FC Barcelona was founded. Game 53 is at home to Real Sociedad on 19 December.",
 		reelCover: 78.0
+	},
+	{
+		date: "2026-12-19",
+		path: "/2026-12-19/",
+		title: "Two years after its lowest level on record, the Paraguay River at Asunción is expected to pass every flood since 1983 by Christmas Eve",
+		dek: "It rose almost 3 m in two weeks, to 7.70 m on 18 December. The port’s river gauge, day by day, over the city’s riverside neighbourhoods.",
+		tags: ["paraguayriver", "asuncion", "paraguay", "flood"],
+		reel: "2026-12-19-reel.mp4",
+		reelDek: "The river at Asunción has risen every single day this month, from 4.75 metres on 4 December to 7.70 on the 18th, almost three metres in two weeks. The water is in the bañados, the low neighbourhoods along the bank, and more than 10,000 families in the city have left their homes for 146 shelters. Across Paraguay, 33,442 families are affected.\n\nTwo years ago the same gauge read 1.61 metres below zero, the lowest ever recorded there. Now the weather service expects 8.75 metres by Christmas Eve. That would top 1992's 8.55 and leave only the 1983 record of 9.01 higher.\n\nUpriver it is the same story: at Rosario the river is already at the highest level ever recorded there, and Concepción is forecast to pass its own record.",
+		reelCover: 60.0
 	}
 ];
