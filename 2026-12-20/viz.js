@@ -70,10 +70,16 @@
 		return wrap(ctx, text, hi);
 	}
 	// text with a halo of paper, so it reads over dots and relief
-	function label(ctx, text, x, y, font, color, align, P) {
+	function label(ctx, text, x, y, font, color, align, P, boxes) {
 		ctx.font = font; ctx.textAlign = align || "left"; ctx.textBaseline = "alphabetic";
-		ctx.lineJoin = "round"; ctx.lineWidth = parseFloat(font.match(/([\d.]+)px/)[1]) * 0.42; ctx.strokeStyle = P.halo; ctx.strokeText(text, x, y);
+		const fs = parseFloat(font.match(/([\d.]+)px/)[1]);
+		ctx.lineJoin = "round"; ctx.lineWidth = fs * 0.42; ctx.strokeStyle = P.halo; ctx.strokeText(text, x, y);
 		ctx.fillStyle = color; ctx.fillText(text, x, y);
+		if (boxes) {
+			const tw = ctx.measureText(text).width, al = align || "left";
+			const lx = al === "center" ? x - tw / 2 : al === "right" ? x - tw : x;
+			boxes.push({ x: lx - 2, y: y - fs, w: tw + 4, h: fs * 1.25 });
+		}
 	}
 
 	// one map: the picture `name` fitted in the box (contain) or filling it around a point (cover), then every dot
@@ -169,21 +175,26 @@
 		return cy - y + 4 * s;
 	}
 
-	function wideLabels(ctx, A, s, P) {
+	function wideLabels(ctx, A, s, P, boxes) {
 		const mono = `400 ${10.5 * s}px ${C.mono}`, sm = `500 ${11.5 * s}px ${C.sans}`, bd = `600 ${12 * s}px ${C.sans}`;
-		const roomy = A.k > 11 * s;
-		if (shown(OB[IDX["wa-sle"]], T) > 200) {
+		const roomy = A.k > 11 * s, waShown = shown(OB[IDX["wa-sle"]], T) > 200;
+		if (waShown) {
 			const x = A.px(-13.2), y = A.py(roomy ? 3.4 : 2.6);
-			label(ctx, "West Africa, 2013–16", x, y, bd, C.ink, "left", P);
-			if (roomy) { label(ctx, `${fmt(WA.cases)} cases, ${fmt(WA.labConfirmed)} confirmed by a lab.`, x, y + 15 * s, sm, C.ink2, "left", P); label(ctx, "Another Ebola virus, which now has a vaccine", x, y + 29 * s, sm, C.ink2, "left", P); }
-			else label(ctx, `${fmt(WA.cases)} cases, another virus`, x, y + 15 * s, sm, C.ink2, "left", P);
+			label(ctx, "West Africa, 2013–16", x, y, bd, C.ink, "left", P, boxes);
+			if (roomy) { label(ctx, `${fmt(WA.cases)} cases, ${fmt(WA.labConfirmed)} confirmed by a lab.`, x, y + 15 * s, sm, C.ink2, "left", P, boxes); label(ctx, "Another Ebola virus, which now has a vaccine", x, y + 29 * s, sm, C.ink2, "left", P, boxes); }
+			else label(ctx, `${fmt(WA.cases)} cases, another virus`, x, y + 15 * s, sm, C.ink2, "left", P, boxes);
 		}
-		const tag = (id, text, dx, dy, align) => { const o = OB[IDX[id]]; if (shown(o, T)) label(ctx, text, A.px(o.lon) + dx * s, A.py(o.lat) + dy * s, sm, C.ink2, align, P); };
-		if (roomy || grow < 1 && T < 2018) tag("yambuku76", roomy ? "Yambuku 1976, Ebola first identified" : "Yambuku 1976", roomy ? -38 : -9, roomy ? -10 : 4, roomy ? "center" : "right");
+		const tag = (id, text, dx, dy, align) => { const o = OB[IDX[id]]; if (shown(o, T)) label(ctx, text, A.px(o.lon) + dx * s, A.py(o.lat) + dy * s, sm, C.ink2, align, P, boxes); };
+		if (roomy || (grow < 1 && T < 2018 && !waShown)) tag("yambuku76", roomy ? "Yambuku 1976, Ebola first identified" : "Yambuku 1976", roomy ? -38 : -9, roomy ? -10 : 4, roomy ? "center" : "right");
 		if (roomy) { tag("kikwit95", "Kikwit 1995", 0, 20, "center"); tag("gulu00", "Gulu 2000", 10, -12, "left"); tag("mbomo03", "Gabon and Congo, 1994–2005", 0, 26, "center"); }
-		if (shown(O26, T) > 300) label(ctx, grow < 1 ? "2026" : `2026 · ${fmt(NOW.cases)}`, A.px(27.2), A.py(5.9), `600 ${13 * s}px ${C.sans}`, C.red, "center", P);
+		if (shown(O26, T) > 300) {
+			const txt = grow < 1 ? "2026" : `2026 · ${fmt(NOW.cases)}`, f = `600 ${13 * s}px ${C.sans}`;
+			ctx.font = f; const tw = ctx.measureText(txt).width, m = 6 * s;
+			const lx = Math.max(A.x + m + tw / 2, Math.min(A.x + A.w - m - tw / 2, A.px(27.2)));
+			label(ctx, txt, lx, A.py(5.9), f, C.red, "center", P, boxes);
+		}
 	}
-	function eastLabels(ctx, B, s, P, exporting, small) {
+	function eastLabels(ctx, B, s, P, exporting, small, boxes) {
 		const sm = `500 ${11.5 * s}px ${C.sans}`, bd = `600 ${13 * s}px ${C.sans}`, mono = `400 ${10.5 * s}px ${C.mono}`;
 		ctx.save(); ctx.beginPath(); ctx.rect(B.x, B.y, B.w, B.h); ctx.clip();
 		const fit = (text, x, font, align) => { ctx.font = font; const tw = ctx.measureText(text).width, l = align === "center" ? x - tw / 2 : x, m = 6 * s; return x + Math.max(0, B.x + m - l) - Math.max(0, l + tw - (B.x + B.w - m)); };
@@ -198,20 +209,20 @@
 			const x = B.px(p.lon) - (side ? (flip ? -1 : 1) * (rr + 7 * s) : 0), y = B.py(p.lat) + (p.name === "Nord-Kivu" ? 0.05 * B.k : p.name === "Ituri" ? -0.62 * B.k : -3 * s);
 			if (x < B.x + (flip ? 4 : 30) * s || x > B.x + B.w - 30 * s || y < B.y + 16 * s || y > B.y + B.h - 22 * s) continue;
 			const al = !side ? "center" : flip ? "left" : "right";
-			if (p.cases < 100) { label(ctx, `${p.name} · ${p.cases}`, Math.max(B.x + 6 * s, B.px(p.lon) - rr), B.py(p.lat) - rr - 7 * s, sm, C.ink, "left", P); continue; }
-			label(ctx, p.name, x, y, bd, C.ink, al, P);
-			if (full) label(ctx, `${fmt(p.cases)} cases`, x, y + 15 * s, sm, C.ink, al, P);
+			if (p.cases < 100) { label(ctx, `${p.name} · ${p.cases}`, Math.max(B.x + 6 * s, B.px(p.lon) - rr), B.py(p.lat) - rr - 7 * s, sm, C.ink, "left", P, boxes); continue; }
+			label(ctx, p.name, x, y, bd, C.ink, al, P, boxes);
+			if (full) label(ctx, `${fmt(p.cases)} cases`, x, y + 15 * s, sm, C.ink, al, P, boxes);
 		}
-		const grey = (id, text, dy) => { const o = OB[IDX[id]]; if (!shown(o, T)) return; const x = B.px(o.lon), y = B.py(o.lat) + dy * s; if (y < B.y + 12 * s || y > B.y + B.h - 6 * s) return; label(ctx, text, fit(text, x, sm, "center"), y, sm, C.ink2, "center", P); };
+		const grey = (id, text, dy) => { const o = OB[IDX[id]]; if (!shown(o, T)) return; const x = B.px(o.lon), y = B.py(o.lat) + dy * s; if (y < B.y + 12 * s || y > B.y + B.h - 6 * s) return; label(ctx, text, fit(text, x, sm, "center"), y, sm, C.ink2, "center", P, boxes); };
 		grey("nzara76", "Nzara 1976, Sudan virus", 30); if (B.k > 66 * s) grey("mubende22", "Mubende 2022", 26);
 		// towns, as small ticks
 		for (const [nm, lon, lat, dx, al] of [["Bunia", 30.25, 1.56, 7, "left"], ["Beni", 29.47, 0.49, 7, "left"], ["Goma", 29.22, -1.68, 7, "left"]]) {
 			const x = B.px(lon), y = B.py(lat); if (y > B.y + B.h - 8 * s) continue;
 			ctx.fillStyle = P.halo; ctx.fillRect(x - 3.5 * s, y - 3.5 * s, 7 * s, 7 * s); ctx.fillStyle = C.ink; ctx.fillRect(x - 2 * s, y - 2 * s, 4 * s, 4 * s);
-			label(ctx, nm, x + dx * s, y + 4 * s, sm, C.ink, al, P);
+			label(ctx, nm, x + dx * s, y + 4 * s, sm, C.ink, al, P, boxes);
 		}
-		label(ctx, "UGANDA", fit("UGANDA", B.px(31.45), mono, "center"), B.py(2.55), mono, C.ink3, "center", P);
-		label(ctx, "DR CONGO", fit("DR CONGO", B.px(26.6), mono, "center"), B.py(1.55), mono, C.ink3, "center", P);
+		label(ctx, "UGANDA", fit("UGANDA", B.px(31.45), mono, "center"), B.py(2.55), mono, C.ink3, "center", P, boxes);
+		label(ctx, "DR CONGO", fit("DR CONGO", B.px(26.6), mono, "center"), B.py(1.55), mono, C.ink3, "center", P, boxes);
 		// the two earlier Bundibugyo outbreaks, named
 		const bu = OB[IDX["bundibug07"]], is = OB[IDX["isiro12"]];
 		if (shown(bu, T) && shown(is, T) && !n26) {
@@ -222,19 +233,24 @@
 		}
 		if (shown(bu, T)) {
 			const x = B.px(bu.lon) + B.r(bu) + 5 * s, y = B.py(bu.lat), tight = x + 112 * s > B.x + B.w;
-			label(ctx, "Bundibugyo", x, y - 2 * s, bd, C.ink, "left", P); label(ctx, tight ? `2007 · ${bu.cases}` : `2007 · ${bu.cases} cases`, x, y + 13 * s, sm, C.ink, "left", P);
+			label(ctx, "Bundibugyo", x, y - 2 * s, bd, C.ink, "left", P, boxes); label(ctx, tight ? `2007 · ${bu.cases}` : `2007 · ${bu.cases} cases`, x, y + 13 * s, sm, C.ink, "left", P, boxes);
 		}
 		if (shown(is, T)) {
-			const x = B.px(is.lon) - B.r(is) - 6 * s, y = B.py(is.lat); label(ctx, "Isiro", x, y - 2 * s, bd, C.ink, "right", P); label(ctx, `2012 · ${is.cases} cases`, x, y + 13 * s, sm, C.ink, "right", P);
+			const x = B.px(is.lon) - B.r(is) - 6 * s, y = B.py(is.lat); label(ctx, "Isiro", x, y - 2 * s, bd, C.ink, "right", P, boxes); label(ctx, `2012 · ${is.cases} cases`, x, y + 13 * s, sm, C.ink, "right", P, boxes);
 			// the map says it too: the two rings are every earlier case
-			if (!small && shown(bu, T) && (full || holding())) { const xr = B.px(is.lon) + 2 * s, yy = y + B.r(is) + 20 * s, t1 = `The two rings: ${BEF} people,`, t2 = "every earlier case of this virus"; label(ctx, t1, fit(t1, xr - ctx.measureText(t2).width, sm, "left") , yy, `600 ${11.5 * s}px ${C.sans}`, C.ink, "left", P); label(ctx, t2, fit(t2, xr - ctx.measureText(t2).width, sm, "left"), yy + 14 * s, sm, C.ink, "left", P); }
+			if (!small && shown(bu, T) && (full || holding())) { const xr = B.px(is.lon) + 2 * s, yy = y + B.r(is) + 20 * s, t1 = `The two rings: ${BEF} people,`, t2 = "every earlier case of this virus"; label(ctx, t1, fit(t1, xr - ctx.measureText(t2).width, sm, "left") , yy, `600 ${11.5 * s}px ${C.sans}`, C.ink, "left", P, boxes); label(ctx, t2, fit(t2, xr - ctx.measureText(t2).width, sm, "left"), yy + 14 * s, sm, C.ink, "left", P, boxes); }
 		}
 		const be = OB[IDX["beni18"]];
 		if (shown(be, T) > 300) {
 			// 2018–20 lies under the red of 2026 (Beni is hit in both): its outline stays, and says so
 			const Q = D.patch2018, qx = B.px(Q.lon), qy = B.py(Q.lat), qr = Q.radiusDeg * B.k;
 			const t1 = `2018–20 · ${fmt(be.cases)} cases`, t2 = n26 > 2000 ? "of another virus, under the red" : "of another virus", ty = qy + (n26 > 2000 ? qr + 15 * s : 2 * s);
-			label(ctx, t1, fit(t1, qx, sm, "center"), ty, sm, C.ink, "center", P); label(ctx, t2, fit(t2, qx, sm, "center"), ty + 14 * s, sm, C.ink, "center", P);
+			if (ty + 14 * s > B.y + B.h - 6 * s && n26 > 2000) {
+				const lx = qx - qr - 6 * s, ly = Math.min(qy + qr - 12 * s, B.y + B.h - 20 * s);
+				label(ctx, t1, lx, ly, sm, C.ink, "right", P, boxes); label(ctx, t2, lx, ly + 14 * s, sm, C.ink, "right", P, boxes);
+			} else {
+				label(ctx, t1, fit(t1, qx, sm, "center"), ty, sm, C.ink, "center", P, boxes); label(ctx, t2, fit(t2, qx, sm, "center"), ty + 14 * s, sm, C.ink, "center", P, boxes);
+			}
 		}
 		ctx.restore();
 	}
@@ -269,15 +285,16 @@
 		const EM = D.maps.east;
 		if (!exporting && H < 500 * s) {
 			// a small stage (the home page's pictures, a phone on its side): the close-up alone, with the two numbers on it
+			const boxesB = [];
 			B = map(ctx, "east", x, top, w, H, s, [28.3, 1.55], P);
-			eastLabels(ctx, B, s, P, exporting, true);
+			eastLabels(ctx, B, s, P, exporting, true, boxesB);
 			const tx = x + Math.max(gut, 14 * s), big = `600 ${30 * s}px ${C.sans}`, sm = `500 ${13 * s}px ${C.sans}`;
-			if (grow < 1) label(ctx, holding() ? String(BEF) : String(Math.max(1976, Math.floor(T))), tx, top + 38 * s, big, T >= S26[0][0] ? C.red : C.ink, "left", P);
+			if (grow < 1) label(ctx, holding() ? String(BEF) : String(Math.max(1976, Math.floor(T))), tx, top + 38 * s, big, T >= S26[0][0] ? C.red : C.ink, "left", P, boxesB);
 			else {
-				label(ctx, fmt(NOW.cases), tx, top + 38 * s, big, C.red, "left", P); label(ctx, "confirmed since May 2026", tx, top + 56 * s, sm, C.ink, "left", P);
-				label(ctx, String(BEF), tx, top + 92 * s, big, C.ink, "left", P); label(ctx, "ever found with this virus before", tx, top + 110 * s, sm, C.ink, "left", P);
+				label(ctx, fmt(NOW.cases), tx, top + 38 * s, big, C.red, "left", P, boxesB); label(ctx, "confirmed since May 2026", tx, top + 56 * s, sm, C.ink, "left", P, boxesB);
+				label(ctx, String(BEF), tx, top + 92 * s, big, C.ink, "left", P, boxesB); label(ctx, "ever found with this virus before", tx, top + 110 * s, sm, C.ink, "left", P, boxesB);
 			}
-			if (sel >= 0) { const o = OB[sel], r = reading(); CD.label(ctx, B.px(o.lon), B.py(o.lat), r[0], r[1], s, { x: x + 4 * s, y: top + 2 * s, w: w - 8 * s, h: H - 4 * s }); }
+			if (sel >= 0) { const o = OB[sel], r = reading(), px = B.px(o.lon), py = B.py(o.lat); CD.label(ctx, px, py, r[0], r[1], s, { x: x + 4 * s, y: top + 2 * s, w: w - 8 * s, h: H - 4 * s }, px, boxesB); }
 			return { A: B, B };
 		}
 		if (w > H * 1.25 && w > 700 * s) {
@@ -299,18 +316,25 @@
 			B = map(ctx, "east", x, by, w, bh, s, [29.45, 3.75, true], P);
 			A = map(ctx, "wide", x, by + bh + 8 * s, w, y + h - by - bh - 8 * s, s, null, P);
 		}
-		wideLabels(ctx, A, s, P); eastLabels(ctx, B, s, P, exporting);
+		const boxesA = [], boxesB = [];
+		wideLabels(ctx, A, s, P, boxesA); eastLabels(ctx, B, s, P, exporting, false, boxesB);
 		// where the close-up sits on the long map
 		const M = D.maps.east, fx0 = A.px(Math.max(M.lon0, 25.4)), fx1 = A.px(M.lon1), fy0 = A.py(Math.min(M.lat1, 5.0)), fy1 = A.py(Math.max(M.lat0, -2.2));
 		ctx.lineWidth = 1 * s; ctx.strokeStyle = P.frame; ctx.setLineDash([3 * s, 3 * s]); ctx.strokeRect(fx0, fy0, fx1 - fx0, fy1 - fy0); ctx.setLineDash([]);
 		ctx.strokeRect(B.x + 0.5, B.y + 0.5, B.w - 1, B.h - 1);
-		ctx.textBaseline = "alphabetic"; label(ctx, "EASTERN DR CONGO, CLOSE UP", B.x + 8 * s, B.y + B.h - 8 * s, `400 ${10.5 * s}px ${C.mono}`, C.ink3, "left", P);
+		ctx.textBaseline = "alphabetic"; label(ctx, "EASTERN DR CONGO, CLOSE UP", B.x + 8 * s, B.y + B.h - 8 * s, `400 ${10.5 * s}px ${C.mono}`, C.ink3, "left", P, boxesB);
 		// a picked outbreak: its reading beside it
 		if (sel >= 0 && !exporting) {
 			const o = OB[sel], r = reading();
 			const inB = o.lon > 25.6 && o.lon < 31.6 && o.lat > -1.6 && o.lat < 4.6 && o !== O26;
 			const Mx = inB || (o === O26 && selFrom === "east") ? B : A;
-			CD.label(ctx, Mx.px(o.lon), Mx.py(o.lat), r[0], r[1], s, { x: x + 4 * s, y: top + 2 * s, w: w - 8 * s, h: H - 4 * s });
+			const px = Mx.px(o.lon), py = Mx.py(o.lat);
+			const box = Mx === B
+				? { x: B.x + 4 * s, y: B.y + 4 * s, w: B.w - 8 * s, h: B.h - 8 * s }
+				: (A.w >= 260 * s
+					? { x: A.x + 4 * s, y: Math.max(top + 2 * s, A.y - 40 * s), w: A.w - 8 * s, h: A.y + A.h - Math.max(top + 2 * s, A.y - 40 * s) - 4 * s }
+					: { x: x + 4 * s, y: top + 2 * s, w: w - 8 * s, h: H - 4 * s });
+			CD.label(ctx, px, py, r[0], r[1], s, box, px, Mx === B ? boxesB : boxesA);
 		}
 		return { A, B };
 	}

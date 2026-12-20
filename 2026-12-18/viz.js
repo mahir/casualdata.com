@@ -80,9 +80,10 @@
 		const tall = h > w * 1.05, k = t === undefined ? 1 : t;
 		const c = tall ? { tx: 0, ty: 0, tz: 4, yaw: 1.22, pitch: 0.95, fov: 30 } : { tx: 8, ty: 0, tz: 4, yaw: 1.02, pitch: 0.8, fov: 28 };
 		c.yaw -= (1 - k) * 0.55; c.pitch += (1 - k) * 0.25;
-		// fit: the closest distance at which the whole bowl stays inside the view
+		// fit: the closest distance at which the whole bowl (including the four floodlight masts) stays inside the view
 		const pts = [];
 		for (const [s, r] of [[0, N], [1, BF.games.length - 1]]) for (let q = 0; q <= 8; q++) { const p = ST.seatGeo(s, r, Math.round(q / 8 * (NK - 1))); pts.push(p, { ...p, y: 0 }); }
+		for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) pts.push({ x: sx * (ST.A + 22), y: 52, z: sz * (ST.BZ + (sz > 0 ? 40 : 30)) });
 		// fit: the closest distance at which the bowl's box fits the view, then centred (a little room under it for its words)
 		const box = () => { let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (const p of pts) { const [x, y] = V.project(p); x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); } return [x0, x1, y0, y1]; };
 		c.ox = c.oy = 0;
@@ -146,8 +147,13 @@
 		label(ctx, `THE TWO SEASONS BEFORE · ${BF.games.length} GAMES`, bx, by + (up ? 8 : -14) * s, { size: fm * 1.05, mono: true, w: 400 });
 		label(ctx, `${BF.level80} level after 80′, ${BF.level80Drawn} drawn`, bx, by + (up ? 24 : 2) * s, { size: fz, w: 600, col: C.red });
 		// the last draw, the row set apart in front of the run
-		const [hx, hy] = P(ST.seatGeo(0, 0, 24));
-		if (!small || sel < 0) label(ctx, `Last draw: ${sc(H0)} at Rayo, ${short(H0.iso)}`, hx, hy + (small ? 40 : 12) * s, { size: fz * 0.95, w: 500, col: C.ink, align: "center" });
+		const [hx, hy] = P(ST.seatGeo(0, 0, 42));
+		const ldTxt = `Last draw: ${sc(H0)} at Rayo, ${short(H0.iso)}`, ldSize = fz * 0.95;
+		let ly = hy + (small ? 24 : 10) * s;
+		ctx.font = `500 ${ldSize}px ${C.sans}`; const ldw = ctx.measureText(ldTxt).width;
+		ctx.font = `400 ${fm}px ${C.mono}`; const kw = ctx.measureText("KICK-OFF").width;
+		if (hx - ldw / 2 < kx + kw / 2 + 6 * s && Math.abs(ly - ky) < (ldSize + fm) * 0.75) ly = ky + (ldSize + fm) * 0.9;
+		if (!small || sel < 0) label(ctx, ldTxt, hx, ly, { size: ldSize, w: 500, col: C.ink, align: "center" });
 		// the six late goals, where each level game broke
 		if (rise > 0.5 && sel < 0 && !opts.exporting) {
 			M.run.forEach(r => {
