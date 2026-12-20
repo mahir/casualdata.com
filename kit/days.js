@@ -391,5 +391,15 @@ window.CD_DAYS = [
 		reel: "2026-12-19-reel.mp4",
 		reelDek: "The river at Asunción has risen every single day this month, from 4.75 metres on 4 December to 7.70 on the 18th, almost three metres in two weeks. The water is in the bañados, the low neighbourhoods along the bank, and more than 10,000 families in the city have left their homes for 146 shelters. Across Paraguay, 33,442 families are affected.\n\nTwo years ago the same gauge read 1.61 metres below zero, the lowest ever recorded there. Now the weather service expects 8.75 metres by Christmas Eve. That would top 1992's 8.55 and leave only the 1983 record of 9.01 higher.\n\nUpriver it is the same story: at Rosario the river is already at the highest level ever recorded there, and Concepción is forecast to pass its own record.",
 		reelCover: 60.0
+	},
+	{
+		date: "2026-12-20",
+		path: "/2026-12-20/",
+		title: "Ebola has infected 13,392 people in DR Congo since May 2026. The virus behind it had been found in only about 200 people before",
+		dek: "Half of the 13,392 have died, and no vaccine is approved for this virus, Bundibugyo. Each dot is one recorded Ebola case since 1976; 2026 is red.",
+		tags: ["ebola", "drcongo", "bundibugyo", "publichealth"],
+		reel: "2026-12-20-reel.mp4",
+		reelDek: "The outbreak was declared on 15 May. By 15 December the World Health Organization counted 13,392 confirmed cases in eight provinces of DR Congo and 6,710 deaths: half of them. Nearly all are in two provinces in the east, Ituri and Nord-Kivu.\n\nThe virus is Bundibugyo, a rare kind of Ebola. Before this year it had been found in two outbreaks: 131 cases in Uganda in 2007–08 and 62 in DR Congo in 2012. The approved Ebola vaccines are for a different virus, the one behind West Africa's outbreak of 2013–16 and the 2018–20 outbreak in these same two provinces. Nothing is approved for this one, vaccine or treatment.\n\nA vaccine trial began in Bunia on 23 October, with over 600 people enrolled so far. Between 2 and 15 December another 842 cases were confirmed.",
+		reelCover: 105.2
 	}
 ];

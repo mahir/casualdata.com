@@ -6,8 +6,17 @@
   <atom:link href="https://casualdata.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>casualdata publishes one new interactive data visualization every day: a chart, map or picture of the day's news and data, each on its own dated page with its sources. It also keeps casualdata's data visualization art projects from 2007 to 2011.</description>
   <language>en</language>
-  <lastBuildDate>Sat, 19 Dec 2026 07:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Sun, 20 Dec 2026 07:00:00 +0000</lastBuildDate>
   <image><url>https://casualdata.com/img/og/logo.png</url><title>casualdata daily</title><link>https://casualdata.com/</link></image>
+  <item>
+    <title>Ebola has infected 13,392 people in DR Congo since May 2026. The virus behind it had been found in only about 200 people before</title>
+    <link>https://casualdata.com/2026-12-20/</link>
+    <guid isPermaLink="true">https://casualdata.com/2026-12-20/</guid>
+    <pubDate>Sun, 20 Dec 2026 07:00:00 +0000</pubDate>
+    <description>As of 15 December 2026 the World Health Organization counts 13,392 confirmed cases and 6,710 deaths in DR Congo’s outbreak of Bundibugyo virus, a kind of Ebola with no approved vaccine. The two earlier outbreaks of this virus, in Uganda in 2007 and DR Congo in 2012, infected about 200 people. One dot for each Ebola case recorded in Africa since 1976, on a map from Guinea to Kenya.</description>
+    <content:encoded><![CDATA[<p><a href="https://casualdata.com/2026-12-20/"><img src="https://casualdata.com/2026-12-20/card.png" width="1200" height="630" alt="Two relief maps with one dot for each recorded Ebola case since 1976, every dot given the same room. A close-up of eastern DR Congo: the 13,392 confirmed cases of 2026 as a red mass packed inside Ituri and Nord-Kivu, with smaller red discs in Haut-Uélé and Tshopo, and darker dots for the 6,710 people who died. Two small ringed black clusters, Isiro (2012, 62 cases) and Bundibugyo in Uganda (2007, 131 cases), are the only earlier outbreaks of the same virus: 193 people. A dashed circle around Beni marks the 3,481 cases of 2018 to 2020, another virus, now under the red. A long map from Guinea to Kenya shows West Africa’s 28,616 cases of 2013 to 2016 as a grey mass about twice the size of the red."></a></p><p>As of 15 December 2026 the World Health Organization counts 13,392 confirmed cases and 6,710 deaths in DR Congo’s outbreak of Bundibugyo virus, a kind of Ebola with no approved vaccine. The two earlier outbreaks of this virus, in Uganda in 2007 and DR Congo in 2012, infected about 200 people. One dot for each Ebola case recorded in Africa since 1976, on a map from Guinea to Kenya.</p><p><a href="https://casualdata.com/2026-12-20/">Open the interactive chart</a></p>]]></content:encoded>
+    <enclosure url="https://casualdata.com/2026-12-20/card.png" type="image/png" length="209983"/>
+  </item>
   <item>
     <title>Two years after its lowest level on record, the Paraguay River at Asunción is expected to pass every flood since 1983 by Christmas Eve</title>
     <link>https://casualdata.com/2026-12-19/</link>
