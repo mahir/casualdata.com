@@ -6,8 +6,17 @@
   <atom:link href="https://casualdata.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>casualdata publishes one new interactive data visualization every day: a chart, map or picture of the day's news and data, each on its own dated page with its sources. It also keeps casualdata's data visualization art projects from 2007 to 2011.</description>
   <language>en</language>
-  <lastBuildDate>Sun, 20 Dec 2026 07:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Mon, 21 Dec 2026 07:00:00 +0000</lastBuildDate>
   <image><url>https://casualdata.com/img/og/logo.png</url><title>casualdata daily</title><link>https://casualdata.com/</link></image>
+  <item>
+    <title>From April to September 2026, less than half of the income the US made went to workers’ pay. The only other time on record was 1929</title>
+    <link>https://casualdata.com/2026-12-21/</link>
+    <guid isPermaLink="true">https://casualdata.com/2026-12-21/</guid>
+    <pubDate>Mon, 21 Dec 2026 07:00:00 +0000</pubDate>
+    <description>From April to September 2026, 49.8% of US gross domestic income went to employees’ pay and benefits, by the Bureau of Economic Analysis’s early estimate. In the bureau’s records, which start in 1929, only 1929 itself was also under half (49.5%); the most was 58.4% in 1970. One dollar bill for each year, torn at that year’s share, with the rest banded by who got it; corporate profits went from 6.6% in 2000 to 13.0%.</description>
+    <content:encoded><![CDATA[<p><a href="https://casualdata.com/2026-12-21/"><img src="https://casualdata.com/2026-12-21/card.png" width="1200" height="630" alt="A fanned stack of drawn one-dollar bills, one for each year from 1929 to 2025 and one for April to September 2026, each torn where employees’ pay and benefits end, so the torn edges make a line down the stack. The front bill, April to September 2026, is torn at 49.8 cents, its workers’ piece red. The top bill, 1929, is torn at 49.5 cents and is also red. 1970, in black, is the widest at 58.4 cents. The other piece of each bill is banded by who got the rest; the gold band, corporate profits, widens from 6.6 cents in 2000 to 13.0 cents."></a></p><p>From April to September 2026, 49.8% of US gross domestic income went to employees’ pay and benefits, by the Bureau of Economic Analysis’s early estimate. In the bureau’s records, which start in 1929, only 1929 itself was also under half (49.5%); the most was 58.4% in 1970. One dollar bill for each year, torn at that year’s share, with the rest banded by who got it; corporate profits went from 6.6% in 2000 to 13.0%.</p><p><a href="https://casualdata.com/2026-12-21/">Open the interactive chart</a></p>]]></content:encoded>
+    <enclosure url="https://casualdata.com/2026-12-21/card.png" type="image/png" length="250536"/>
+  </item>
   <item>
     <title>Ebola has infected 13,392 people in DR Congo since May 2026. The virus behind it had been found in only about 200 people before</title>
     <link>https://casualdata.com/2026-12-20/</link>

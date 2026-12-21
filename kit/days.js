@@ -401,5 +401,15 @@ window.CD_DAYS = [
 		reel: "2026-12-20-reel.mp4",
 		reelDek: "The outbreak was declared on 15 May. By 15 December the World Health Organization counted 13,392 confirmed cases in eight provinces of DR Congo and 6,710 deaths: half of them. Nearly all are in two provinces in the east, Ituri and Nord-Kivu.\n\nThe virus is Bundibugyo, a rare kind of Ebola. Before this year it had been found in two outbreaks: 131 cases in Uganda in 2007–08 and 62 in DR Congo in 2012. The approved Ebola vaccines are for a different virus, the one behind West Africa's outbreak of 2013–16 and the 2018–20 outbreak in these same two provinces. Nothing is approved for this one, vaccine or treatment.\n\nA vaccine trial began in Bunia on 23 October, with over 600 people enrolled so far. Between 2 and 15 December another 842 cases were confirmed.",
 		reelCover: 105.2
+	},
+	{
+		date: "2026-12-21",
+		path: "/2026-12-21/",
+		title: "From April to September 2026, less than half of the income the US made went to workers’ pay. The only other time on record was 1929",
+		dek: "A dollar bill torn where employees’ pay and benefits end, for every year since 1929 and for April to September 2026. Gold is corporate profits.",
+		tags: ["wages", "useconomy", "corporateprofits", "inequality"],
+		reel: "2026-12-21-reel.mp4",
+		reelDek: "The margin is 0.2 cents. Out of every dollar the United States earned from April to September, 49.8 cents went to the pay and benefits of everyone on a payroll, from the lowest paid to the chief executive. The Bureau of Economic Analysis's records begin in 1929, and that first year, at 49.5 cents, is the only other one under half.\n\nPay did not fall. By July to September it was up 4.3% on a year earlier. Everything else put together, from profits and rents to taxes and the wear on buildings and machines, was up 9.0%, and it now adds up to more than pay.\n\nIn 2000 workers got 56.6 cents and corporate profits 6.6. Now profits get 13.0. At 2000's share, pay would be about $2.3 trillion a year higher, or $14,700 for every job on a payroll. That is a difference, not a debt, and this year's figures are early estimates that may still be revised.",
+		reelCover: 76.5
 	}
 ];
