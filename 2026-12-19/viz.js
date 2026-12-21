@@ -203,10 +203,13 @@
 			if (fx0 > X && fx0 < X + W && fy0 > Y && fy0 < Y + H) {
 				ctx.strokeStyle = pal().blueCss; ctx.fillStyle = C.paper; ctx.lineWidth = Math.max(1.5, 2 * s);
 				ctx.beginPath(); ctx.arc(fx0, fy0, 5 * s, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-				ctx.font = `600 ${11.5 * s * TS}px ${C.sans}`; ctx.fillStyle = pal().blueCss; ctx.textAlign = "left"; ctx.textBaseline = "middle";
-				halo(ctx, "BY 24 DEC, FORECAST", fx0 + 9 * s, fy0, s);
-				const tw = ctx.measureText("BY 24 DEC, FORECAST").width;
-				boxes.push([fx0 - 6 * s, fy0 - 9 * s, fx0 + 12 * s + tw, fy0 + 9 * s]);
+				ctx.font = `600 ${11.5 * s * TS}px ${C.sans}`; ctx.fillStyle = pal().blueCss; ctx.textBaseline = "middle";
+				const ft = "BY 24 DEC, FORECAST", tw = ctx.measureText(ft).width;
+				const rightBox = [fx0 + 6 * s, fy0 - 9 * s, fx0 + 12 * s + tw, fy0 + 9 * s];
+				const flip = rightBox[2] > X + W - 4 * s || boxes.some(o => rightBox[0] < o[2] && rightBox[2] > o[0] && rightBox[1] < o[3] && rightBox[3] > o[1]);
+				ctx.textAlign = flip ? "right" : "left";
+				halo(ctx, ft, flip ? fx0 - 9 * s : fx0 + 9 * s, fy0, s);
+				boxes.push(flip ? [fx0 - 12 * s - tw, fy0 - 9 * s, fx0 + 6 * s, fy0 + 9 * s] : [fx0 - 6 * s, fy0 - 9 * s, fx0 + 12 * s + tw, fy0 + 9 * s]);
 			}
 		}
 		place("ASUNCIÓN", px((city.lon + zc.lon) / 2), py((city.lat + zc.lat) / 2), `600 ${(exp ? 20 : 17) * s * TS}px ${C.sans}`, C.ink);
@@ -399,23 +402,39 @@
 	function draw(ctx, x, y, w, h, s, exporting, page) {
 		ctx.fillStyle = C.paper; ctx.fillRect(x, y, w, h);
 		if (!page) {
-			// a shared image: the sentence over the map, the staff at the right, one source line
+			// a shared image: the sentence over the map (16:9) or in a top band (4:5), the staff at the right, one source line
 			TS = 1.3;
 			const wide = w > h * 1.3, stW = (wide ? 0.2 : 0.3) * w, smH = 26 * s;
-			// the sentence on a paper panel at top left; the map's names keep out of it
-			const tw = wide ? w * 0.4 : (w - stW) * 0.92, fs = Math.max(22 * s, Math.min(38 * s, w / (wide ? 30 : 19)));
-			ctx.font = `600 ${fs}px ${C.sans}`;
-			const lines = wrap(ctx, SENTENCE, tw - 24 * s);
-			const ph = lines.length * fs * 1.16 + 22 * s + 3 * 11.5 * s * TS * 1.6;
-			const G = map(ctx, x, y, w, h - smH, x + (w - stW) * (wide ? 0.62 : 0.72), y + (h - smH) * (wide ? 0.58 : 0.74), s, true, [[x, y, x + tw, y + ph + 10 * s], [x + w - stW - 10 * s, y, x + w, y + h]]);
-			ctx.fillStyle = C.paper; ctx.globalAlpha = 0.86; ctx.fillRect(x + w - stW - 10 * s, y, stW + 10 * s, h - smH); ctx.globalAlpha = 1;
-			staff(ctx, x + w - stW, y + 8 * s, stW, h - smH - 16 * s, s, true);
-			ctx.font = `600 ${fs}px ${C.sans}`;
-			ctx.fillStyle = C.paper; ctx.globalAlpha = 0.92; ctx.fillRect(x, y, tw, ph + 10 * s); ctx.globalAlpha = 1;
-			ctx.fillStyle = C.ink; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
-			lines.forEach((l, i) => ctx.fillText(l, x + 12 * s, y + 8 * s + fs * 0.9 + i * fs * 1.16));
-			key(ctx, x + 12 * s, y + 8 * s + lines.length * fs * 1.16 + 14 * s, s);
-			if (G) G.labels(people(ctx, G, x, y, w - stW, h - smH, s));
+			if (wide) {
+				// the sentence on a paper panel at top left; the map's names keep out of it
+				const tw = w * 0.4, fs = Math.max(22 * s, Math.min(38 * s, w / 30));
+				ctx.font = `600 ${fs}px ${C.sans}`;
+				const lines = wrap(ctx, SENTENCE, tw - 24 * s);
+				const ph = lines.length * fs * 1.16 + 22 * s + 3 * 11.5 * s * TS * 1.6;
+				const G = map(ctx, x, y, w, h - smH, x + (w - stW) * 0.62, y + (h - smH) * 0.58, s, true, [[x, y, x + tw, y + ph + 10 * s], [x + w - stW - 10 * s, y, x + w, y + h]]);
+				ctx.fillStyle = C.paper; ctx.globalAlpha = 0.86; ctx.fillRect(x + w - stW - 10 * s, y, stW + 10 * s, h - smH); ctx.globalAlpha = 1;
+				staff(ctx, x + w - stW, y + 8 * s, stW, h - smH - 16 * s, s, true);
+				ctx.font = `600 ${fs}px ${C.sans}`;
+				ctx.fillStyle = C.paper; ctx.globalAlpha = 0.92; ctx.fillRect(x, y, tw, ph + 10 * s); ctx.globalAlpha = 1;
+				ctx.fillStyle = C.ink; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+				lines.forEach((l, i) => ctx.fillText(l, x + 12 * s, y + 8 * s + fs * 0.9 + i * fs * 1.16));
+				key(ctx, x + 12 * s, y + 8 * s + lines.length * fs * 1.16 + 14 * s, s);
+				if (G) G.labels(people(ctx, G, x, y, w - stW, h - smH, s));
+			} else {
+				// 4:5: sentence in a clean top band so the map and Asunción stay unobstructed
+				const fs = Math.max(22 * s, Math.min(34 * s, w / 22));
+				ctx.font = `600 ${fs}px ${C.sans}`;
+				const lines = wrap(ctx, SENTENCE, w);
+				const headH = lines.length * fs * 1.16 + 14 * s;
+				ctx.fillStyle = C.ink; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+				lines.forEach((l, i) => ctx.fillText(l, x, y + fs * 0.9 + i * fs * 1.16));
+				const my = y + headH, mapH = h - smH - headH, kh = 3 * 11.5 * s * TS * 1.6 + 18 * s;
+				const G = map(ctx, x, my, w, mapH, x + (w - stW) * 0.54, my + mapH * 0.48, s, true, [[x, my, x + 230 * s, my + kh], [x + w - stW - 10 * s, my, x + w, my + mapH]]);
+				ctx.fillStyle = C.paper; ctx.globalAlpha = 0.86; ctx.fillRect(x + w - stW - 10 * s, my, stW + 10 * s, mapH); ctx.globalAlpha = 1;
+				staff(ctx, x + w - stW, my + 8 * s, stW, mapH - 16 * s, s, true);
+				key(ctx, x + 12 * s, my + 18 * s, s);
+				if (G) G.labels(people(ctx, G, x, my, w - stW, mapH, s));
+			}
 			ctx.fillStyle = C.paper; ctx.fillRect(x, y + h - smH, w, smH);
 			ctx.font = `400 ${11.5 * s * TS}px ${C.sans}`; ctx.fillStyle = C.ink2; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
 			ctx.fillText(SMALL, x, y + h - 4 * s);

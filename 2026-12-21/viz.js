@@ -320,7 +320,7 @@
 				// narrow phones: a smaller size rather than a fifth line, which would run into the quarters and the bill
 				let ls, fz = 14; do { ctx.font = `400 ${fz * s}px ${C.sans}`; ls = wrap(ctx, sent, B.w - nw); fz -= 0.5; } while (ls.length > 4 && fz >= 11.5);
 				ls.slice(0, 5).forEach((l, k) => ctx.fillText(l, B.x + nw, B.y + 15 * s + k * 18.5 * s));
-				if (cur === NOWI) { ctx.font = `400 ${11 * s}px ${C.mono}`; ctx.fillStyle = C.ink2; ctx.fillText(D.now.quarters.map(q => `${q.label} ${q.share.toFixed(1)}`).join(" · "), B.x, B.y + 15 * s + Math.max(3, Math.min(5, ls.length)) * 18.5 * s + 6 * s); }
+				if (cur === NOWI) { const q0 = D.now.quarters[0], qN = D.now.quarters[D.now.quarters.length - 1]; ctx.font = `400 ${11 * s}px ${C.mono}`; ctx.fillStyle = C.ink2; ctx.fillText(`Down from ${q0.share.toFixed(1)}¢ in ${q0.label} to ${qN.share.toFixed(1)}¢ in ${qN.label}`, B.x, B.y + 15 * s + Math.max(3, Math.min(5, ls.length)) * 18.5 * s + 6 * s); }
 			}
 			ctx.globalAlpha = 1;
 		}
@@ -429,7 +429,7 @@
 			const lines = wrap(c, SENTENCE, w);
 			lines.forEach((l, k) => c.fillText(l, x, y + fs * 0.9 + k * fs * 1.16));
 			const top = y + lines.length * fs * 1.16 + 14 * s;
-			scene(c, { x, y: top, w, h: y + h - 2 * smH - top }, s * 1.05, est, { noReadout: true, thin: true });  // thin: the still gives the bill the width, the pile thinner strips
+			scene(c, { x, y: top, w, h: y + h - 2 * smH - top }, s * 1.05, est, { noReadout: true, thin: true, full: true });  // thin: the still gives the bill the width, the pile thinner strips
 		}
 		c.font = `400 ${11.5 * s}px ${C.sans}`; c.fillStyle = C.ink2; c.textAlign = "left";
 		const sm = wrap(c, SMALL, w).slice(0, 2); sm.forEach((l, k) => c.fillText(l, x, y + h - 2 * s - (sm.length - 1 - k) * 15 * s));

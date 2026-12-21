@@ -179,12 +179,12 @@
 		const mono = `400 ${10.5 * s}px ${C.mono}`, sm = `500 ${11.5 * s}px ${C.sans}`, bd = `600 ${12 * s}px ${C.sans}`;
 		const roomy = A.k > 11 * s, waShown = shown(OB[IDX["wa-sle"]], T) > 200;
 		if (waShown) {
-			const x = A.px(-13.2), y = A.py(roomy ? 3.4 : 2.6);
+			const x = A.px(-13.2), y = A.py(roomy ? 2.0 : 2.6);
 			label(ctx, "West Africa, 2013–16", x, y, bd, C.ink, "left", P, boxes);
 			if (roomy) { label(ctx, `${fmt(WA.cases)} cases, ${fmt(WA.labConfirmed)} confirmed by a lab.`, x, y + 15 * s, sm, C.ink2, "left", P, boxes); label(ctx, "Another Ebola virus, which now has a vaccine", x, y + 29 * s, sm, C.ink2, "left", P, boxes); }
 			else label(ctx, `${fmt(WA.cases)} cases, another virus`, x, y + 15 * s, sm, C.ink2, "left", P, boxes);
 		}
-		const tag = (id, text, dx, dy, align) => { const o = OB[IDX[id]]; if (shown(o, T)) label(ctx, text, A.px(o.lon) + dx * s, A.py(o.lat) + dy * s, sm, C.ink2, align, P, boxes); };
+		const tag = (id, text, dx, dy, align) => { const o = OB[IDX[id]]; if (shown(o, T) && sel !== IDX[id]) label(ctx, text, A.px(o.lon) + dx * s, A.py(o.lat) + dy * s, sm, C.ink2, align, P, boxes); };
 		if (roomy || (grow < 1 && T < 2018 && !waShown)) tag("yambuku76", roomy ? "Yambuku 1976, Ebola first identified" : "Yambuku 1976", roomy ? -38 : -9, roomy ? -10 : 4, roomy ? "center" : "right");
 		if (roomy) { tag("kikwit95", "Kikwit 1995", 0, 20, "center"); tag("gulu00", "Gulu 2000", 10, -12, "left"); tag("mbomo03", "Gabon and Congo, 1994–2005", 0, 26, "center"); }
 		if (shown(O26, T) > 300) {
@@ -322,7 +322,7 @@
 		const M = D.maps.east, fx0 = A.px(Math.max(M.lon0, 25.4)), fx1 = A.px(M.lon1), fy0 = A.py(Math.min(M.lat1, 5.0)), fy1 = A.py(Math.max(M.lat0, -2.2));
 		ctx.lineWidth = 1 * s; ctx.strokeStyle = P.frame; ctx.setLineDash([3 * s, 3 * s]); ctx.strokeRect(fx0, fy0, fx1 - fx0, fy1 - fy0); ctx.setLineDash([]);
 		ctx.strokeRect(B.x + 0.5, B.y + 0.5, B.w - 1, B.h - 1);
-		ctx.textBaseline = "alphabetic"; label(ctx, "EASTERN DR CONGO, CLOSE UP", B.x + 8 * s, B.y + B.h - 8 * s, `400 ${10.5 * s}px ${C.mono}`, C.ink3, "left", P, boxesB);
+		ctx.textBaseline = "alphabetic"; label(ctx, "EASTERN DR CONGO, CLOSE UP", B.x + 8 * s, B.y + B.h - 8 * s, `400 ${10.5 * s}px ${C.mono}`, night() ? C.ink2 : C.ink3, "left", P, boxesB);
 		// a picked outbreak: its reading beside it
 		if (sel >= 0 && !exporting) {
 			const o = OB[sel], r = reading();
