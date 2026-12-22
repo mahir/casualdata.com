@@ -149,11 +149,6 @@ async function post() {
 		? all.find(d => d.date === asked)
 		: all.filter(d => !d.draft && d.date <= today).pop();
 	if (!day) fail(asked ? `${asked} is not in kit/days.js` : "no published day to post");
-	// The remote fallback cannot see local holds. A replacement needs its own asset name.
-	if (day.reel === "2026-12-15-reel.mp4") {
-		console.log(`HOLD ${day.reel} withdrawn before Instagram publication`);
-		return;
-	}
 	if (day.draft && !flag("--dry-run") && !flag("--check")) fail(`${day.date} is a draft`);
 
 	const image = day.reel ? MEDIA + day.reel : `${SITE}/${day.date}/ig.jpg`;

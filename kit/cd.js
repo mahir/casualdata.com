@@ -81,6 +81,25 @@
 		lines.forEach((l, i) => ctx.fillText(l, x + pad, y + pad + 17 * s + 5 * s + 11 * s + i * lh - 1 * s));
 		ctx.restore();
 	};
+	// ---------- text in a drawing ----------
+	// Breaks text into lines no wider than w, in the font already set on ctx. A single word wider than w
+	// keeps a line of its own.
+	CD.wrap = (ctx, text, w) => {
+		const out = [];
+		for (const word of text.split(" ")) {
+			const t = out.length ? out[out.length - 1] + " " + word : word;
+			if (out.length && ctx.measureText(t).width <= w) out[out.length - 1] = t; else out.push(word);
+		}
+		return out;
+	};
+	// The same number of lines, as even as they can be, so no word is left alone on the last one.
+	CD.balance = (ctx, text, w) => {
+		const n = CD.wrap(ctx, text, w).length;
+		let lo = w * 0.4, hi = w;
+		for (let i = 0; i < 12; i++) { const m = (lo + hi) / 2; CD.wrap(ctx, text, m).length > n ? lo = m : hi = m; }
+		return CD.wrap(ctx, text, hi);
+	};
+
 	// ---------- the reader's selection ----------
 	// The selection lives in the URL, so a shared link opens the same view. Other parameters (theme,
 	// drafts) are kept.
@@ -356,22 +375,6 @@
 			img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg.replace("<svg ", '<svg width="1040" height="200" '));
 		}))
 		.catch(() => null));
-	// the day's title as a headline, for an image whose drawing carries none: lines as even as they
-	// can be, so no word is left alone on the last one
-	function headline(ctx, text, w) {
-		const wrap = max => {
-			const out = [];
-			for (const word of text.split(" ")) {
-				const t = out.length ? out[out.length - 1] + " " + word : word;
-				if (out.length && ctx.measureText(t).width <= max) out[out.length - 1] = t; else out.push(word);
-			}
-			return out;
-		};
-		const n = wrap(w).length;
-		let lo = w * 0.4, hi = w;
-		for (let i = 0; i < 12; i++) { const m = (lo + hi) / 2; wrap(m).length > n ? lo = m : hi = m; }
-		return wrap(hi);
-	}
 	async function render(W, H, opts = {}) {
 		await document.fonts.ready;
 		// a day whose drawing needs images (a relief map, a photo) says when they are in, so an image shared
@@ -403,7 +406,7 @@
 		if (opts.title && day && CD.exporter && CD.exporter.noTitle) {
 			const fs = 54 * u;
 			ctx.font = `600 ${fs}px ${C.sans}`; ctx.fillStyle = C.ink;
-			const lines = headline(ctx, day.title, W - 2 * p);
+			const lines = CD.balance(ctx, day.title, W - 2 * p);
 			lines.forEach((l, i) => ctx.fillText(l, p, p + fs * 0.86 + i * fs * 1.12));
 			top = p + lines.length * fs * 1.12 + 30 * u;
 		}
@@ -449,13 +452,12 @@
 		});
 		filmStage.appendChild(film);
 		const views = sw.querySelectorAll("button"), still = matchMedia("(prefers-reduced-motion: reduce)");
-		const local = document.body.hasAttribute("data-film-local");
 		const retry = document.createElement("button");
 		retry.hidden = true;
 		retry.type = "button";
 		retry.style.cssText = "position:absolute;transform:translate(-50%,-50%);background:#111;color:white;border:2px solid white;border-radius:32px;padding:14px 22px;cursor:pointer;font:500 17px var(--sans);white-space:nowrap";
 		filmStage.append(retry);
-		let backup = "", timer, request = 0;
+		let timer, request = 0;
 		const prompt = label => {
 			clearTimeout(timer);
 			retry.textContent = label;
@@ -465,25 +467,16 @@
 			const token = ++request;
 			prompt("");
 			timer = setTimeout(() => {
-				if (token === request && !film.hidden && film.readyState < 3) recover();
+				if (token === request && !film.hidden && film.readyState < 3) failed();
 			}, 8000);
 			film.play().catch(err => {
 				if (token !== request || film.hidden || err.name === "AbortError") return;
 				if (err.name === "NotAllowedError") prompt("▶ Play film");
-				else if (film.error) prompt("Retry film");
-				else recover();
+				else failed();
 			});
 		};
-		function recover() {
-			if (film.hidden) return;
-			if (!backup) { prompt("Retry film"); return; }
-			const t = film.currentTime;
-			film.src = backup;
-			backup = "";
-			if (t) film.currentTime = t;
-			play();
-		}
-		film.addEventListener("error", recover);
+		const failed = () => { if (!film.hidden) prompt("Retry film"); };
+		film.addEventListener("error", failed);
 		film.addEventListener("playing", () => prompt(""));
 		retry.onclick = () => {
 			if (film.error || (!film.paused && film.readyState < 3)) film.load();
@@ -500,8 +493,7 @@
 			if (film.dataset.cut !== cut) {
 				const t = film.currentTime || 0, playing = !film.paused;
 				film.dataset.cut = cut; film.poster = `film-${cut}.webp`; const name = `film-${cut}.mp4`;
-				backup = local && filmAt ? filmAt + name : "";
-				film.src = local ? name : filmAt + name;
+				film.src = filmAt + name;
 				if (t) film.currentTime = t;
 				if (playing) play();
 			}

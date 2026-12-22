@@ -6,7 +6,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 casualdata.com is **casualdata daily: one interactive data visualization a day**, each on its own dated page (`/YYYY-MM-DD/`), plus the finished archive of casualdata's 2007–2011 data-visualization art projects (`/work/` and the project folders, pulled off old cPanel/Apache shared hosting). New design and product work goes to daily; the archive is kept intact and only carries the shared name and mark. [PRODUCT.md](PRODUCT.md) records what the site is for and the user's binding decisions, [NEXT.md](NEXT.md) how a day is built and added, [DESIGN.md](DESIGN.md) the daily visual system, and [DESIGN-archive.md](DESIGN-archive.md) the archive's.
 
-There is no build system, package manager, linter or test suite. Every page is static HTML.
+There is no build system, package manager or linter. Every page is static HTML.
+
+**One check covers the whole site:** `node tools/check-site.js` opens every page at phone and desktop size (about half a minute; it needs Playwright, which on the user's Mac means `NODE_PATH=.daily/node_modules` in front). Run it before pushing a change to `kit/`, `tools/seo.py` or an archive page, because every published day loads the same `kit/` code. `.github/workflows/check.yml` runs it on every push to `main` and every pull request; a push to `main` is live even if it fails.
 
 ## Hosting
 
