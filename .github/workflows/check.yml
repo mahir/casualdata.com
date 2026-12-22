@@ -1,0 +1,28 @@
+# Opens every page of the site after a push to main and on every pull request (tools/check-site.js says
+# what it catches). A push to main is live whether or not this passes: a failure here is a call to fix it.
+name: Check the site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Playwright outside the repo
+        run: |
+          npm install --prefix "$RUNNER_TEMP/pw" playwright@1.66.1
+          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps --only-shell chromium
+      - name: Check every page
+        run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" node tools/check-site.js
