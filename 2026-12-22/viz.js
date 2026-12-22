@@ -86,7 +86,8 @@
 		const f = F[i], red = i === ID, cx = x + w / 2, val = M(lerp(f.then, f.now, open));
 		const fs = Math.max(minFs, Math.min(h * (h > 2.6 * minFs ? 0.36 : 0.52), 22 * s));
 		if (h < fs * 1.12) return;
-		const room = lw - Math.max(8 * s, fs * 0.9), wt = i === IE || red ? 700 : 500;
+		const cw = red ? lw : Math.min(lw, f.then / f.now * w);
+		const room = cw - Math.max(6 * s, fs * 0.5), wt = i === IE || red ? 700 : 500;
 		c.fillStyle = red && !C.dark ? "#FFFFFF" : P.text; c.textAlign = "center"; c.textBaseline = "alphabetic";
 		c.font = `${wt} ${fs}px ${C.sans}`;
 		const full = big && f.t.length < 22 ? f.t : f.s;
@@ -191,7 +192,7 @@
 		for (const [nm, tl] of [[f.t, tail[0]], [f.s, tail[0]], [f.t, tail[1]], [f.s, tail[1]]]) { name = nm; t = tl; c.font = `600 ${fs}px ${C.sans}`; const nw = c.measureText(nm).width; c.font = `400 ${fs}px ${C.sans}`; if (nw + c.measureText(tl).width <= w) break; }
 		c.font = `600 ${fs}px ${C.sans}`; const tot = c.measureText(name).width + c.measureText(t).width;
 		if (tot > w) fs = Math.max(9.5 * s, fs * w / tot * 0.97);   // a very long title: the line shrinks to stay on the page
-		c.font = `600 ${fs}px ${C.sans}`; c.fillStyle = i === ID ? C.red : C.ink; c.fillText(name, x, y); const nw = c.measureText(name).width;
+		c.font = `600 ${fs}px ${C.sans}`; c.fillStyle = C.ink; c.fillText(name, x, y); const nw = c.measureText(name).width;
 		c.font = `400 ${fs}px ${C.sans}`; c.fillStyle = C.ink; c.fillText(t, x + nw, y);
 	}
 
