@@ -411,5 +411,15 @@ window.CD_DAYS = [
 		reel: "2026-12-21-reel.mp4",
 		reelDek: "The margin is 0.2 cents. Out of every dollar the United States earned from April to September, 49.8 cents went to the pay and benefits of everyone on a payroll, from the lowest paid to the chief executive. The Bureau of Economic Analysis's records begin in 1929, and that first year, at 49.5 cents, is the only other one under half.\n\nPay did not fall. By July to September it was up 4.3% on a year earlier. Everything else put together, from profits and rents to taxes and the wear on buildings and machines, was up 9.0%, and it now adds up to more than pay.\n\nIn 2000 workers got 56.6 cents and corporate profits 6.6. Now profits get 13.0. At 2000's share, pay would be about $2.3 trillion a year higher, or $14,700 for every job on a payroll. That is a difference, not a debt, and this year's figures are early estimates that may still be revised.",
 		reelCover: 76.5
+	},
+	{
+		date: "2026-12-22",
+		path: "/2026-12-22/",
+		title: "Avengers: Doomsday opened to $365 million, the most of any film. In today’s money, Avengers: Endgame’s opening in 2019 is worth $470 million",
+		dek: "The 200 biggest opening weekends in US and Canadian cinemas, each as a screen: what it took then, and what that is in today’s money.",
+		tags: ["avengersdoomsday", "boxoffice", "avengersendgame", "movies"],
+		reel: "2026-12-22-reel.mp4",
+		reelDek: "Doomsday took $365 million in the US and Canada from Friday to Sunday, about $8 million more than Avengers: Endgame did in April 2019. But prices are up by almost a third since then. In November 2026 dollars Endgame's weekend comes to $470 million, over $100 million ahead.\n\nIt shows in the seats too. Divide each opening by the average ticket price of its year, $9.16 then and $11.96 at the latest count, and Endgame sold about 39 million tickets against about 30.5 million. Those are estimates from average prices, not counts.\n\nAnd the record came in a thin year. Two of the three biggest openings in plain dollars were this year's, Doomsday and Spider-Man: Brand New Day, yet cinemas have sold 819 million tickets in 2026 so far. In 2019 they sold 1.23 billion.",
+		reelCover: 80.0
 	}
 ];
