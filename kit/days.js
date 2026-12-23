@@ -421,5 +421,15 @@ window.CD_DAYS = [
 		reel: "2026-12-22-reel.mp4",
 		reelDek: "Doomsday took $365 million in the US and Canada from Friday to Sunday, about $8 million more than Avengers: Endgame did in April 2019. But prices are up by almost a third since then. In November 2026 dollars Endgame's weekend comes to $470 million, over $100 million ahead.\n\nIt shows in the seats too. Divide each opening by the average ticket price of its year, $9.16 then and $11.96 at the latest count, and Endgame sold about 39 million tickets against about 30.5 million. Those are estimates from average prices, not counts.\n\nAnd the record came in a thin year. Two of the three biggest openings in plain dollars were this year's, Doomsday and Spider-Man: Brand New Day, yet cinemas have sold 819 million tickets in 2026 so far. In 2019 they sold 1.23 billion.",
 		reelCover: 80.0
+	},
+	{
+		date: "2026-12-23",
+		path: "/2026-12-23/",
+		title: "Buy one ticket a year in Spain’s Christmas lottery and you would make money about once in 19 years. Most of those wins are €100",
+		dek: "All 100,000 numbers in the draw of 22 December 2026, one ball each: on average, a €20 ticket paid back €14.",
+		tags: ["loteriadenavidad", "elgordo", "spain", "lottery"],
+		reel: "2026-12-23-reel.mp4",
+		reelDek: "On Tuesday morning Spain drew its Christmas lottery at the Teatro Real in Madrid. There are 100,000 numbers, and a €20 ticket on 85,993 of them won nothing. Another 8,786 got the €20 back. That leaves 5,221 that made money, and nearly all of those won €100 or €120.\n\nThe money is at the top. Thirteen numbers hold almost half of it. The biggest is 11076, El Gordo, which paid €400,000 a ticket before tax. Most of those tickets went to one shop in Aranda de Duero, a town in the north. A woman there had played the number all her life, and her mother had played it before her.\n\nFor everyone else, 19 years of tickets cost €380 and bring back about €140 on average, unless one of the thirteen comes up. Nineteen years is only an average too: at this year's odds, about 36 in 100 people would still be waiting. Spain spent about €73 a person on the draw this year.",
+		reelCover: 93.4
 	}
 ];
