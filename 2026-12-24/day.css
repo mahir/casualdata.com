@@ -1,0 +1,8 @@
+/* 24 Dec 2026: the page is the sea, so the stage needs room on a phone; one button plays the seasons */
+body.cd-day { --stage-min: 474px }
+@media (min-width: 1024px) { body.cd-day { --stage-min: 420px } .cd-full .cd-dek { color: var(--ink); } }
+#play { position: absolute; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px 0 14px; border: 0; border-radius: 999px; background: #12303F; color: #fff; font: 600 14px/1 var(--sans); cursor: pointer; white-space: nowrap; }
+:root[data-theme="dark"] #play { background: #DCEBEA; color: #0A2230; }
+#play:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+#play[hidden] { display: none; }
+body.film #play { visibility: hidden; }

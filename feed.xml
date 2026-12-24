@@ -6,8 +6,17 @@
   <atom:link href="https://casualdata.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>casualdata publishes one new interactive data visualization every day: a chart, map or picture of the day's news and data, each on its own dated page with its sources. It also keeps casualdata's data visualization art projects from 2007 to 2011.</description>
   <language>en</language>
-  <lastBuildDate>Wed, 23 Dec 2026 07:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Thu, 24 Dec 2026 07:00:00 +0000</lastBuildDate>
   <image><url>https://casualdata.com/img/og/logo.png</url><title>casualdata daily</title><link>https://casualdata.com/</link></image>
+  <item>
+    <title>Whalers killed 30,405 Antarctic blue whales in one season, 1930–31. In 2024, about 4,000 were alive</title>
+    <link>https://casualdata.com/2026-12-24/</link>
+    <guid isPermaLink="true">https://casualdata.com/2026-12-24/</guid>
+    <pubDate>Thu, 24 Dec 2026 07:00:00 +0000</pubDate>
+    <description>30,405 Antarctic blue whales were killed in one season, 1930–31. In 2024 about 4,000 were alive, up from about 418 after the last reported catch in 1973 and down from about 206,000 before whaling. Move through 121 seasons and watch the sea empty and slowly begin to fill.</description>
+    <content:encoded><![CDATA[<p><a href="https://casualdata.com/2026-12-24/"><img src="https://casualdata.com/2026-12-24/card.png" width="1200" height="630" alt="A map of the Southern Ocean seen from above the South Pole. A thick ring of 76 red whales circles the white continent: the 30,405 killed in the summer of 1930–31. Ten solid whales swim off the coast: the 4,000 or so alive in 2024. The rest of the sea is empty."></a></p><p>30,405 Antarctic blue whales were killed in one season, 1930–31. In 2024 about 4,000 were alive, up from about 418 after the last reported catch in 1973 and down from about 206,000 before whaling. Move through 121 seasons and watch the sea empty and slowly begin to fill.</p><p><a href="https://casualdata.com/2026-12-24/">Open the interactive chart</a></p>]]></content:encoded>
+    <enclosure url="https://casualdata.com/2026-12-24/card.png" type="image/png" length="282884"/>
+  </item>
   <item>
     <title>Buy one ticket a year in Spain’s Christmas lottery and you would make money about once in 19 years. Most of those wins are €100</title>
     <link>https://casualdata.com/2026-12-23/</link>

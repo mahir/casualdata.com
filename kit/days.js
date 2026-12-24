@@ -431,5 +431,15 @@ window.CD_DAYS = [
 		reel: "2026-12-23-reel.mp4",
 		reelDek: "On Tuesday morning Spain drew its Christmas lottery at the Teatro Real in Madrid. There are 100,000 numbers, and a €20 ticket on 85,993 of them won nothing. Another 8,786 got the €20 back. That leaves 5,221 that made money, and nearly all of those won €100 or €120.\n\nThe money is at the top. Thirteen numbers hold almost half of it. The biggest is 11076, El Gordo, which paid €400,000 a ticket before tax. Most of those tickets went to one shop in Aranda de Duero, a town in the north. A woman there had played the number all her life, and her mother had played it before her.\n\nFor everyone else, 19 years of tickets cost €380 and bring back about €140 on average, unless one of the thirteen comes up. Nineteen years is only an average too: at this year's odds, about 36 in 100 people would still be waiting. Spain spent about €73 a person on the draw this year.",
 		reelCover: 93.4
+	},
+	{
+		date: "2026-12-24",
+		path: "/2026-12-24/",
+		title: "Whalers killed 30,405 Antarctic blue whales in one season, 1930–31. In 2024, about 4,000 were alive",
+		dek: "Each whale drawn stands for 400. In 1904, before whaling took hold, there were about 206,000.",
+		tags: ["bluewhale", "antarctica", "whaling", "oceans"],
+		reel: "2026-12-24-reel.mp4",
+		reelDek: "They were hunted for their oil, which went into soap and margarine. In the southern summer of 1930–31, 41 factory ships were working the Antarctic, after whales of every kind, and nearly one in five of the Antarctic blue whales alive were killed in that one season.\n\nThe next year the catch fell to 6,614. Nobody was trying to save the whales. So much oil had been made that its price dropped by about half, and the Norwegian fleet stayed home. Then the ships went back. After the last reported catch in 1973, about 400 Antarctic blue whales were left, from about 206,000 before whaling.\n\nThey are slowly recovering. A study published in November puts them at about 4,000 in 2024, growing by about 4.5% a year. It is an estimate, and the real number could be anywhere from 1,874 to 8,395. They are still critically endangered.\n\nWhale numbers: Rand and others, Endangered Species Research, 2026. Ships and the oil price: FAO.",
+		reelCover: 89.5
 	}
 ];
