@@ -21,22 +21,22 @@ colors:
 typography:
   display:
     fontFamily: "Host Grotesk, Arial, sans-serif"
-    fontSize: "clamp(28px, min(4.4vw, 6.6vh), 72px)"
+    fontSize: "clamp(24px, min(2.5vw, 4.6vh), 38px)"
     fontWeight: 400
-    lineHeight: 1
+    lineHeight: 1.07
     letterSpacing: "-0.025em"
   headline:
     fontFamily: "Host Grotesk, Arial, sans-serif"
-    fontSize: "clamp(20px, 1.9vw, 26px)"
+    fontSize: "16px"
     fontWeight: 500
     lineHeight: 1.25
-    letterSpacing: "-0.015em"
+    letterSpacing: "-0.01em"
   title:
     fontFamily: "Host Grotesk, Arial, sans-serif"
-    fontSize: "19px"
-    fontWeight: 500
-    lineHeight: 1.22
-    letterSpacing: "-0.012em"
+    fontSize: "16px"
+    fontWeight: 400
+    lineHeight: 1.38
+    letterSpacing: "-0.005em"
   body:
     fontFamily: "Host Grotesk, Arial, sans-serif"
     fontSize: "16px"
@@ -65,7 +65,7 @@ rounded:
   round: "50%"
   pill: "999px"
 spacing:
-  gutter: "clamp(16px, 2.4vw, 36px)"
+  gutter: "clamp(20px, 4.4vw, 72px)"
   xs: "8px"
   sm: "12px"
   md: "20px"
@@ -104,7 +104,6 @@ components:
     rounded: "{rounded.none}"
     padding: "8px"
   day-tile:
-    backgroundColor: "{colors.rule}"
     textColor: "{colors.ink}"
     typography: "{typography.title}"
     rounded: "{rounded.none}"
@@ -140,7 +139,7 @@ components:
 
 casualdata daily is a sheet of paper that turns over with the day. By the reader's own clock it is white from 07:00 to 18:59 and black otherwise, and on either ground the frame is ink and a short ladder of warm greys, and the single point in each chart that matters is drawn in red. The home page says it outright ("One screen, one idea, one red dot."). The logo stays out of it: it is black and white, so the red belongs to the charts alone. The red is rare on purpose, so a reader finds the point in seconds and recognizes casualdata from a shared image alone.
 
-The frame is flat, ruled and quiet: a 1px ink rule under the top bar, a grotesk title set light and large, one sentence of dek saying what is plotted, and then the chart takes the rest of the screen. In the frame, short labels are uppercase mono, so dates, counts and buttons read as one register of small facts. Charts carry their own words: a reading sits beside the mark it describes, and every exported image carries the logo and the date at its foot. The drawing inside the frame is free: its form, palette and medium are the day's own (the user, 8 and 12 Dec 2026).
+The frame is flat, ruled and quiet: a 1px ink rule under the top bar, a grotesk title set light, one sentence of dek saying what is plotted, and then the chart takes the rest of the screen. In the frame, short labels are uppercase mono, so dates, counts and buttons read as one register of small facts. Charts carry their own words: a reading sits beside the mark it describes, and every exported image carries the logo and the date at its foot. The drawing inside the frame is free: its form, palette and medium are the day's own (the user, 8 and 12 Dec 2026).
 
 This file documents the daily frame (`kit/`). The 2007–2011 archive pages (`/work/` and the project folders, on `css/casualdata.css`) follow [DESIGN-archive.md](DESIGN-archive.md), not this file.
 
@@ -165,7 +164,7 @@ A white or black page, ink, three warm greys, and one red per ground, with a gre
 - **Ink / Night Ink** (ink, ink-night): titles, body, the top-bar and footer rules, button outlines, the reading chip's ground, and the chart marks the reader has selected.
 - **Graphite** (ink-2, ink-2-night): secondary text (deks, labels, sources) and unselected chart marks; 7.2:1 by day and 8.1:1 by night.
 - **Stone** (ink-3, ink-3-night): axis ticks, quiet chart marks, link underlines in the foot and the disabled stepper arrow. About 3.3:1 on either page: enough for marks, not for text.
-- **Hairline** (rule, rule-night): row dividers in lists, the highlight band behind a hovered chart row, the arrow hover disc and the empty image well of a tile.
+- **Hairline** (rule, rule-night): row dividers in lists, the highlight band behind a hovered chart row, the arrow hover disc and, on phones, the frame around each picture on home.
 - **Logo Ink / Night Logo Ink** (logo, logo-night): the logo only, 90% black on the white page and 90% white on the black one (the user's choice on 2026-11-19). Nothing else in the frame uses them.
 
 ### Named Rules
@@ -177,7 +176,7 @@ A white or black page, ink, three warm greys, and one red per ground, with a gre
 
 **The Marks Not Text Rule.** Red fills marks, dots and underlines and sets large labels; it is never the color of a sentence, a source line or small mono text.
 
-**The Both Grounds Rule.** No color is written into a page or drawing as a literal; use the tokens (CSS variables or `CD.colors`) so the drawing turns with the page at 07:00 and 19:00. The one exception is a tone that depicts the subject itself and must not turn: the 4 Nov daylight map paints night and day in the night and day ink values whatever the theme.
+**The Both Grounds Rule.** Everything turns with the page at 07:00 and 19:00. The page, ink, greys and accent come from the tokens (CSS variables or `CD.colors`), never a literal; a day's own colours are defined in its `viz.js` with a day and a night value each. The one exception is a tone that depicts the subject itself and must not turn: the 4 Nov daylight map paints night and day in the night and day ink values whatever the theme.
 
 ## Typography
 
@@ -188,11 +187,11 @@ A white or black page, ink, three warm greys, and one red per ground, with a gre
 **Character:** A plain contemporary grotesk set light at large sizes, against a narrow mono used only in capitals for short facts. The grotesk speaks in sentences; the mono speaks in dates and numbers.
 
 ### Hierarchy
-- **Display** (400, fluid to 72px, line-height 1, tracking -0.025em): the day title; balanced, at most about 18–20ch. The lead tile's title on home is a quieter cut of it (400, 23–30px, 1.18, at most 25ch), so the chart beside it stays the largest thing on the page.
+- **Display** (400, fluid from 24 to 38px, line-height 1.07, tracking -0.025em): the day title, balanced, in a block at most 430px wide on wide screens. The lead tile's title on home is a quieter cut of it (400, 23–30px, 1.18, at most 25ch), so the chart beside it stays the largest thing on the page.
 - **Headline** (500, 16px, 1.25, −0.01em): the home sentence ("A new data visualization every day."), the page's `h1`, in the top bar between the logo and the archive link. At 600px and below the three do not fit one row, so it takes its own row under the bar's rule at 18px.
 - **Title** (400, 16px, 1.38, at most 34ch): tile titles on home, in body weight so a page of them stays quiet; share-panel rows use 600 at 17px.
-- **Body** (400, 16px, 1.4–1.45): deks, at most 44–60ch; the day dek steps down to 14px on phones.
-- **Label** (Ioskeley Mono 400, 12px, 0.02em, uppercase; buttons and panel headings 0.04em): dates, counts, the top-bar date, buttons, the toast. Source footers use the mono at 12.5px but keep sentence case, because sources are sentences.
+- **Body** (400, 16px, 1.4–1.45): running text and the dek on home (at most 40ch); a day's dek is 14px.
+- **Label** (Ioskeley Mono 400, 12px, 0.02em, uppercase; buttons and panel headings 0.04em): dates, counts, the top-bar date, buttons, the toast. Source footers use the mono at 12px but keep sentence case, because sources are sentences.
 - **Chart label** (Ioskeley Mono 400, at least 11.5px): axes, row tags, counts drawn in the chart. Uppercase suits a short tag; a stack of uppercase mono lines is what the user found hard to read on 25 Nov 2026.
 - **Reading value** (Host Grotesk 600, 17px): the number in the reading chip, over an 11px mono context line.
 
@@ -203,31 +202,29 @@ A white or black page, ink, three warm greys, and one red per ground, with a gre
 
 ## Layout
 
-The day page is a single-column grid of five rows: top bar, head, stage, foot, and on phones the bottom bar. The stage takes the height left over (`1fr`) but never less than its floor, `--stage-min` (clamp 240px, 40dvh, 420px); below that the page scrolls instead of squeezing the chart. The head is two columns (title about 1.6 : dek 1, dek aligned right and bottom) on wide screens and one column at 720px and below.
+The day page is a single-column grid of five rows: top bar, head, stage, foot, and on phones the bottom bar. The stage takes the height left over (`1fr`) but never less than its floor, `--stage-min` (clamp 240px, 40dvh, 420px); below that the page scrolls instead of squeezing the chart.
 
-**The Chart Is the Page Rule (12 Nov 2026, days from 13 Nov on; `body.cd-full`).** The user found a day with a small chart under two big titles, a long dek and footnotes too wordy. A day now has one title, one sentence of dek (150 characters at most) and one line of source (170 at most); the chart takes everything else. The stage has no side margin, and from 1024px it spans the head's rows too: the title block (`.cd-text`, at most 430px wide, title `clamp(24px, min(2.5vw, 4.6vh), 38px)`) lies over the chart's top left and the drawing keeps clear of it (`CD.headBox`). The sentence inside the drawing appears only in shared images. Targets, checked by the page check: the chart takes at least 42% of the screen's height on a phone, 50% on a tablet, 70% on a desktop. `/2026-11-03/` is the model; the paragraph above describes the frame of the days before it.
+**The Chart Is the Page Rule (12 Nov 2026; `body.cd-full`).** The user found a day with a small chart under two big titles, a long dek and footnotes too wordy. A day has one title, one sentence of dek (150 characters at most) and one line of source (170 at most); the chart takes everything else. The stage has no side margin, and from 1024px it spans the head's rows too: the title block (`.cd-text`, at most 430px wide, title `clamp(24px, min(2.5vw, 4.6vh), 38px)`) lies over the chart's top left and the drawing keeps clear of it (`CD.headBox`). The sentence inside the drawing appears only in shared images. Targets, checked by the page check: the chart takes at least 42% of the screen's height on a phone, 50% on a tablet, 70% on a desktop. `/2026-11-03/` is the model. The days before 13 Nov were converted to it; only `/2026-12-15/` has a frame of its own.
 
-Horizontal rhythm is one fluid gutter (clamp 16px, 2.4vw, 36px) used for every edge: bar, head, stage margin, foot, home grid and panel. Vertical padding in the head and above the home grid is set in `vh` clamps so the day fits one screen on laptops.
+Horizontal rhythm is one fluid gutter (`--gut`, clamp 20px, 4.4vw, 72px) used for every edge but the stage's: bar, head, foot, home grid and panel. Vertical padding in the head and above the home grid is set in `vh` clamps so the day fits one screen on laptops.
 
 Home is a grid of every day, newest first: the newest takes a full row, then three columns (four from 1600px), two from 960px, one at 600px and below. It is roomy on purpose (the user found the first, four-across grid dense and overwhelming on 2026-11-16): column gap clamps 32–88px, row gap 56–112px, and space alone separates the days. On phones (600px and below) the days are one column, so each caption runs straight into the next chart: the row gap is 80px, the newest day stands 120px from the day before it, it shows only its date and title, not its dek, and every picture sits in a Hairline frame with 20px of room inside it, 18px above its caption (the user found the phone page still dense, with a lot of text and too little room between the newest day and the rest, and asked for a very light border with padding around the pictures, on 2026-11-21; above 600px the pictures still have no frame); the footer sits 56–112px below the grid.
 
 Breakpoints: 960px and 600px for the home grid, 720px for the phone frame (bottom bar, icon-only buttons, 44px targets), 400px for showing the mark alone, without the name.
 
-**The One Column Head Rule.** Under 1024px the head is one column: the dek goes under the title at up to 60ch, never into a narrow column beside it.
-
-**The Room to Read Rule.** Space is grouped, not spread evenly: tight inside a group (title and dek 12px apart), generous between groups. The page margin is `clamp(20px, 4.4vw, 72px)`; the head takes `clamp(22px, 5.5vh, 64px)` above and `clamp(26px, 6vh, 64px)` below; the source line sits `clamp(16px, 3.4vh, 34px)` under the chart. The generous intervals follow the screen height, so a short screen gives up air before chart; phones keep the head at 18/20px. Inside a chart the same holds: direction labels sit in their own band above the plot (about 46px), the scale in a band below (about 36px), a row heading 14px under its rule, annotations above the plot rather than on it.
+**The Room to Read Rule.** Space is grouped, not spread evenly: tight inside a group (title and dek 10px apart), more generous between groups. The head takes `clamp(18px, 3.6vh, 36px)` above and 14px below; the source line sits 10px under the chart. Inside a chart the same holds: direction labels sit in their own band above the plot (about 46px), the scale in a band below (about 36px), a row heading 14px under its rule, annotations above the plot rather than on it.
 
 **The Floor Not Squeeze Rule.** A chart is never shorter than `--stage-min`. When the screen cannot fit it, the page scrolls and the phone bottom bar stays sticky in thumb reach.
 
 ## Elevation & Depth
 
-Flat. There are no shadows anywhere in the frame. This is the frame's rule: a drawing may be shaded, lit or 3D (The Colour and Medium Rule). Separation is done with 1px rules: ink for structural edges (under the top bar, above the phone bottom bar and home footer, the share panel's left edge, the top of the share list) and Hairline for dividers inside a group. The only overlay is the share panel, a full-height sheet from the right over a 60% black backdrop.
+Flat. There are no shadows anywhere in the frame. This is the frame's rule: a drawing may be shaded, lit or 3D (The Colour and Medium Rule). Separation is done with 1px rules: ink for structural edges (under the top bar, above the phone bottom bar and home footer, the share panel's left edge, the top of the share list) and Hairline for dividers inside a group. The only overlay is the share panel, a full-height sheet from the right over a 35% black backdrop.
 
 **The Ruled Not Raised Rule.** Depth is a line, never a shadow. A surface that needs to stand apart gets an ink rule on its edge.
 
 ## Shapes
 
-Two shapes only. Things the reader reads (the chart stage, tiles, the reading chip, the share panel) are square-cornered. Things the reader presses (buttons, the toast) are full pills, and round things (the stepper arrow's hover disc, the red dots) are circles. Tile images keep the 1200:630 link-card proportion inside a 1px Hairline inset outline.
+Two shapes only. Things the reader reads (the chart stage, tiles, the reading chip, the share panel) are square-cornered. Things the reader presses (buttons, the toast) are full pills, and round things (the stepper arrow's hover disc, the red dots) are circles. Tile images are 3:2, with no outline (on phones they sit in a Hairline frame).
 
 ## Components
 
