@@ -6,8 +6,17 @@
   <atom:link href="https://casualdata.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>casualdata publishes one new interactive data visualization every day: a chart, map or picture of the day's news and data, each on its own dated page with its sources. It also keeps casualdata's data visualization art projects from 2007 to 2011.</description>
   <language>en</language>
-  <lastBuildDate>Thu, 24 Dec 2026 07:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 25 Dec 2026 07:00:00 +0000</lastBuildDate>
   <image><url>https://casualdata.com/img/og/logo.png</url><title>casualdata daily</title><link>https://casualdata.com/</link></image>
+  <item>
+    <title>One New York subway stop by Central Park kept 75% of its usual riders on Christmas Day 2025. One by a Queens college kept 7%</title>
+    <link>https://casualdata.com/2026-12-25/</link>
+    <guid isPermaLink="true">https://casualdata.com/2026-12-25/</guid>
+    <pubDate>Fri, 25 Dec 2026 07:00:00 +0000</pubDate>
+    <description>Which New York subway stations stayed busy on Christmas Day 2025, which emptied, and why. 33 St-Rawson St, beside LaGuardia Community College, kept 7% of its usual riders; 5 Av/59 St, by Central Park, kept 75%. An interactive 3D map of all 424 stations, with their hours and, where we have one, a reason.</description>
+    <content:encoded><![CDATA[<p><a href="https://casualdata.com/2026-12-25/"><img src="https://casualdata.com/2026-12-25/card.png" width="1200" height="630" alt="Two drawn subway cars of 100 usual riders. At 5 Av/59 St, by Central Park, 75 are in red. At 33 St-Rawson St, by a college, only 7 are; the rest are pale outlines."></a></p><p>Which New York subway stations stayed busy on Christmas Day 2025, which emptied, and why. 33 St-Rawson St, beside LaGuardia Community College, kept 7% of its usual riders; 5 Av/59 St, by Central Park, kept 75%. An interactive 3D map of all 424 stations, with their hours and, where we have one, a reason.</p><p><a href="https://casualdata.com/2026-12-25/">Open the interactive chart</a></p>]]></content:encoded>
+    <enclosure url="https://casualdata.com/2026-12-25/card.png" type="image/png" length="102848"/>
+  </item>
   <item>
     <title>Whalers killed 30,405 Antarctic blue whales in one season, 1930–31. In 2024, about 4,000 were alive</title>
     <link>https://casualdata.com/2026-12-24/</link>

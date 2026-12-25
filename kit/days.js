@@ -441,5 +441,15 @@ window.CD_DAYS = [
 		reel: "2026-12-24-reel.mp4",
 		reelDek: "They were hunted for their oil, which went into soap and margarine. In the southern summer of 1930–31, 41 factory ships were working the Antarctic, after whales of every kind, and nearly one in five of the Antarctic blue whales alive were killed in that one season.\n\nThe next year the catch fell to 6,614. Nobody was trying to save the whales. So much oil had been made that its price dropped by about half, and the Norwegian fleet stayed home. Then the ships went back. After the last reported catch in 1973, about 400 Antarctic blue whales were left, from about 206,000 before whaling.\n\nThey are slowly recovering. A study published in November puts them at about 4,000 in 2024, growing by about 4.5% a year. It is an estimate, and the real number could be anywhere from 1,874 to 8,395. They are still critically endangered.\n\nWhale numbers: Rand and others, Endangered Species Research, 2026. Ships and the oil price: FAO.",
 		reelCover: 89.5
+	},
+	{
+		date: "2026-12-25",
+		path: "/2026-12-25/",
+		title: "One New York subway stop by Central Park kept 75% of its usual riders on Christmas Day 2025. One by a Queens college kept 7%",
+		dek: "The three that emptied most are beside colleges. Stops by the park, Chinatowns and Christmas lights held up. Explore all 424 stations.",
+		tags: ["nycsubway", "christmas", "newyork", "mta"],
+		reel: "2026-12-25-reel.mp4",
+		reelDek: "Christmas Day 2025, New York. The subway had about a third of its usual riders, but it depended a lot on where you were. The three stations that emptied most, out of 424, all serve a college: LaGuardia, Hunter and Baruch. No classes, almost nobody there. Stops by courts and offices went quiet too.\n\nOthers held up. The stop by Central Park was about as busy as on a normal December Sunday. At Canal Street, in Chinatown, 68 of every 100 usual riders came, and the restaurants were packed.\n\nThe one we keep coming back to is 86th Street in Bay Ridge, Brooklyn. From 7 to 8 in the evening it had more than twice its usual riders. It happened in 2023 and 2024 too. Our guess is people going home from the Christmas lights in Dyker Heights. The MTA counts entries, not reasons, so if you were there, tell us.",
+		reelCover: 9.5
 	}
 ];
