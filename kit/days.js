@@ -451,5 +451,15 @@ window.CD_DAYS = [
 		reel: "2026-12-25-reel.mp4",
 		reelDek: "Christmas Day 2025, New York. The subway had about a third of its usual riders, but it depended a lot on where you were. The three stations that emptied most, out of 424, all serve a college: LaGuardia, Hunter and Baruch. No classes, almost nobody there. Stops by courts and offices went quiet too.\n\nOthers held up. The stop by Central Park was about as busy as on a normal December Sunday. At Canal Street, in Chinatown, 68 of every 100 usual riders came, and the restaurants were packed.\n\nThe one we keep coming back to is 86th Street in Bay Ridge, Brooklyn. From 7 to 8 in the evening it had more than twice its usual riders. It happened in 2023 and 2024 too. Our guess is people going home from the Christmas lights in Dyker Heights. The MTA counts entries, not reasons, so if you were there, tell us.",
 		reelCover: 9.5
+	},
+	{
+		date: "2026-12-26",
+		path: "/2026-12-26/",
+		title: "The first yacht home in the 2025 Sydney to Hobart race placed 53rd after handicap. Two people in a small boat came in 42 hours later and won",
+		dek: "Each yacht’s time at sea is multiplied by a handicap, bigger for faster boats, and the lowest result wins.",
+		tags: ["sydneyhobart", "sailing", "yachtrace", "australia"],
+		reel: "2026-12-26-reel.mp4",
+		reelDek: "The Sydney to Hobart is 628 nautical miles, and in December 2025 it started into a strong headwind and three-metre waves. 128 yachts set off and 35 gave up. Comanche, 30 metres long with a full crew, got to Hobart in 53 hours. At that moment Min River, a third of the length with just Jiang Lin and Alexis Loison aboard, still had 344 miles to go.\n\nThen the wind swung round behind the boats still at sea, and in this race the clock isn't the whole story. Each boat's time is multiplied by a handicap, bigger for faster boats. Comanche's 53 hours counted as 108. Min River's 96 counted as 98.\n\nIt was close, too. Another two-person boat, BNC, was ahead until a 65-minute penalty over a sail, and lost by less than 14 minutes. Lin and Loison are the first crew of two to win the race overall, and Lin is the first woman to skipper a winner. In 80 races, the first yacht home has also won only seven times.",
+		reelCover: 106.0
 	}
 ];

@@ -6,8 +6,17 @@
   <atom:link href="https://casualdata.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>casualdata publishes one new interactive data visualization every day: a chart, map or picture of the day's news and data, each on its own dated page with its sources. It also keeps casualdata's data visualization art projects from 2007 to 2011.</description>
   <language>en</language>
-  <lastBuildDate>Fri, 25 Dec 2026 07:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Sat, 26 Dec 2026 07:00:00 +0000</lastBuildDate>
   <image><url>https://casualdata.com/img/og/logo.png</url><title>casualdata daily</title><link>https://casualdata.com/</link></image>
+  <item>
+    <title>The first yacht home in the 2025 Sydney to Hobart race placed 53rd after handicap. Two people in a small boat came in 42 hours later and won</title>
+    <link>https://casualdata.com/2026-12-26/</link>
+    <guid isPermaLink="true">https://casualdata.com/2026-12-26/</guid>
+    <pubDate>Sat, 26 Dec 2026 07:00:00 +0000</pubDate>
+    <description>The 2025 Sydney to Hobart yacht race, replayed from the club’s own tracks: 128 yachts, 35 that gave up, and the order in Hobart before and after handicap. Master Lock Comanche was first home and placed 53rd; Min River, sailed by two people, arrived 41st and won.</description>
+    <content:encoded><![CDATA[<p><a href="https://casualdata.com/2026-12-26/"><img src="https://casualdata.com/2026-12-26/card.png" width="1200" height="630" alt="Seventy-six drawn yachts in order after handicap, each above a column of its hours at sea. The small red Min River is first; the big black Comanche, first to arrive, is 53rd, her 53 hours stretched to 108."></a></p><p>The 2025 Sydney to Hobart yacht race, replayed from the club’s own tracks: 128 yachts, 35 that gave up, and the order in Hobart before and after handicap. Master Lock Comanche was first home and placed 53rd; Min River, sailed by two people, arrived 41st and won.</p><p><a href="https://casualdata.com/2026-12-26/">Open the interactive chart</a></p>]]></content:encoded>
+    <enclosure url="https://casualdata.com/2026-12-26/card.png" type="image/png" length="132717"/>
+  </item>
   <item>
     <title>One New York subway stop by Central Park kept 75% of its usual riders on Christmas Day 2025. One by a Queens college kept 7%</title>
     <link>https://casualdata.com/2026-12-25/</link>

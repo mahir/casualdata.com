@@ -1,0 +1,39 @@
+/* 26 Dec 2026: the sea fills the stage; the views, the reading and the clock sit under the title on a desktop, around the drawing on a phone */
+body.cd-day { --stage-min: 480px; --sea: #A9D8DA; }
+:root[data-theme="dark"] body.cd-day { --sea: #12353F; }
+.cd-stage { overflow: hidden; }
+#cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: pointer; }
+#cv:focus-visible { outline: 2px solid var(--red); outline-offset: -3px; }
+#views, #panel { position: absolute; z-index: 2; left: var(--gut); font-family: var(--sans); color: var(--ink); }
+#views { display: flex; gap: 6px; }
+#views button, #play { min-height: 44px; padding: 0 12px; border: 1px solid var(--ink); border-radius: 0; background: var(--paper); color: var(--ink); font: 600 14.5px/1 var(--sans); white-space: nowrap; cursor: pointer; }
+#views button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+#views :focus-visible, #clock :focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+#read { margin: 0; font-size: 16px; line-height: 1.35; text-wrap: pretty; }
+#read b { display: block; font-size: 21px; font-weight: 600; line-height: 1.15; letter-spacing: -.015em; margin-bottom: 4px; }
+#clock { display: flex; align-items: center; gap: 12px; }
+#hour { flex: 1 1 0; min-width: 0; height: 44px; margin: 0; accent-color: var(--ink); touch-action: pan-y; }
+#when { font: 400 12.5px/1 var(--mono); min-width: 62px; white-space: nowrap; text-align: right; }
+@media (max-width: 719px) { body.cd-day[data-film] { --stage-min: 486px; } }
+@media (max-width: 1023px) {
+	#views { top: 0; right: var(--gut); } #views button { flex: 1 1 auto; padding: 0 6px; font-size: 14px; }
+	#panel { right: var(--gut); bottom: 0; } #read { min-height: 80px; padding-top: 6px; } #read b { font-size: 19px; }
+	.cd-full .cd-head { padding-block: 13px 8px; }
+	#cv { top: 50px; height: calc(100% - 50px - 50px); left: 0; }
+	#panel { pointer-events: none; }
+	/* the reading moves up onto the empty land of the map, and over the 80 races, where a phone's first screen shows it */
+	#panel.onmap, #panel.onall { top: 50px; display: flex; flex-direction: column; justify-content: space-between; }
+	#panel #clock { pointer-events: auto; }
+	#panel.onmap #read { width: 156px; font-size: 14px; line-height: 1.3; padding-top: 10px; } #panel.onmap #read b { font-size: 17px; }
+	#panel.onall #read { font-size: 15px; line-height: 1.3; min-height: 0; }
+}
+@media (min-width: 1024px) {
+	body.cd-day { --stage-min: 330px; }
+	.cd-full .cd-dek { color: #3E4A4C; } :root[data-theme="dark"] .cd-dek { color: #C2BFB8; }
+	#views, #panel { width: min(31vw, 430px); }
+	#views button { flex: 1 1 auto; padding: 0 8px; } #read { min-height: 100px; } #panel { display: flex; flex-direction: column; gap: 10px; }
+}
+/* the film takes the stage: the views, the reading and the clock step aside */
+body.film #views, body.film #panel { visibility: hidden; }
+body.film #hour { visibility: hidden !important; }
+@media (max-width: 719px) { body[data-film] #read { min-height: 86px; } }
