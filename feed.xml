@@ -6,8 +6,17 @@
   <atom:link href="https://casualdata.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>casualdata publishes one new interactive data visualization every day: a chart, map or picture of the day's news and data, each on its own dated page with its sources. It also keeps casualdata's data visualization art projects from 2007 to 2011.</description>
   <language>en</language>
-  <lastBuildDate>Sat, 26 Dec 2026 07:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Sun, 27 Dec 2026 07:00:00 +0000</lastBuildDate>
   <image><url>https://casualdata.com/img/og/logo.png</url><title>casualdata daily</title><link>https://casualdata.com/</link></image>
+  <item>
+    <title>South Korea is having more babies again. But for every 100 Korean women in their early thirties, there are only 68 in their early twenties</title>
+    <link>https://casualdata.com/2026-12-27/</link>
+    <guid isPermaLink="true">https://casualdata.com/2026-12-27/</guid>
+    <pubDate>Sun, 27 Dec 2026 07:00:00 +0000</pubDate>
+    <description>South Korea had 243,312 babies from January to October 2026, more than in all of 2024. But the Korean women who will be in their early thirties in 2036, the age with the highest birth rate, are already born, and there are about a third fewer of them than today. Move the years to see each age group arrive.</description>
+    <content:encoded><![CDATA[<p><a href="https://casualdata.com/2026-12-27/"><img src="https://casualdata.com/2026-12-27/card.png" width="1200" height="630" alt="A drawn group portrait of 100 Korean women on steps. Sixty-eight are there, dressed in red: today’s 20- to 24-year-olds, who will be 30 to 34 in 2036. Thirty-two places are empty outlines."></a></p><p>South Korea had 243,312 babies from January to October 2026, more than in all of 2024. But the Korean women who will be in their early thirties in 2036, the age with the highest birth rate, are already born, and there are about a third fewer of them than today. Move the years to see each age group arrive.</p><p><a href="https://casualdata.com/2026-12-27/">Open the interactive chart</a></p>]]></content:encoded>
+    <enclosure url="https://casualdata.com/2026-12-27/card.png" type="image/png" length="104800"/>
+  </item>
   <item>
     <title>The first yacht home in the 2025 Sydney to Hobart race placed 53rd after handicap. Two people in a small boat came in 42 hours later and won</title>
     <link>https://casualdata.com/2026-12-26/</link>

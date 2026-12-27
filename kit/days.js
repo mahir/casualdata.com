@@ -461,5 +461,15 @@ window.CD_DAYS = [
 		reel: "2026-12-26-reel.mp4",
 		reelDek: "The Sydney to Hobart is 628 nautical miles, and in December 2025 it started into a strong headwind and three-metre waves. 128 yachts set off and 35 gave up. Comanche, 30 metres long with a full crew, got to Hobart in 53 hours. At that moment Min River, a third of the length with just Jiang Lin and Alexis Loison aboard, still had 344 miles to go.\n\nThen the wind swung round behind the boats still at sea, and in this race the clock isn't the whole story. Each boat's time is multiplied by a handicap, bigger for faster boats. Comanche's 53 hours counted as 108. Min River's 96 counted as 98.\n\nIt was close, too. Another two-person boat, BNC, was ahead until a 65-minute penalty over a sail, and lost by less than 14 minutes. Lin and Loison are the first crew of two to win the race overall, and Lin is the first woman to skipper a winner. In 80 races, the first yacht home has also won only seven times.",
 		reelCover: 106.0
+	},
+	{
+		date: "2026-12-27",
+		path: "/2026-12-27/",
+		title: "South Korea is having more babies again. But for every 100 Korean women in their early thirties, there are only 68 in their early twenties",
+		dek: "One figure is about 16,700 Korean women at 30 to 34, when birth rates are highest. In red: women now 20 to 24. Outlines: the drop from today.",
+		tags: ["southkorea", "birthrate", "population", "demography"],
+		reel: "2026-12-27-reel.mp4",
+		reelDek: "South Korea had 243,312 babies from January to October 2026. That's up 13.9% on the same months of 2025, and already more than in all of 2024. Part of it is weddings that Covid delayed. Part of it is a big generation, born in the early to mid-1990s, now in its early thirties, the age with the highest birth rate.\n\nThe group behind them is much smaller. By the time today's 20 to 24-year-olds were born, births had dropped by about a third in ten years. It's the same for men: 65 in their early twenties for every 100 in their early thirties. Go down to today's girls under five and it's 37 for every 100 women in their early thirties.\n\nNone of this says how many children anyone will have. When a UN survey asked Koreans who wanted at least one child why they didn't have the number they'd hoped for, 58% said money.",
+		reelCover: 90.6
 	}
 ];
