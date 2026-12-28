@@ -139,6 +139,28 @@ def lastmod(p):
         return date.today().isoformat()
 
 
+def written(page):
+    """A day page without what this script or a kit change puts in it: the seo block and the stamps on
+    /kit/ addresses. The stamps on the day's own files stay, so a new viz.js or data.js counts as a change."""
+    return re.sub(r'("/kit/[^"?]+)\?v=[0-9a-f]+', r"\1", strip_block(page))
+
+
+def day_lastmod(p, day):
+    """The date a day itself last changed: the one the committed page already gives, or today if the page or
+    a file it loads differs from the commit. The date of the page's last commit won't do: this script would
+    write it into the page, and the commit that saves it would be a newer one, so every run would change
+    every day again."""
+    try:
+        r = subprocess.run(["git", "show", "HEAD:" + p], cwd=ROOT, capture_output=True)
+        committed = r.stdout.decode("utf-8") if r.returncode == 0 else ""
+    except OSError:
+        committed = ""
+    m = re.search(r'"dateModified":"(\d{4}-\d\d-\d\d)', committed)
+    if m and written(stamp(read(p), p)) == written(committed):
+        return m.group(1)
+    return max(date.today().isoformat(), day)
+
+
 def meta(page, attr, key):
     m = re.search(r'<meta\s+%s="%s"\s+content="([^"]*)"' % (attr, re.escape(key)), page)
     return html.unescape(m.group(1)) if m else None
@@ -179,7 +201,7 @@ def day_info(d):
         if u not in urls:
             urls.append(u)
     return dict(
-        path=p, url=url_of(p), date=d["date"], title=d["title"], dek=d.get("dek", ""), draft=d["draft"],
+        path=p, url=url_of(p), date=d["date"], modified=day_lastmod(p, d["date"]), title=d["title"], dek=d.get("dek", ""), draft=d["draft"],
         desc=meta(page, "name", "description") or d.get("dek", ""),
         source=html.unescape(src.group(1)) if src else "",
         sources=urls[:20], has_data=bool(data), image=f"{SITE}/{d['date']}/card.png",
@@ -249,7 +271,7 @@ def do_day(info, prev_next):
     article = {
         "@type": "Article", "@id": info["url"] + "#article", "url": info["url"], "mainEntityOfPage": info["url"],
         "headline": info["title"], "alternativeHeadline": info["dek"], "description": info["desc"],
-        "datePublished": pub, "dateModified": lastmod(info["path"]) if lastmod(info["path"]) > info["date"] else pub,
+        "datePublished": pub, "dateModified": info["modified"] if info["modified"] > info["date"] else pub,
         "image": {"@type": "ImageObject", "url": info["image"], "width": 1200, "height": 630, "caption": info["alt"]},
         "author": {"@id": ORG_ID}, "publisher": {"@id": ORG_ID}, "isPartOf": {"@id": SITE_ID},
         "inLanguage": "en", "genre": "data visualization", "isAccessibleForFree": True,
@@ -381,7 +403,7 @@ def do_noindex(p):
 def do_sitemap(pub):
     urls = [(SITE + "/", lastmod("index.html"), "daily", "1.0")]
     for d in reversed(pub):
-        urls.append((d["url"], lastmod(d["path"]), "monthly", "0.8"))
+        urls.append((d["url"], d["modified"], "monthly", "0.8"))
     for p in ARCHIVE:
         urls.append((url_of(p), lastmod(p), "yearly", "0.5"))
     body = "\n".join(f"  <url><loc>{u}</loc><lastmod>{m}</lastmod><changefreq>{c}</changefreq><priority>{pr}</priority></url>"
@@ -498,7 +520,7 @@ def do_llms(pub):
 
 def main():
     # lastmod() reads the git history. In a shallow clone a page last changed before the clone's oldest
-    # commit takes that commit's date, so the sitemap would misdate it: say so before writing anything.
+    # commit takes that commit's date, so the sitemap would misdate it (the days carry their own dates): say so before writing anything.
     try:
         if subprocess.run(["git", "rev-parse", "--is-shallow-repository"], cwd=ROOT, capture_output=True,
                           text=True).stdout.strip() == "true":
