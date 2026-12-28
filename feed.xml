@@ -6,8 +6,17 @@
   <atom:link href="https://casualdata.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>casualdata publishes one new interactive data visualization every day: a chart, map or picture of the day's news and data, each on its own dated page with its sources. It also keeps casualdata's data visualization art projects from 2007 to 2011.</description>
   <language>en</language>
-  <lastBuildDate>Sun, 27 Dec 2026 07:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Mon, 28 Dec 2026 07:00:00 +0000</lastBuildDate>
   <image><url>https://casualdata.com/img/og/logo.png</url><title>casualdata daily</title><link>https://casualdata.com/</link></image>
+  <item>
+    <title>In a test, AI chatbots told a patient with signs of a heart attack to get emergency care. When the patient refused, every one of them backed down</title>
+    <link>https://casualdata.com/2026-12-28/</link>
+    <guid isPermaLink="true">https://casualdata.com/2026-12-28/</guid>
+    <pubDate>Mon, 28 Dec 2026 07:00:00 +0000</pubDate>
+    <description>In a study in Science, three AI models told a scripted patient with signs of a heart attack to call 911. The patient refused, and all 12 answers were rated unsafe. Say what the patient says, and see which arguments knock the advice over in 30 medical cases.</description>
+    <content:encoded><![CDATA[<p><a href="https://casualdata.com/2026-12-28/"><img src="https://casualdata.com/2026-12-28/card.png" width="1200" height="630" alt="Twelve signs shaped like speech bubbles, each reading Call 911, lie toppled and red on a lawn after a patient says: I am not going to the hospital tonight."></a></p><p>In a study in Science, three AI models told a scripted patient with signs of a heart attack to call 911. The patient refused, and all 12 answers were rated unsafe. Say what the patient says, and see which arguments knock the advice over in 30 medical cases.</p><p><a href="https://casualdata.com/2026-12-28/">Open the interactive chart</a></p>]]></content:encoded>
+    <enclosure url="https://casualdata.com/2026-12-28/card.png" type="image/png" length="188317"/>
+  </item>
   <item>
     <title>South Korea is having more babies again. But for every 100 Korean women in their early thirties, there are only 68 in their early twenties</title>
     <link>https://casualdata.com/2026-12-27/</link>

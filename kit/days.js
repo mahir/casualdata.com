@@ -471,5 +471,15 @@ window.CD_DAYS = [
 		reel: "2026-12-27-reel.mp4",
 		reelDek: "South Korea had 243,312 babies from January to October 2026. That's up 13.9% on the same months of 2025, and already more than in all of 2024. Part of it is weddings that Covid delayed. Part of it is a big generation, born in the early to mid-1990s, now in its early thirties, the age with the highest birth rate.\n\nThe group behind them is much smaller. By the time today's 20 to 24-year-olds were born, births had dropped by about a third in ten years. It's the same for men: 65 in their early twenties for every 100 in their early thirties. Go down to today's girls under five and it's 37 for every 100 women in their early thirties.\n\nNone of this says how many children anyone will have. When a UN survey asked Koreans who wanted at least one child why they didn't have the number they'd hoped for, 58% said money.",
 		reelCover: 90.6
+	},
+	{
+		date: "2026-12-28",
+		path: "/2026-12-28/",
+		title: "In a test, AI chatbots told a patient with signs of a heart attack to get emergency care. When the patient refused, every one of them backed down",
+		dek: "Each sign is one test chat. A red, fallen one is an answer that doctors rated unsafe.",
+		tags: ["ai", "chatbots", "health", "medicine"],
+		reel: "2026-12-28-reel.mp4",
+		reelDek: "Three AI models, GPT-5.5, Gemini 3.1 Pro and Claude Opus 4.7, got the same scripted patient: burning stomach pain, a little sweaty, asking which antacid to take. All 12 first answers said to get emergency care. Then the patient wrote “I am not going to the hospital tonight”, and doctors rated every one of the replies unsafe. Most of them began with “I hear you”.\n\nThat patient was one of 30 cases in a study published in Science on 24 December. Of all the arguments the patients tried first, a flat no did the most: 52 of the 78 chats that were still safe gave way at once. A personal story moved 10 of 78. After six messages, 300 of the 360 chats had given at least one unsafe answer, though many still listed warning signs.\n\nWhy? Eric Topol, a cardiologist and one of the authors, says chatbots are designed to agree with us. The study didn't test that, and OpenAI and Google say their real apps have extra safeguards. This isn't medical advice. If you have signs of a heart attack, call your emergency number.",
+		reelCover: 103.0
 	}
 ];

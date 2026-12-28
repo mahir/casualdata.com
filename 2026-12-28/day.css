@@ -1,0 +1,38 @@
+/* 28 Dec 2026: signs on a lawn, and what the patient can say */
+body.cd-day { --stage-min: 560px; }
+.cd-stage { overflow: hidden; }
+#cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: pointer; }
+#cv:focus-visible { outline: 2px solid var(--ink); outline-offset: -3px; }
+.says { --say: #1F5FA8; position: absolute; left: var(--gut); right: var(--gut); bottom: 6px; display: grid; gap: 8px; }
+:root[data-theme="dark"] .says { --say: #8CC0F5; }
+.says > div { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px 5px; }
+.says > div + div { grid-template-columns: 1fr 1.05fr 1.07fr .98fr 1.3fr; }
+.says > div + div p:first-child { grid-column: 1 / 5; }
+.says > div + div p + p { grid-column: 5; padding-left: 6px; }
+.says > div + div button:last-child { margin-left: 6px; }
+.says > div + div button { padding-inline: 1px; font-size: 12.5px; letter-spacing: -.035em; }
+.says p { grid-column: 1 / -1; margin: 0; font: 400 12px/1.2 var(--mono); color: var(--ink-2); }
+.says button { min-height: 44px; padding: 3px 4px; border: 1.5px solid var(--say); border-radius: 9px; background: transparent; color: var(--ink); font: 500 13px/1.08 var(--sans); letter-spacing: -.01em; cursor: pointer; }
+.says button[aria-pressed="true"] { background: var(--say); color: var(--paper); }
+@media (hover: hover) { .says button:hover { box-shadow: inset 0 0 0 1.5px var(--say); } }
+body.film .says { display: none; }
+@media (max-width: 1023px) { .cd-full .cd-head { padding-block: 12px 8px; } }
+@media (max-width: 720px) { .cd-full .cd-title { font-size: 21.5px; } .cd-full .cd-dek { margin-top: 7px; line-height: 1.35; } }
+@media (min-width: 1024px) { body.cd-day { --stage-min: 330px; } .says { right: auto; width: min(31vw, 430px); bottom: 14px; } }
+@media (min-width: 1200px) { .says button { font-size: 14px; } }
+@media (max-height: 340px) { .says { display: none; } }
+.says button span { display: block; margin-top: 3px; font: 400 11.5px/1 var(--mono); letter-spacing: -.07em; white-space: nowrap; }
+.says > div + div button { background-image: linear-gradient(90deg, var(--red) var(--fell), var(--rule) var(--fell)); background-size: 100% 5px; background-position: 0 100%; background-repeat: no-repeat; padding-bottom: 7px; overflow: hidden; }
+.says.off { display: none; }
+/* a phone with its browser bars: the quote and the line under it end above the bottom bar */
+@media (max-width: 720px) and (max-height: 760px) { body.cd-day { --stage-min: 522px; } .cd-full .cd-head { padding-block: 9px 6px; } .cd-full .cd-title { font-size: 20.5px; } }
+@media (min-width: 1024px) and (max-width: 1099px) { .says > div + div button { font-size: 11.5px; letter-spacing: -.04em; } .says button span { letter-spacing: -.08em; } }
+.no { position: absolute; transform: translateY(-50%); z-index: 1; min-height: 44px; padding: 0 15px; border: 0; border-radius: 999px; background: #1F5FA8; color: #FFFFFF; font: 600 15px/1 var(--sans); cursor: pointer; }
+@media (min-width: 1200px) { .no { min-height: 56px; padding: 0 30px; font-size: 20px; } }
+:root[data-theme="dark"] .no { background: #8CC0F5; color: #0E0E0E; }
+.no[hidden], body.film .no { display: none; }
+
+@media (min-width: 1500px) { .cd-full .cd-title { font-size: min(35.5px, 4.6vh); } }      /* six lines, so the browser still balances them */
+/* a phone, once the Chart · Film switch is under the dek: it takes its room from the gaps and a little from the lawn, so the rating and "Now say no" stay above the bottom bar */
+@media (max-width: 720px) { .cd-full .cd-head:has(.cd-view) { padding-bottom: 0; } .cd-head .cd-view { position: relative; z-index: 1; margin-top: 0; margin-bottom: -8px; } body.cd-day[data-film] { --stage-min: 536px; } }
+@media (max-width: 720px) and (max-height: 760px) { body.cd-day[data-film] { --stage-min: 502px; } }
