@@ -63,10 +63,10 @@ The nightly Film stage makes them; its model, render tool and rules live in the 
 
 ## Instagram
 
-**When.** A day is posted at 06:00 in New York, six hours after it is published. This is a test the user chose on 2026-12-11 for the days of 12 to 25 Dec, because reels posted at midnight often got no interaction; it stays at 06:00 until the user decides on the result. (From 2026-11-19 until the test, Publish posted the day just after midnight. To go back, undo the test note in step 10 of `.daily/loops/6-publish.md` and pause the 06:00 task.)
+**When.** A day is posted at 12:00 in New York, twelve hours after it is published, and the extra at 19:00. This is a one-week test the user agreed to on 2026-12-28, for 29 Dec to 4 Jan; the times stay until the user decides on the result. (Before: the day at 06:00 from 12 to 28 Dec, a test the user chose because reels posted at midnight often got no interaction, and the extra around noon. From 2026-11-19 to 11 Dec, Publish posted the day just after midnight. The old settings are in `.daily/loops/before-2026-12-28c/RESTORE.md`.)
 
 **How.** The scheduled task `daily-6b-instagram` on the user's Mac (`.daily/loops/6b-post.md`) runs `gh workflow run instagram.yml -f date=YYYY-MM-DD`, and `.github/workflows/instagram.yml` runs `tools/instagram.js`. The nightly Publish stage only checks with a dry run that the image or reel is ready.
-- The workflow's own schedule (07:07 in New York, then 13:37 and 16:37 UTC) is only a fallback, because GitHub started those runs hours late or not at all on 18 and 19 Nov 2026. A scheduled run that starts before 06:30 in New York does nothing.
+- The workflow's own schedule (12:47, 14:07 and 16:07 in New York) is only a fallback, because GitHub started those runs hours late or not at all on 18 and 19 Nov 2026. A scheduled run that starts before 12:30 in New York does nothing.
 - A day already in a recent caption is skipped, so a second run never posts twice.
 - By hand: the Actions tab (Instagram, Run workflow) with a date posts an older day; `check` has Instagram check the image without publishing; `dry-run` shows the caption. Locally: `node tools/instagram.js YYYY-MM-DD --dry-run`.
 
