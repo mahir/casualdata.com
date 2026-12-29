@@ -6,8 +6,17 @@
   <atom:link href="https://casualdata.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>casualdata publishes one new interactive data visualization every day: a chart, map or picture of the day's news and data, each on its own dated page with its sources. It also keeps casualdata's data visualization art projects from 2007 to 2011.</description>
   <language>en</language>
-  <lastBuildDate>Mon, 28 Dec 2026 07:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 29 Dec 2026 07:00:00 +0000</lastBuildDate>
   <image><url>https://casualdata.com/img/og/logo.png</url><title>casualdata daily</title><link>https://casualdata.com/</link></image>
+  <item>
+    <title>The krill catch off the Antarctic Peninsula more than doubled in 2025, the first season after its cap ended</title>
+    <link>https://casualdata.com/2026-12-29/</link>
+    <guid isPermaLink="true">https://casualdata.com/2026-12-29/</guid>
+    <pubDate>Tue, 29 Dec 2026 07:00:00 +0000</pubDate>
+    <description>The catch of krill off the Antarctic Peninsula went from 164,641 tonnes in the 2024 season to 359,266 in 2025, after the rule that capped each area expired. The limit for the whole fishery stayed the same. Pick a season and watch the catch arrive month by month.</description>
+    <content:encoded><![CDATA[<p><a href="https://casualdata.com/2026-12-29/"><img src="https://casualdata.com/2026-12-29/card.png" width="1200" height="630" alt="A cut through the sea with a fishing net hanging under each of three Antarctic places. The Antarctic Peninsula’s net holds 359,266 tonnes of krill and hangs to more than twice the depth of its old cap, in red below it. South Georgia’s holds 5,022 tonnes."></a></p><p>The catch of krill off the Antarctic Peninsula went from 164,641 tonnes in the 2024 season to 359,266 in 2025, after the rule that capped each area expired. The limit for the whole fishery stayed the same. Pick a season and watch the catch arrive month by month.</p><p><a href="https://casualdata.com/2026-12-29/">Open the interactive chart</a></p>]]></content:encoded>
+    <enclosure url="https://casualdata.com/2026-12-29/card.png" type="image/png" length="298131"/>
+  </item>
   <item>
     <title>In a test, AI chatbots told a patient with signs of a heart attack to get emergency care. When the patient refused, every one of them backed down</title>
     <link>https://casualdata.com/2026-12-28/</link>

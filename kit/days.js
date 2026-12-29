@@ -481,5 +481,15 @@ window.CD_DAYS = [
 		reel: "2026-12-28-reel.mp4",
 		reelDek: "Three AI models, GPT-5.5, Gemini 3.1 Pro and Claude Opus 4.7, got the same scripted patient: burning stomach pain, a little sweaty, asking which antacid to take. All 12 first answers said to get emergency care. Then the patient wrote “I am not going to the hospital tonight”, and doctors rated every one of the replies unsafe. Most of them began with “I hear you”.\n\nThat patient was one of 30 cases in a study published in Science on 24 December. Of all the arguments the patients tried first, a flat no did the most: 52 of the 78 chats that were still safe gave way at once. A personal story moved 10 of 78. After six messages, 300 of the 360 chats had given at least one unsafe answer, though many still listed warning signs.\n\nWhy? Eric Topol, a cardiologist and one of the authors, says chatbots are designed to agree with us. The study didn't test that, and OpenAI and Google say their real apps have extra safeguards. This isn't medical advice. If you have signs of a heart attack, call your emergency number.",
 		reelCover: 103.0
+	},
+	{
+		date: "2026-12-29",
+		path: "/2026-12-29/",
+		title: "The krill catch off the Antarctic Peninsula more than doubled in 2025, the first season after its cap ended",
+		dek: "Whales, penguins and seals eat krill. One krill drawn here is 1,000 tonnes caught.",
+		tags: ["krill", "antarctica", "fishing", "oceans"],
+		reel: "2026-12-29-reel.mp4",
+		reelDek: "Until 2024, fishing for krill off the Antarctic Peninsula had its own cap: 155,000 tonnes a season. For years the catch ended close to that number, usually in May or June, and later catch came from elsewhere, often South Georgia. After the 2024 season the rule expired, because the countries that set it could not agree to extend it.\n\nIn 2025 the catch there reached 359,266 tonnes, from 164,641 the season before. June and July alone brought in more than that whole earlier season. The number of vessels was the same, 12. At South Georgia it went the other way: 156,920 tonnes down to 5,022, and eight vessels down to one.\n\nAll of it together is about 1% of the krill estimated in a 2019 survey. The caps by area were there for another reason: so that fishing would not hit any one place too hard for the animals that feed there. The whole fishery closed early in 2025, for the first time, and again in 2026. In October 2026 the members met again and adopted no new krill rule.",
+		reelCover: 131.5
 	}
 ];

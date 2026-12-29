@@ -1,0 +1,10 @@
+/* 29 Dec 2026: three nets under the sea */
+body.cd-day { --stage-min: 540px; }
+.cd-stage { overflow: hidden; }
+#cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: pointer; }
+#cv:focus-visible { outline: 2px solid var(--ink); outline-offset: -3px; }
+@media (max-width: 1023px) { .cd-full .cd-head { padding-block: 13px 10px; } }
+@media (min-width: 1024px) { body.cd-day { --stage-min: 300px; } }
+@media (max-width: 720px) { .cd-full .cd-title { font-size: 23px; } .cd-full .cd-dek { margin-top: 7px; line-height: 1.35; } }
+/* a phone, once the Chart · Film switch is under the dek: the season row stays above the bottom bar */
+@media (max-width: 720px) { .cd-full .cd-head:has(.cd-view) { padding-bottom: 6px; } .cd-head .cd-view { margin-top: 0; } body.cd-day[data-film] { --stage-min: 520px; } }
