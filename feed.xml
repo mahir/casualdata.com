@@ -6,8 +6,17 @@
   <atom:link href="https://casualdata.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>casualdata publishes one new interactive data visualization every day: a chart, map or picture of the day's news and data, each on its own dated page with its sources. It also keeps casualdata's data visualization art projects from 2007 to 2011.</description>
   <language>en</language>
-  <lastBuildDate>Tue, 29 Dec 2026 07:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Wed, 30 Dec 2026 07:00:00 +0000</lastBuildDate>
   <image><url>https://casualdata.com/img/og/logo.png</url><title>casualdata daily</title><link>https://casualdata.com/</link></image>
+  <item>
+    <title>Inflation rose in 43 of 53 economies from January to October 2026, and oil went from $67 to $124 a barrel</title>
+    <link>https://casualdata.com/2026-12-30/</link>
+    <guid isPermaLink="true">https://casualdata.com/2026-12-30/</guid>
+    <pubDate>Wed, 30 Dec 2026 07:00:00 +0000</pubDate>
+    <description>Inflation was higher in October 2026 than in January in 43 of 53 economies, as war largely closed the Strait of Hormuz and a barrel of Brent went from $67 to $124. Find your own economy and watch its year.</description>
+    <content:encoded><![CDATA[<p><a href="https://casualdata.com/2026-12-30/"><img src="https://casualdata.com/2026-12-30/card.png" width="1200" height="630" alt="A round dial with 53 rings, one for each economy. 43 turn right from the top in red, their inflation rates higher in October 2026 than in January. Six turn left in blue. Algiers turns furthest, 6.7 points; Romania goes 2.7 points the other way."></a></p><p>Inflation was higher in October 2026 than in January in 43 of 53 economies, as war largely closed the Strait of Hormuz and a barrel of Brent went from $67 to $124. Find your own economy and watch its year.</p><p><a href="https://casualdata.com/2026-12-30/">Open the interactive chart</a></p>]]></content:encoded>
+    <enclosure url="https://casualdata.com/2026-12-30/card.png" type="image/png" length="210772"/>
+  </item>
   <item>
     <title>The krill catch off the Antarctic Peninsula more than doubled in 2025, the first season after its cap ended</title>
     <link>https://casualdata.com/2026-12-29/</link>

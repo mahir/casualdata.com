@@ -1,0 +1,28 @@
+/* 30 Dec 2026: a dial of 53 rings, with the oil price by month under it */
+body.cd-day { --stage-min: 618px; --slow: #1F6FB5; --face: #F5EFE0; }
+:root[data-theme="dark"] body.cd-day { --slow: #6CB6EE; --face: #1B1A17; }
+.cd-stage { overflow: hidden; }
+#cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: pointer; }
+#cv:focus-visible { outline: 2px solid var(--ink); outline-offset: -3px; }
+#read { position: absolute; margin: 0; font: 400 14.5px/1.34 var(--sans); color: var(--ink); text-wrap: pretty; }
+#read b { font-weight: 600; }
+#month { position: absolute; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+#month:focus-visible { opacity: 1; appearance: none; background: none; outline: 2px solid var(--ink); outline-offset: 3px; }
+#month:focus-visible::-webkit-slider-thumb { opacity: 0; } #month:focus-visible::-moz-range-thumb { opacity: 0; }
+#play, #energy { position: absolute; height: 44px; padding: 0 13px; border: 1.5px solid var(--ink); border-radius: 0; background: var(--paper); color: var(--ink); font: 600 15px/1 var(--sans); cursor: pointer; white-space: nowrap; }
+
+.tall #play { padding: 0; border: 0; background: none; font-size: 14px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+#plate { position: absolute; }
+#find { display: block; width: 100%; height: 44px; padding: 0 30px 0 14px; border: 2px solid var(--ink); border-radius: 0; color: var(--paper); font: 600 16px/1 var(--sans); cursor: pointer; appearance: none; text-overflow: ellipsis;
+	background: var(--ink) conic-gradient(from -45deg at 50% 100%, var(--paper) 0 90deg, transparent 0) no-repeat right 13px center / 11px 6px; }
+#find option { color: #121212; background: #fff; }
+#play:focus-visible, #energy:focus-visible, #find:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.tile #read, .tile #month, .tile #play, .tile #energy, .tile #plate { display: none; }
+body.film #cv, body.film #read, body.film #month, body.film #play, body.film #energy, body.film #plate { visibility: hidden; }
+@media (max-width: 1023px) { .cd-full .cd-head { padding-block: 13px 8px; } }
+@media (min-width: 1024px) { body.cd-day { --stage-min: 520px; } #read { font-size: 16.5px; } #find { font-size: 17px; } }
+@media (max-width: 720px) { .cd-full .cd-title { font-size: 22px; } .cd-full .cd-dek { margin-top: 7px; line-height: 1.35; } }
+@media (max-width: 385px) { #find { font-size: 15px; padding: 0 24px 0 10px; background-position: right 9px center; } #energy { font-size: 14px; padding: 0 10px; } }
+/* once the Chart · Film switch is under the dek */
+@media (max-width: 720px) { .cd-full .cd-head:has(.cd-view) { padding-bottom: 0; } .cd-head .cd-view { margin-top: 0; } }
+@media (max-width: 720px) and (min-height: 780px) { body.cd-day:has(.cd-view) { --stage-min: 562px; } }

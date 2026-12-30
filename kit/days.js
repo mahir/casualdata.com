@@ -491,5 +491,15 @@ window.CD_DAYS = [
 		reel: "2026-12-29-reel.mp4",
 		reelDek: "Until 2024, fishing for krill off the Antarctic Peninsula had its own cap: 155,000 tonnes a season. For years the catch ended close to that number, usually in May or June, and later catch came from elsewhere, often South Georgia. After the 2024 season the rule expired, because the countries that set it could not agree to extend it.\n\nIn 2025 the catch there reached 359,266 tonnes, from 164,641 the season before. June and July alone brought in more than that whole earlier season. The number of vessels was the same, 12. At South Georgia it went the other way: 156,920 tonnes down to 5,022, and eight vessels down to one.\n\nAll of it together is about 1% of the krill estimated in a 2019 survey. The caps by area were there for another reason: so that fishing would not hit any one place too hard for the animals that feed there. The whole fishery closed early in 2025, for the first time, and again in 2026. In October 2026 the members met again and adopted no new krill rule.",
 		reelCover: 131.5
+	},
+	{
+		date: "2026-12-30",
+		path: "/2026-12-30/",
+		title: "Inflation rose in 43 of 53 economies from January to October 2026, and oil went from $67 to $124 a barrel",
+		dek: "One ring, one economy. Right: inflation is higher than in January 2026. Left: lower. In October, prices were up on the year in all 53.",
+		tags: ["inflation", "economy", "oil", "prices"],
+		reel: "2026-12-30-reel.mp4",
+		reelDek: "The year began quietly. In January, half of the 53 economies we can compare had inflation under 2.3%. Then war largely closed the Strait of Hormuz, and a barrel of oil went from $67 to $117 by April, eased over the summer, and reached $124 in October. By then 43 of the 53 had higher inflation than in January. Six had lower.\n\nHow much of it reached people depended on where they live. In Thailand, a litre of petrol cost 42% more in May than in January. Across the border in Malaysia, the subsidised price stayed at 1.99 ringgit all year. The state pays the difference, up to a monthly limit, and by October the full price was more than twice that. In the Philippines, where inflation reached 7.8%, it was 9.5% for the poorest 30% of households.\n\nOil eased to $96 in November, still 44% above January. Of the 43 economies that have reported a November figure, not one had prices back at January's level. Slower inflation only means prices are rising more slowly. The US is not in the 53, because its price index for October 2025 was never published.",
+		reelCover: 153.0
 	}
 ];
