@@ -6,8 +6,17 @@
   <atom:link href="https://casualdata.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>casualdata publishes one new interactive data visualization every day: a chart, map or picture of the day's news and data, each on its own dated page with its sources. It also keeps casualdata's data visualization art projects from 2007 to 2011.</description>
   <language>en</language>
-  <lastBuildDate>Wed, 30 Dec 2026 07:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Thu, 31 Dec 2026 07:00:00 +0000</lastBuildDate>
   <image><url>https://casualdata.com/img/og/logo.png</url><title>casualdata daily</title><link>https://casualdata.com/</link></image>
+  <item>
+    <title>From January to November 2026, only The Odyssey was among Wikipedia’s most read in all 14 languages we counted. Four in five films and series made just one list</title>
+    <link>https://casualdata.com/2026-12-31/</link>
+    <guid isPermaLink="true">https://casualdata.com/2026-12-31/</guid>
+    <pubDate>Thu, 31 Dec 2026 07:00:00 +0000</pubDate>
+    <description>We counted 1,761 films and series among Wikipedia’s most read in 14 languages, January to November 2026. One was on every list; 1,386 were on just one. Pick your language, or find a title and see where it was looked up.</description>
+    <content:encoded><![CDATA[<p><a href="https://casualdata.com/2026-12-31/"><img src="https://casualdata.com/2026-12-31/card.png" width="1200" height="630" alt="A loom with 14 hanging threads, one for each language. Films and series on two lists or more are woven across, dense on the left between English, Spanish, French, German, Italian and Russian and sparse on the right. One red thread, The Odyssey, goes all the way across. Below hang 1,386 loose ends, titles on one list only."></a></p><p>We counted 1,761 films and series among Wikipedia’s most read in 14 languages, January to November 2026. One was on every list; 1,386 were on just one. Pick your language, or find a title and see where it was looked up.</p><p><a href="https://casualdata.com/2026-12-31/">Open the interactive chart</a></p>]]></content:encoded>
+    <enclosure url="https://casualdata.com/2026-12-31/card.png" type="image/png" length="104212"/>
+  </item>
   <item>
     <title>Inflation rose in 43 of 53 economies from January to October 2026, and oil went from $67 to $124 a barrel</title>
     <link>https://casualdata.com/2026-12-30/</link>

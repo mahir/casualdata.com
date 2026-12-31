@@ -501,5 +501,15 @@ window.CD_DAYS = [
 		reel: "2026-12-30-reel.mp4",
 		reelDek: "The year began quietly. In January, half of the 53 economies we can compare had inflation under 2.3%. Then war largely closed the Strait of Hormuz, and a barrel of oil went from $67 to $117 by April, eased over the summer, and reached $124 in October. By then 43 of the 53 had higher inflation than in January. Six had lower.\n\nHow much of it reached people depended on where they live. In Thailand, a litre of petrol cost 42% more in May than in January. Across the border in Malaysia, the subsidised price stayed at 1.99 ringgit all year. The state pays the difference, up to a monthly limit, and by October the full price was more than twice that. In the Philippines, where inflation reached 7.8%, it was 9.5% for the poorest 30% of households.\n\nOil eased to $96 in November, still 44% above January. Of the 43 economies that have reported a November figure, not one had prices back at January's level. Slower inflation only means prices are rising more slowly. The US is not in the 53, because its price index for October 2025 was never published.",
 		reelCover: 153.0
+	},
+	{
+		date: "2026-12-31",
+		path: "/2026-12-31/",
+		title: "From January to November 2026, only The Odyssey was among Wikipedia’s most read in all 14 languages we counted. Four in five films and series made just one list",
+		dek: "Each thread is one of 1,761 films and series, solid where its page was among a month’s 400 most read.",
+		tags: ["theodyssey", "wikipedia", "films", "tvseries"],
+		reel: "2026-12-31-reel.mp4",
+		reelDek: "We looked at the 400 most read Wikipedia pages of every month from January to November 2026, in 14 languages, and kept the films and series. There were 1,761 of them, and 1,386 made the list in a single language. Spider-Man: Brand New Day got to 13. The one it missed was Hindi, which had no page about it.\n\nMost of the big ones have something in common: 99 of the 105 titles on five lists or more were on at least four of the same six: English, Spanish, French, German, Italian and Russian. The other eight languages have their own favourites. 19 South Korean titles were on the Korean and Indonesian lists and nowhere else, and 15 Turkish series were on just the Turkish and Arabic ones. One of those, Yeraltı, ranked higher in Arabic than The Odyssey did.\n\nThe film sent people back to Homer too. The page about his poem had about 10,000 views a day early in the year, and 563,196 on 18 July. By the last week of December it was back to about 12,500. Avengers: Doomsday nearly got everywhere next: from 1 to 29 December it was on 12 of the 14 lists.",
+		reelCover: 121.0
 	}
 ];
