@@ -23,6 +23,9 @@
 // With no date it posts the newest published (not draft) day dated today or earlier in New York.
 // A day whose casualdata.com/YYYY-MM-DD link is already in a recent caption is skipped, so running
 // it twice never posts twice.
+// A day is on hold while the `media` release has an asset named `hold-YYYY-MM-DD.txt`: no run posts it,
+// by hand, from the Mac or on the workflow's schedule, until that asset is deleted (NEXT.md, "Instagram").
+// An extra of the same date is not held by it.
 //   --dry-run  prints the caption and checks the image; touches nothing on Instagram
 //   --check    also creates the post container (Instagram checks the image) but does not publish it;
 //              unpublished containers expire after 24 hours and don't count toward the posting limit
@@ -141,6 +144,14 @@ async function reel(me, day, url, text) {
 	return c.id;
 }
 
+// Only a clear "no such file" means a day is free to post: if GitHub can't say, nothing is posted.
+async function onHold(date) {
+	const file = `hold-${date}.txt`;
+	const res = await fetch(MEDIA + file, { method: "HEAD" });
+	if (!res.ok && res.status !== 404) fail(`could not check whether ${date} is on hold (${res.status} for ${file}); nothing posted`);
+	return res.ok;
+}
+
 async function post() {
 	const all = days();
 	const asked = args.find(a => /^\d{4}-\d{2}-\d{2}$/.test(a));
@@ -150,6 +161,11 @@ async function post() {
 		: all.filter(d => !d.draft && d.date <= today).pop();
 	if (!day) fail(asked ? `${asked} is not in kit/days.js` : "no published day to post");
 	if (day.draft && !flag("--dry-run") && !flag("--check")) fail(`${day.date} is a draft`);
+
+	if (await onHold(day.date)) {
+		console.log(`${day.date} is on hold (hold-${day.date}.txt in the media release); not posted`);
+		if (!flag("--dry-run")) return;
+	}
 
 	const image = day.reel ? MEDIA + day.reel : `${SITE}/${day.date}/ig.jpg`;
 	const head = await fetch(image, { method: "HEAD" });
