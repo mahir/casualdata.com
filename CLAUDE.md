@@ -27,7 +27,7 @@ If two files disagree, the later dated decision by the user wins. Correct the ot
 3. **Run `node tools/check-site.js`** (about half a minute). It opens every page at phone and desktop size. On the user's Mac put `NODE_PATH=.daily/node_modules` in front. GitHub runs it on every pull request and every push to `main`.
 4. **Look at the page** at 390 px and on a desktop, with `?theme=light` and `?theme=dark`. The check can't see overlapping labels or a wrong number.
 
-**Mind the scheduled tasks on the user's Mac** (New York time). They work in the main checkout, `/Users/mahir/code/casualdata.com`: the day is made from 21:00 and published just after midnight, a morning task may push fixes to that day at about 07:00, and the Instagram extra is made from 09:00 to noon. Don't edit `.daily/loops/`, or leave half-finished work in that checkout, while they run. Never revert, stash or commit changes there that you didn't make.
+**Mind the scheduled tasks on the user's Mac** (New York time). They work in the main checkout, `/Users/mahir/code/casualdata.com`: the day is made from about 21:00 and published just after midnight; the Instagram extra is made from 09:00; the day is posted to Instagram at 12:00 and the extra at 19:00; the afternoon review runs at 14:00. Don't edit `.daily/loops/`, or leave half-finished work in that checkout, while they run. Never revert, stash or commit changes there that you didn't make.
 
 ## Previewing
 
