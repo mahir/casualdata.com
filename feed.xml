@@ -6,8 +6,17 @@
   <atom:link href="https://casualdata.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>casualdata publishes one new interactive data visualization every day: a chart, map or picture of the day's news and data, each on its own dated page with its sources. It also keeps casualdata's data visualization art projects from 2007 to 2011.</description>
   <language>en</language>
-  <lastBuildDate>Thu, 31 Dec 2026 07:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 01 Jan 2027 07:00:00 +0000</lastBuildDate>
   <image><url>https://casualdata.com/img/og/logo.png</url><title>casualdata daily</title><link>https://casualdata.com/</link></image>
+  <item>
+    <title>The dirtiest hour of air in Germany is usually the first one of the year. In 2021 and 2022, with firework sales banned, it wasn’t</title>
+    <link>https://casualdata.com/2027-01-01/</link>
+    <guid isPermaLink="true">https://casualdata.com/2027-01-01/</guid>
+    <pubDate>Fri, 01 Jan 2027 07:00:00 +0000</pubDate>
+    <description>Particle pollution at about 350 German air monitors on eleven New Year’s nights, hour by hour, each against the rest of its year. Run the clock through midnight, put 2020 beside 2021, or pick a monitor and see its first hours.</description>
+    <content:encoded><![CDATA[<p><a href="https://casualdata.com/2027-01-01/"><img src="https://casualdata.com/2027-01-01/card.png" width="1200" height="630" alt="Eleven small years in a grid, 2016 to 2026. Each has a red post for its first hour beside a low range of the rest of the year, and over it a map of Germany with smoke at every air monitor. Nine maps are dark with smoke. In 2021 and 2022 the maps are almost clear and the red post is short."></a></p><p>Particle pollution at about 350 German air monitors on eleven New Year’s nights, hour by hour, each against the rest of its year. Run the clock through midnight, put 2020 beside 2021, or pick a monitor and see its first hours.</p><p><a href="https://casualdata.com/2027-01-01/">Open the interactive chart</a></p>]]></content:encoded>
+    <enclosure url="https://casualdata.com/2027-01-01/card.png" type="image/png" length="148224"/>
+  </item>
   <item>
     <title>From January to November 2026, only The Odyssey was among Wikipedia’s most read in all 14 languages we counted. Four in five films and series made just one list</title>
     <link>https://casualdata.com/2026-12-31/</link>

@@ -511,5 +511,15 @@ window.CD_DAYS = [
 		reel: "2026-12-31-reel.mp4",
 		reelDek: "We looked at the 400 most read Wikipedia pages of every month from January to November 2026, in 14 languages, and kept the films and series. There were 1,761 of them, and 1,386 made the list in a single language. Spider-Man: Brand New Day got to 13. The one it missed was Hindi, which had no page about it.\n\nMost of the big ones have something in common: 99 of the 105 titles on five lists or more were on at least four of the same six: English, Spanish, French, German, Italian and Russian. The other eight languages have their own favourites. 19 South Korean titles were on the Korean and Indonesian lists and nowhere else, and 15 Turkish series were on just the Turkish and Arabic ones. One of those, Yeraltı, ranked higher in Arabic than The Odyssey did.\n\nThe film sent people back to Homer too. The page about his poem had about 10,000 views a day early in the year, and 563,196 on 18 July. By the last week of December it was back to about 12,500. Avengers: Doomsday nearly got everywhere next: from 1 to 29 December it was on 12 of the 14 lists.",
 		reelCover: 121.0
+	},
+	{
+		date: "2027-01-01",
+		path: "/2027-01-01/",
+		title: "The dirtiest hour of air in Germany is usually the first one of the year. In 2021 and 2022, with firework sales banned, it wasn’t",
+		dek: "Particles at about 350 air monitors. In eight of eleven years, no later hour was as dirty.",
+		tags: ["fireworks", "airpollution", "germany", "newyear"],
+		reel: "2027-01-01-reel.mp4",
+		reelDek: "On New Year's 2020, half of Germany's air monitors read 199 micrograms of particle pollution or more in the hour after midnight. An hour earlier the middle one read 40. A year later, with almost the same light wind, it reached 31.\n\nWhat changed was the pandemic. Germany had banned the sale of New Year fireworks to keep injured people out of full hospitals, and gatherings were limited too. The next New Year it was 23. In 2024 something else won: dust from the Sahara, on 30 March.\n\nIt is a town story. In the first hour of 2026 the middle monitor in towns read 102.5, and in the countryside 10. There was no national ban this time. Only Berlin has early figures for 2027 so far: 150, after 157 a year before.",
+		reelCover: 111.5
 	}
 ];
