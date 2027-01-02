@@ -6,8 +6,17 @@
   <atom:link href="https://casualdata.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>casualdata publishes one new interactive data visualization every day: a chart, map or picture of the day's news and data, each on its own dated page with its sources. It also keeps casualdata's data visualization art projects from 2007 to 2011.</description>
   <language>en</language>
-  <lastBuildDate>Fri, 01 Jan 2027 07:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Sat, 02 Jan 2027 07:00:00 +0000</lastBuildDate>
   <image><url>https://casualdata.com/img/og/logo.png</url><title>casualdata daily</title><link>https://casualdata.com/</link></image>
+  <item>
+    <title>Earth is closest to the Sun in January and farthest in July. Yet the whole planet is about 4 °C warmer in July</title>
+    <link>https://casualdata.com/2027-01-02/</link>
+    <guid isPermaLink="true">https://casualdata.com/2027-01-02/</guid>
+    <pubDate>Sat, 02 Jan 2027 07:00:00 +0000</pubDate>
+    <description>The Earth as the Sun sees it, in 2,592 blocks that rise or sink by how far each place warms or cools from January to July. Run the year, leave only the sea or only the land, or find your own place.</description>
+    <content:encoded><![CDATA[<p><a href="https://casualdata.com/2027-01-02/"><img src="https://casualdata.com/2027-01-02/card.png" width="1200" height="630" alt="Two Earths seen from the Sun. January’s is smooth. On July’s, every place rises or sinks by how far it has warmed or cooled since January: Siberia and the rest of the northern land stand up in tall red blocks, the sea hardly moves and the south sinks a little, in blue."></a></p><p>The Earth as the Sun sees it, in 2,592 blocks that rise or sink by how far each place warms or cools from January to July. Run the year, leave only the sea or only the land, or find your own place.</p><p><a href="https://casualdata.com/2027-01-02/">Open the interactive chart</a></p>]]></content:encoded>
+    <enclosure url="https://casualdata.com/2027-01-02/card.png" type="image/png" length="81476"/>
+  </item>
   <item>
     <title>The dirtiest hour of air in Germany is usually the first one of the year. In 2021 and 2022, with firework sales banned, it wasn’t</title>
     <link>https://casualdata.com/2027-01-01/</link>

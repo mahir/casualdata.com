@@ -521,5 +521,15 @@ window.CD_DAYS = [
 		reel: "2027-01-01-reel.mp4",
 		reelDek: "On New Year's 2020, half of Germany's air monitors read 199 micrograms of particle pollution or more in the hour after midnight. An hour earlier the middle one read 40. A year later, with almost the same light wind, it reached 31.\n\nWhat changed was the pandemic. Germany had banned the sale of New Year fireworks to keep injured people out of full hospitals, and gatherings were limited too. The next New Year it was 23. In 2024 something else won: dust from the Sahara, on 30 March.\n\nIt is a town story. In the first hour of 2026 the middle monitor in towns read 102.5, and in the countryside 10. There was no national ban this time. Only Berlin has early figures for 2027 so far: 150, after 157 a year before.",
 		reelCover: 111.5
+	},
+	{
+		date: "2027-01-02",
+		path: "/2027-01-02/",
+		title: "Earth is closest to the Sun in January and farthest in July. Yet the whole planet is about 4 °C warmer in July",
+		dek: "Seen from the Sun. Blocks rise or sink by each place’s usual change in temperature since January.",
+		tags: ["perihelion", "earth", "seasons", "climate"],
+		reel: "2027-01-02-reel.mp4",
+		reelDek: "Tonight at 9:33 in New York, Earth is 147.1 million km from the Sun, the closest it gets all year. In July it will be 5 million km farther away. January gets about 7% more sunlight, and it is still the colder month for the planet as a whole.\n\nThe seasons come from the tilt, so the two halves take turns. But they don't swing equally. From January to July 2026 the north warmed by 13 °C and the south cooled by 5. The difference is land. It heats up fast, water doesn't, and most of the world's land is in the north. That northern land is a fifth of the Earth, and it warms by about 23 °C between January and July. One spot in northeast Siberia warms by 61.\n\nIt has been like this every year since 1940, when these records start. Even the warmest January day (13.5 °C, in 2024) was colder than the coldest July day (15.3 °C, in 1943).",
+		reelCover: 108
 	}
 ];
